@@ -4,9 +4,9 @@
 
 <details>
  <summary>Getting Started</summary>
-  <div style="margin-left: 60px;">
+  <blockquote>
   Installation
-  </div>
+  </blockquote>
     
     ## Quickstart
     Backtest (high-level API)
