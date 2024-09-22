@@ -299,8 +299,201 @@ self.request_data(
 >
 > 性能基准测试目前正在开发中。
 
-## Loading DBN data 加载 DBN 数据
+### Loading DBN data 加载 DBN 数据
 
 > You can load DBN files and convert the records to Nautilus objects using the `DatabentoDataLoader` class. There are two main purposes for doing so:
 >
-> 您可以使用 `DatabentoDataLoader` 类加载 DBN 文件并将记录转换为
+> 您可以使用 `DatabentoDataLoader` 类加载 DBN 文件并将记录转换为 Nautilus 对象。这样做的主要目的有两个：
+
+> *   Pass the converted data to `BacktestEngine.add_data` directly for backtesting.  将转换后的数据直接传递给 `BacktestEngine.add_data` 以进行回溯测试。
+> *   Pass the converted data to `ParquetDataCatalog.write_data` for later streaming use with a `BacktestNode`.  将转换后的数据传递给 `ParquetDataCatalog.write_data`，以便稍后与 `BacktestNode` 一起用于流式传输。
+
+#### DBN data to a BacktestEngine DBN 数据到 BacktestEngine
+
+> This code snippet demonstrates how to load DBN data and pass to a `BacktestEngine`. Since the `BacktestEngine` needs an instrument added, we'll use a test instrument provided by the `TestInstrumentProvider` (you could also pass an instrument object which was parsed from a DBN file too). The data is a month of TSLA (Tesla Inc) trades on the Nasdaq exchange:
+>
+> 此代码片段演示了如何加载 DBN 数据并将其传递给 `BacktestEngine`。由于 `BacktestEngine` 需要添加工具，因此我们将使用 `TestInstrumentProvider` 提供的测试工具（您也可以传递从 DBN 文件解析的工具对象）。数据是 Nasdaq 交易所一个月的 TSLA（特斯拉公司）交易：
+
+```python
+# Add instrument
+# 添加工具
+TSLA_NASDAQ = TestInstrumentProvider.equity(symbol="TSLA")
+engine.add_instrument(TSLA_NASDAQ)
+
+# Decode data to legacy Cython objects
+# 将数据解码为旧的 Cython 对象
+loader = DatabentoDataLoader()
+trades = loader.from_dbn_file(
+    path=TEST_DATA_DIR / "databento" / "temp" / "tsla-xnas-20240107-20240206.trades.dbn.zst",
+    instrument_id=TSLA_NASDAQ.id,
+)
+
+# Add data
+# 添加数据
+engine.add_data(trades)
+```
+
+#### DBN data to a ParquetDataCatalog DBN 数据到 ParquetDataCatalog
+
+> This code snippet demonstrates how to load DBN data and write to a `ParquetDataCatalog`. We pass a value of `false` for the `as_legacy_cython` flag, which will ensure the DBN records are decoded as pyo3 (Rust) objects. It's worth noting that legacy Cython objects can also be passed to `write_data`, but these need to be converted back to pyo3 objects under the hood (so passing pyo3 objects is an optimization).
+>
+> 此代码片段演示了如何加载 DBN 数据并将其写入 `ParquetDataCatalog`。我们为 `as_legacy_cython` 标志传递一个 `false` 值，这将确保 DBN 记录被解码为 pyo3 (Rust) 对象。值得注意的是，旧的 Cython 对象也可以传递给 `write_data`，但这些对象需要在后台转换回 pyo3 对象（因此传递 pyo3 对象是一种优化）。
+
+```python
+# Initialize the catalog interface
+# (will use the `NAUTILUS_PATH` env var as the path)
+# 初始化目录接口
+# （将使用 `NAUTILUS_PATH` 环境变量作为路径）
+catalog = ParquetDataCatalog.from_env()
+
+instrument_id = InstrumentId.from_str("TSLA.XNAS")
+
+# Decode data to pyo3 objects
+# 将数据解码为 pyo3 对象
+loader = DatabentoDataLoader()
+trades = loader.from_dbn_file(
+    path=TEST_DATA_DIR / "databento" / "temp" / "tsla-xnas-20240107-20240206.trades.dbn.zst",
+    instrument_id=instrument_id,
+    as_legacy_cython=False,  # This is an optimization for writing to the catalog 这是写入目录的优化
+)
+
+# Write data
+# 写入数据
+catalog.write_data(trades)
+```
+
+## info 信息
+
+> See also the [Data concepts guide](https://nautilustrader.io/concepts/data).
+>
+> 另请参阅 [数据概念指南](https://nautilustrader.io/concepts/data)。
+
+## Real-time client architecture 实时客户端架构
+
+> The `DatabentoDataClient` is a Python class which contains other Databento adapter classes. There are two `DatabentoLiveClients` per Databento dataset:
+>
+> `DatabentoDataClient` 是一个 Python 类，其中包含其他 Databento 适配器类。每个 Databento 数据集有两个 `DatabentoLiveClients`：
+
+> *   One for MBO (order book deltas) real-time feeds.  一个用于 MBO（订单簿增量）实时馈送。
+> *   One for all other real-time feeds.  一个用于所有其他实时馈送。
+
+## warning 警告
+
+> There is currently a limitation that all MBO (order book deltas) subscriptions for a dataset have to be made at node startup, to then be able to replay data from the beginning of the session. If subsequent subscriptions arrive after start, then an error will be logged (and the subscription ignored).
+>
+> 目前存在一个限制，即必须在节点启动时进行数据集的所有 MBO（订单簿增量）订阅，然后才能从会话开始时重放数据。如果后续订阅在启动后到达，则会记录错误（并且忽略订阅）。
+
+> There is no such limitation for any of the other Databento schemas.
+>
+> 其他任何 Databento 架构都没有此类限制。
+
+> A single `DatabentoHistoricalClient` instance is reused between the `DatabentoInstrumentProvider` and `DatabentoDataClient`, which makes historical instrument definitions and data requests.
+>
+> 单个 `DatabentoHistoricalClient` 实例在 `DatabentoInstrumentProvider` 和 `DatabentoDataClient` 之间重复使用，这使得历史工具定义和数据请求成为可能。
+
+## Configuration 配置
+
+> The most common use case is to configure a live `TradingNode` to include a Databento data client. To achieve this, add a `DATABENTO` section to your client configuration(s):
+>
+> 最常见的用例是配置实时 `TradingNode` 以包含 Databento 数据客户端。为此，请将 `DATABENTO` 部分添加到您的客户端配置中：
+
+```python
+from nautilus_trader.adapters.databento import DATABENTO
+from nautilus_trader.live.node import TradingNode
+
+config = TradingNodeConfig(
+    ...,  # Omitted
+    data_clients={
+        DATABENTO: {
+            "api_key": None,  # 'DATABENTO_API_KEY' env var
+            "http_gateway": None,  # Override for the default HTTP historical gateway
+            "live_gateway": None,  # Override for the default raw TCP real-time gateway
+            "instrument_provider": InstrumentProviderConfig(load_all=True),
+            "instrument_ids": None,  # Nautilus instrument IDs to load on start
+            "parent_symbols": None,  # Databento parent symbols to load on start
+        },
+    },
+    ..., # Omitted
+)
+```
+
+> Then, create a `TradingNode` and add the client factory:
+>
+> 然后，创建一个 `TradingNode` 并添加客户端工厂：
+
+```python
+from nautilus_trader.adapters.databento.factories import DatabentoLiveDataClientFactory
+from nautilus_trader.live.node import TradingNode
+
+# Instantiate the live trading node with a configuration
+# 使用配置实例化实时交易节点
+node = TradingNode(config=config)
+
+# Register the client factory with the node
+# 向节点注册客户端工厂
+node.add_data_client_factory(DATABENTO, DatabentoLiveDataClientFactory)
+
+# Finally build the node
+# 最后构建节点
+node.build()
+```
+
+## Configuration parameters 配置参数
+
+> *   `api_key`: The Databento API secret key. If `None` then will source the `DATABENTO_API_KEY` environment variable.  `api_key`：Databento API 密钥。如果为 `None`，则将获取 `DATABENTO_API_KEY` 环境变量。
+> *   `http_gateway`: The historical HTTP client gateway override (useful for testing and typically not needed by most users).  `http_gateway`：历史 HTTP 客户端网关覆盖（对测试有用，大多数用户通常不需要）。
+> *   `live_gateway`: The raw TCP real-time client gateway override (useful for testing and typically not needed by most users).  `live_gateway`：原始 TCP 实时客户端网关覆盖（对测试有用，大多数用户通常不需要）。
+> *   `parent_symbols`: The Databento parent symbols to subscribe to instrument definitions for on start. This is a map of Databento dataset keys -> to a sequence of the parent symbols, e.g. `{'GLBX.MDP3', ['ES.FUT', 'ES.OPT']}` (for all E-mini S&P 500 futures and options products).  `parent_symbols`：启动时订阅工具定义的 Databento 父符号。这是 Databento 数据集键到父符号序列的映射，例如 `{'GLBX.MDP3', ['ES.FUT', 'ES.OPT']}`（适用于所有 E-mini S&P 500 期货和期权产品）。
+> *   `instrument_ids`: The instrument IDs to request instrument definitions for on start.  `instrument_ids`：启动时请求工具定义的工具 ID。
+> *   `timeout_initial_load`: The timeout (seconds) to wait for instruments to load (concurrently per dataset).  `timeout_initial_load`：等待工具加载的超时时间（以秒为单位）（每个数据集并发）。
+> *   `mbo_subscriptions_delay`: The timeout (seconds) to wait for MBO/L3 subscriptions (concurrently per dataset). After the timeout the MBO order book feed will start and replay messages from the start of the week which encompasses the initial snapshot and then all deltas.  `mbo_subscriptions_delay`：等待 MBO/L3 订阅的超时时间（以秒为单位）（每个数据集并发）。超时后，MBO 订单簿馈送将启动并从包含初始快照和所有增量的星期一开始重放消息。
+
+Previous
+Bybit
+Next
+dYdX
+Overview
+Databento documentation
+Databento Binary Encoding (DBN)
+Supported schemas
+Instrument IDs and symbology
+Timestamps
+Data types
+Instrument definitions
+MBO (market by order)
+MBP-1 (market by price, top-of-book)
+OHLCV (bar aggregates)
+Imbalance & Statistics
+Performance considerations
+Loading DBN data
+DBN data to a BacktestEngine
+DBN data to a ParquetDataCatalog
+Real-time client architecture
+Configuration
+Configuration parameters
+© 2024 Nautech Systems Pty Ltd. All rights reserved.
+
+上一篇
+Bybit
+下一篇
+dYdX
+概述
+Databento 文档
+Databento 二进制编码 (DBN)
+支持的架构
+工具 ID 和符号
+时间戳
+数据类型
+工具定义
+MBO（按订单排列的市场）
+MBP-1（按价格排列的市场，最佳报价）
+OHLCV（柱状图聚合）
+不平衡和统计
+性能注意事项
+加载 DBN 数据
+DBN 数据到 BacktestEngine
+DBN 数据到 ParquetDataCatalog
+实时客户端架构
+配置
+配置参数
+© 2024 Nautech Systems Pty Ltd. 保留所有权利。
