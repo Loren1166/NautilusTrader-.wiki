@@ -1,5 +1,5 @@
 <details>
-  <summary>文档 (Documentation)</summary>
+  <summary><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Documentation">文档 (Documentation)</a></summary>
 </details>
 
 <details>
