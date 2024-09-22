@@ -24,7 +24,7 @@
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Data">数据 (Data)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Backtesting">回测 (Backtesting)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Live-trading">实时交易 (Live trading)</a></li>
-    <li>适配器 (Adapters)</li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Adapters">适配器 (Adapters)</a></li>
     <li>日志记录 (Logging)</li>
     <li>消息总线 (Message Bus)</li>
     <li>
