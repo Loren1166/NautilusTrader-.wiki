@@ -38,6 +38,8 @@ The platform is also universal and asset class agnostic - with any REST, WebSock
 ## Nautilus
 ## 海螺
 
+![image](https://github.com/user-attachments/assets/d23e630b-d03e-4d68-9e4e-d4e28c617bba)
+
 nautilus - from ancient Greek 'sailor' and naus 'ship'.
 nautilus - 源自古希腊语的“水手”和“船”。
 
