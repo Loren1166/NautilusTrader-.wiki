@@ -19,7 +19,7 @@
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Architecture">架构 (Architecture)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Strategies">策略 (Strategies)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Instruments">工具 (Instruments)</a></li>
-    <li>订单 (Orders)</li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Orders">订单 (Orders)</a></li>
     <li>执行 (Execution)</li>
     <li>数据 (Data)</li>
     <li>回测 (Backtesting)</li>
