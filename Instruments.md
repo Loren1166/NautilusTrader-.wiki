@@ -12,7 +12,7 @@ Instrument 基类代表任何可交易资产/合约的核心规范。目前有�
 - BettingInstrument (Sports, gaming, or other betting)
 
 ## Symbology
-## 符号学
+## 金融标的代码体系
 All instruments should have a unique InstrumentId, which is made up of both the native symbol and venue ID, separated by a period. For example, on the Binance Futures crypto exchange, the Ethereum Perpetual Futures Contract has the instrument ID ETHUSDT-PERP.BINANCE.
 所有仪器应具有唯一的 InstrumentId，由本地符号和交易所 ID 组成，两者之间用点分隔。例如，在 Binance Futures 加密交易所，以太坊永续期货合约的仪器 ID 为 ETHUSDT-PERP.BINANCE。
 
