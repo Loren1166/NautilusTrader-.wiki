@@ -29,10 +29,10 @@
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Message-Bus">消息总线 (Message Bus)</a></li>
     <li>
       <details>
-        <summary>高级 (Advanced)</summary>
+        <summary><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Advanced">高级 (Advanced)</a></summary>
         <ul>
-          <li>行为者 (Actors)</li>
-          <li>自定义数据 (Custom Data)</li>
+          <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Actors">行为者 (Actors)</a></li>
+          <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Custom-Data">自定义数据 (Custom Data)</a></li>
           <li>高级订单 (Advanced Orders)</li>
           <li>仿真订单 (Emulated Orders)</li>
           <li>合成工具 (Synthetic Instruments)</li>
