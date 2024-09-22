@@ -67,7 +67,7 @@
 <details>
   <summary><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Python-API">Python API</a></summary>
   <ul>
-    <li>会计 (Accounting)</li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Accounting">会计 (Accounting)</a></li>
     <li>
       <details>
         <summary>适配器 (Adapters)</summary>
