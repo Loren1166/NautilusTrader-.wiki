@@ -22,7 +22,7 @@
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Orders">订单 (Orders)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Execution">执行 (Execution)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Data">数据 (Data)</a></li>
-    <li>回测 (Backtesting)</li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Backtesting">回测 (Backtesting)</a></li>
     <li>实时交易 (Live trading)</li>
     <li>适配器 (Adapters)</li>
     <li>日志记录 (Logging)</li>
