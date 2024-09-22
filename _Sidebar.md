@@ -1,106 +1,32 @@
 <details>
- <summary>Documentation</summary>
-</details>
-
-<details>
- <summary>Getting Started</summary>
-  <blockquote>
-  Installation
-  </blockquote>
-    
-    ## Quickstart
-    Backtest (high-level API)
-    Backtest (low-level API)
-</details>
-
-<details>
-<summary>Concepts</summary>
-    Overview
-    Architecture
-    Strategies
-    Instruments
-    Orders
-    Execution
-    Data
-    Backtesting
-    Live trading
-    Adapters
-    Logging
-    Message Bus
-    Advanced
-        Actors
-        Custom Data
-        Advanced Orders
-        Emulated Orders
-        Synthetic Instruments
-        Portfolio Statistics
-</details>
-
-<details>
-<summary>Tutorials</summary>
-    Backtest: FX bar data
-    Backtest: Binance OrderBook data
-    Databento data catalog
-</details>
-
-<details>
-<summary>Integrations</summary>
-    Betfair
-    Binance
-    Bybit
-    Databento
-    dYdX
-    Interactive Brokers
-<details>
-
-<details>
-<summary>Python API</summary>
-    Accounting
-    Adapters
-        Betfair
-        Binance
-        Databento
-        dYdX
-        Interactive Brokers
-    Analysis
-    Backtest
-    Cache
-    Common
-    Config
-    Core
-    Data
-    Execution
-    Indicators
-    Live
-    Model
-        Order Book
-        Data
-        Events
-        Identifiers
-        Instruments
-        Objects
-        Orders
-        Position
-        Tick Scheme
-    Persistence
-    Portfolio
-    Risk
-    Serialization
-    System
-    Trading
-</details>
-
-<details>
-<summary>Rust API</summary>
-</details>
-
-<details>
-<summary>Developer Guide</summary>
-    Environment Setup
-    Coding Standards
-    Cython
-    Rust
-    Testing
-    Adapters
-    Packaged Data
+  <summary>文档</summary>
+  <ul>
+    <li>
+      <details>
+        <summary>获取开始</summary>
+        <ul>
+          <li>[安装](#安装)</li>
+          <li>[快速开始](#快速开始)</li>
+        </ul>
+      </details>
+    </li>
+    <li>
+      <details>
+        <summary>概念</summary>
+        <ul>
+          <li>[架构](#架构)</li>
+          <li>[策略](#策略)</li>
+          <li>
+            <details>
+              <summary>高级</summary>
+              <ul>
+                <li>[自定义数据](#自定义数据)</li>
+                <li>[高级订单](#高级订单)</li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </details>
+    </li>
+  </ul>
 </details>
