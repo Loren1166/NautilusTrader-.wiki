@@ -3,7 +3,7 @@
 </details>
 
 <details>
-  <summary>入门 (Getting Started)</summary>
+  <summary><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Getting-Started">入门 (Getting Started)</a></summary>
   <ul>
     <li>安装 (Installation)</li>
     <li>快速入门 (Quickstart)</li>
