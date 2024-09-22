@@ -5,7 +5,7 @@
 <details>
   <summary><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Getting-Started">入门 (Getting Started)</a></summary>
   <ul>
-    <li>安装 (Installation)</li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Installation>"安装 (Installation)</a></li>
     <li>快速入门 (Quickstart)</li>
     <li>回测 (高层 API) (Backtest (high-level API))</li>
     <li>回测 (低层 API) (Backtest (low-level API))</li>
