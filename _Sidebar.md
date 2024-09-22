@@ -1,5 +1,5 @@
 <details>
-  <summary><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Documentation">文档 (Documentation)</a></summary>
+  <summary><a href="https://github.com/Loren1166/NautilusTrader-/wiki">文档 (Documentation)</a></summary>
 </details>
 
 <details>
@@ -13,7 +13,7 @@
 </details>
 
 <details>
-  <summary>概念 (Concepts)</summary>
+  <summary><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Concepts">概念 (Concepts)</a></summary>
   <ul>
     <li>概述 (Overview)</li>
     <li>架构 (Architecture)</li>
