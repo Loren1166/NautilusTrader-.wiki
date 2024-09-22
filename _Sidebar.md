@@ -4,7 +4,10 @@
 
 <details>
  <summary>Getting Started</summary>
-    Installation
+  <div style="margin-left: 20px;">
+  Installation
+  </div>
+    
     ## Quickstart
     Backtest (high-level API)
     Backtest (low-level API)
