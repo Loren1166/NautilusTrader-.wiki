@@ -1,117 +1,133 @@
 <details>
-  <summary>Documentation</summary></details>
-<details>
-  <summary>Getting Started</summary>
-  <ul>
-    <li>[Installation](#installation)</li>
-    <li>[Quickstart](#quickstart)</li>
-    <li>[Backtest (high-level API)](#backtest-high-level-api)</li>
-    <li>[Backtest (low-level API)](#backtest-low-level-api)</li></ul>
+  <summary>文档 (Documentation)</summary>
 </details>
+
 <details>
-  <summary>Concepts</summary>
+  <summary>入门 (Getting Started)</summary>
   <ul>
-    <li>[Overview](#overview)</li>
-    <li>[Architecture](#architecture)</li>
-    <li>[Strategies](#strategies)</li>
-    <li>[Instruments](#instruments)</li>
-    <li>[Orders](#orders)</li>
-    <li>[Execution](#execution)</li>
-    <li>[Data](#data)</li>
-    <li>[Backtesting](#backtesting)</li>
-    <li>[Live trading](#live-trading)</li>
-    <li>[Adapters](#adapters)</li>
-    <li>[Logging](#logging)</li>
-    <li>[Message Bus](#message-bus)</li>
+    <li>安装 (Installation)</li>
+    <li>快速入门 (Quickstart)</li>
+    <li>回测 (高层 API) (Backtest (high-level API))</li>
+    <li>回测 (低层 API) (Backtest (low-level API))</li>
+  </ul>
+</details>
+
+<details>
+  <summary>概念 (Concepts)</summary>
+  <ul>
+    <li>概述 (Overview)</li>
+    <li>架构 (Architecture)</li>
+    <li>策略 (Strategies)</li>
+    <li>工具 (Instruments)</li>
+    <li>订单 (Orders)</li>
+    <li>执行 (Execution)</li>
+    <li>数据 (Data)</li>
+    <li>回测 (Backtesting)</li>
+    <li>实时交易 (Live trading)</li>
+    <li>适配器 (Adapters)</li>
+    <li>日志记录 (Logging)</li>
+    <li>消息总线 (Message Bus)</li>
     <li>
       <details>
-        <summary>Advanced</summary>
+        <summary>高级 (Advanced)</summary>
         <ul>
-          <li>[Actors](#actors)</li>
-          <li>[Custom Data](#custom-data)</li>
-          <li>[Advanced Orders](#advanced-orders)</li>
-          <li>[Emulated Orders](#emulated-orders)</li>
-          <li>[Synthetic Instruments](#synthetic-instruments)</li>
-          <li>[Portfolio Statistics](#portfolio-statistics)</li></ul>
+          <li>行为者 (Actors)</li>
+          <li>自定义数据 (Custom Data)</li>
+          <li>高级订单 (Advanced Orders)</li>
+          <li>仿真订单 (Emulated Orders)</li>
+          <li>合成工具 (Synthetic Instruments)</li>
+          <li>投资组合统计 (Portfolio Statistics)</li>
+        </ul>
       </details>
     </li>
   </ul>
 </details>
+
 <details>
-  <summary>Tutorials</summary>
+  <summary>教程 (Tutorials)</summary>
   <ul>
-    <li>[Backtest: FX bar data](#backtest-fx-bar-data)</li>
-    <li>[Backtest: Binance OrderBook data](#backtest-binance-orderbook-data)</li>
-    <li>[Databento data catalog](#databento-data-catalog)</li></ul>
+    <li>回测: 外汇柱数据 (Backtest: FX bar data)</li>
+    <li>回测: Binance 订单簿数据 (Backtest: Binance OrderBook data)</li>
+    <li>Databento 数据目录 (Databento data catalog)</li>
+  </ul>
 </details>
+
 <details>
-  <summary>Integrations</summary>
+  <summary>集成 (Integrations)</summary>
   <ul>
-    <li>[Betfair](#betfair)</li>
-    <li>[Binance](#binance)</li>
-    <li>[Bybit](#bybit)</li>
-    <li>[Databento](#databento)</li>
-    <li>[dYdX](#dydx)</li>
-    <li>[Interactive Brokers](#interactive-brokers)</li></ul>
+    <li>Betfair</li>
+    <li>Binance</li>
+    <li>Bybit</li>
+    <li>Databento</li>
+    <li>dYdX</li>
+    <li>Interactive Brokers</li>
+  </ul>
 </details>
+
 <details>
   <summary>Python API</summary>
   <ul>
-    <li>[Accounting](#accounting)</li>
+    <li>会计 (Accounting)</li>
     <li>
       <details>
-        <summary>Adapters</summary>
+        <summary>适配器 (Adapters)</summary>
         <ul>
-          <li>[Betfair](#betfair-adapter)</li>
-          <li>[Binance](#binance-adapter)</li>
-          <li>[Databento](#databento-adapter)</li>
-          <li>[dYdX](#dydx-adapter)</li>
-          <li>[Interactive Brokers](#interactive-brokers-adapter)</li></ul>
+          <li>Betfair</li>
+          <li>Binance</li>
+          <li>Databento</li>
+          <li>dYdX</li>
+          <li>Interactive Brokers</li>
+        </ul>
       </details>
     </li>
-    <li>[Analysis](#analysis)</li>
-    <li>[Backtest](#backtest)</li>
-    <li>[Cache](#cache)</li>
-    <li>[Common](#common)</li>
-    <li>[Config](#config)</li>
-    <li>[Core](#core)</li>
-    <li>[Data](#data)</li>
-    <li>[Execution](#execution)</li>
-    <li>[Indicators](#indicators)</li>
-    <li>[Live](#live)</li>
+    <li>分析 (Analysis)</li>
+    <li>回测 (Backtest)</li>
+    <li>缓存 (Cache)</li>
+    <li>常用 (Common)</li>
+    <li>配置 (Config)</li>
+    <li>核心 (Core)</li>
+    <li>数据 (Data)</li>
+    <li>执行 (Execution)</li>
+    <li>指标 (Indicators)</li>
+    <li>实时 (Live)</li>
     <li>
       <details>
-        <summary>Model</summary>
+        <summary>模型 (Model)</summary>
         <ul>
-          <li>[Order Book](#order-book)</li>
-          <li>[Data](#model-data)</li>
-          <li>[Events](#events)</li>
-          <li>[Identifiers](#identifiers)</li>
-          <li>[Instruments](#instruments)</li>
-          <li>[Objects](#objects)</li>
-          <li>[Orders](#orders)</li>
-          <li>[Position](#position)</li>
-          <li>[Tick Scheme](#tick-scheme)</li></ul>
+          <li>订单簿 (Order Book)</li>
+          <li>数据 (Data)</li>
+          <li>事件 (Events)</li>
+          <li>标识符 (Identifiers)</li>
+          <li>工具 (Instruments)</li>
+          <li>对象 (Objects)</li>
+          <li>订单 (Orders)</li>
+          <li>持仓 (Position)</li>
+          <li>滴答方案 (Tick Scheme)</li>
+        </ul>
       </details>
     </li>
-    <li>[Persistence](#persistence)</li>
-    <li>[Portfolio](#portfolio)</li>
-    <li>[Risk](#risk)</li>
-    <li>[Serialization](#serialization)</li>
-    <li>[System](#system)</li>
-    <li>[Trading](#trading)</li></ul>
+    <li>持久性 (Persistence)</li>
+    <li>投资组合 (Portfolio)</li>
+    <li>风险 (Risk)</li>
+    <li>序列化 (Serialization)</li>
+    <li>系统 (System)</li>
+    <li>交易 (Trading)</li>
+  </ul>
 </details>
+
 <details>
-  <summary>[Rust API](#rust-api)</summary>
-  <details>
-    <details>
-      <summary>Developer Guide</summary>
-      <ul>
-        <li>[Environment Setup](#environment-setup)</li>
-        <li>[Coding Standards](#coding-standards)</li>
-        <li>[Cython](#cython)</li>
-        <li>[Rust](#rust)</li>
-        <li>[Testing](#testing)</li>
-        <li>[Adapters](#developer-adapters)</li>
-        <li>[Packaged Data](#packaged-data)</li></ul>
-    </details>
+  <summary>Rust API</summary>
+</details>
+
+<details>
+  <summary>开发者指南 (Developer Guide)</summary>
+  <ul>
+    <li>环境设置 (Environment Setup)</li>
+    <li>编码标准 (Coding Standards)</li>
+    <li>Cython</li>
+    <li>Rust</li>
+    <li>测试 (Testing)</li>
+    <li>适配器 (Adapters)</li>
+    <li>打包数据 (Packaged Data)</li>
+  </ul>
+</details>
