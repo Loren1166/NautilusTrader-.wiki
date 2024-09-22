@@ -70,6 +70,7 @@ Architectural decisions are often a trade-off between competing priorities. The 
 
 The NautilusTrader codebase is actually both a framework for composing trading systems, and a set of default system implementations which can operate in various environment contexts.
 NautilusTrader 的代码库实际上是一个组合交易系统的框架，以及一组可以在各种环境上下文中运行的默认系统实现。
+![image](https://github.com/user-attachments/assets/4b7f8e50-386d-4c76-9406-b0586c54020f)
 
 ### Environment contexts
 ### 环境上下文
