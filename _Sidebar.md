@@ -1,6 +1,6 @@
 <details>
-  	  <summary>Documentation</summary>
-    <details>
+    <summary>Documentation</summary>
+<details>
     <details>
       <summary>Getting Started</summary>
       <ul>
