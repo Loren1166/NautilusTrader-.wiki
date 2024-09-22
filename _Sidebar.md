@@ -31,12 +31,12 @@
       <details>
         <summary><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Advanced">高级 (Advanced)</a></summary>
         <ul>
-          <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Actors">行为者 (Actors)</a></li>
+          <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Actors">参与者 (Actors)</a></li>
           <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Custom-Data">自定义数据 (Custom Data)</a></li>
           <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Advanced-Orders">高级订单 (Advanced Orders)</a></li>
           <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Emulated-Orders">仿真订单 (Emulated Orders)</a></li>
           <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Synthetic-Instruments">合成工具 (Synthetic Instruments)</a></li>
-          <li>投资组合统计 (Portfolio Statistics)</li>
+          <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Portfolio-Statistics">投资组合统计 (Portfolio Statistics)</a></li>
         </ul>
       </details>
     </li>
@@ -44,11 +44,11 @@
 </details>
 
 <details>
-  <summary>教程 (Tutorials)</summary>
+  <summary><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Tutorials">教程 (Tutorials)</a></summary>
   <ul>
-    <li>回测: 外汇柱数据 (Backtest: FX bar data)</li>
-    <li>回测: Binance 订单簿数据 (Backtest: Binance OrderBook data)</li>
-    <li>Databento 数据目录 (Databento data catalog)</li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Backtest:-FX-bar-data">回测: 外汇柱状图数据 (Backtest: FX bar data)</a></li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Backtest:-Binance-OrderBook-data">回测: Binance 订单簿数据 (Backtest: Binance OrderBook data)</a></li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Databento-data-catalog-Databento">Databento 数据目录 (Databento data catalog)</a></li>
   </ul>
 </details>
 
