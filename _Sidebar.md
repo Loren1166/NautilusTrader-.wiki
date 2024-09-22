@@ -1,11 +1,11 @@
 <details>
- <summary># Documentation</summary>
+ <summary>Documentation</summary>
 </details>
 
 <details>
  <summary>Getting Started</summary>
     Installation
-    Quickstart
+    ## Quickstart
     Backtest (high-level API)
     Backtest (low-level API)
 </details>
