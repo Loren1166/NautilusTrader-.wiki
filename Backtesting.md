@@ -1,4 +1,4 @@
-# Backtesting 回溯测试
+# Backtesting 回测
 
 ## info 信息
 
@@ -8,11 +8,11 @@
 
 > Backtesting with NautilusTrader is a methodical simulation process that replicates trading activities using a specific system implementation. This system is composed of various components including Actors, Strategies, Execution Algorithms, and other user-defined modules. The entire trading simulation is predicated on a stream of historical data processed by a BacktestEngine. Once this data stream is exhausted, the engine concludes its operation, producing detailed results and performance metrics for in-depth analysis.
 >
-> 使用 NautilusTrader 进行回溯测试是一个有条不紊的模拟过程，它使用特定的系统实现来复制交易活动。该系统由各种组件组成，包括参与者、策略、执行算法和其他用户定义的模块。整个交易模拟都基于由 BacktestEngine 处理的历史数据流。一旦该数据流耗尽，引擎将结束其操作，生成详细的结果和性能指标以进行深入分析。
+> 使用 NautilusTrader 进行回测是一个有条不紊的模拟过程，它使用特定的系统实现来复制交易活动。该系统由各种组件组成，包括参与者、策略、执行算法和其他用户定义的模块。整个交易模拟都基于由 BacktestEngine 处理的历史数据流。一旦该数据流耗尽，引擎将结束其操作，生成详细的结果和性能指标以进行深入分析。
 
 > It's paramount to recognize that NautilusTrader offers two distinct API levels for setting up and conducting backtests: high-level and low-level.
 >
-> 至关重要的是要认识到 NautilusTrader 提供了两个不同的 API 级别来设置和执行回溯测试：高级和低级。
+> 至关重要的是要认识到 NautilusTrader 提供了两个不同的 API 级别来设置和执行回测：高级和低级。
 
 ## Choosing an API level 选择 API 级别
 
@@ -23,7 +23,7 @@
 > *   The entirety of your data stream can be comfortably accommodated within available memory.  您的整个数据流可以舒适地容纳在可用内存中。
 > *   You choose to avoid storing data in the Nautilus-specific Parquet format.  您选择避免以 Nautilus 特定的 Parquet 格式存储数据。
 > *   Or, you have a specific need/preference for retaining raw data in its innate format, such as CSV, Binary, etc.  或者，您有特定的需求/偏好，希望以其固有格式保留原始数据，例如 CSV、二进制文件等。
-> *   You seek granular control over the `BacktestEngine`, enabling functionalities such as re-running backtests on identical data while interchanging components (like actors or strategies) or tweaking parameter settings.  您寻求对 `BacktestEngine` 的精细控制，从而实现诸如在交换组件（如参与者或策略）或调整参数设置的同时在相同数据上重新运行回溯测试等功能。
+> *   You seek granular control over the `BacktestEngine`, enabling functionalities such as re-running backtests on identical data while interchanging components (like actors or strategies) or tweaking parameter settings.  您寻求对 `BacktestEngine` 的精细控制，从而实现诸如在交换组件（如参与者或策略）或调整参数设置的同时在相同数据上重新运行回测等功能。
 
 > Consider the high-level API when:
 >
@@ -31,7 +31,7 @@
 
 > *   Your data stream's size exceeds available memory, necessitating streaming data in batches.  您的数据流大小超过可用内存，需要分批流式传输数据。
 > *   You want to harness the performance capabilities and convenience of the `ParquetDataCatalog` and persist your data in the Nautilus-specific Parquet format.  您希望利用 `ParquetDataCatalog` 的性能和便利性，并以 Nautilus 特定的 Parquet 格式持久化数据。
-> *   You value the flexibility and advanced functionalities offered by passing configuration objects, which can define diverse backtest runs across many engines at once.  您重视通过传递配置对象提供的灵活性和高级功能，这些对象可以一次定义跨多个引擎的不同回溯测试运行。
+> *   You value the flexibility and advanced functionalities offered by passing configuration objects, which can define diverse backtest runs across many engines at once.  您重视通过传递配置对象提供的灵活性和高级功能，这些对象可以一次定义跨多个引擎的不同回测运行。
 
 ## Low-level API 低级 API
 
