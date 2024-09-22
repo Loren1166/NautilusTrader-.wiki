@@ -4,7 +4,7 @@
 
 <details>
  <summary>Getting Started</summary>
-  <div style="margin-left: 20px;">
+  <div style="margin-left: 60px;">
   Installation
   </div>
     
