@@ -15,8 +15,8 @@
 <details>
   <summary><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Concepts">概念 (Concepts)</a></summary>
   <ul>
-    <li>概述 (Overview)</li>
-    <li>架构 (Architecture)</li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Overview">概述 (Overview)</a></li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Architecture">架构 (Architecture)</a></li>
     <li>策略 (Strategies)</li>
     <li>工具 (Instruments)</li>
     <li>订单 (Orders)</li>
