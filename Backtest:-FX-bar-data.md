@@ -1,4 +1,4 @@
-# Backtest: FX bar data 回测：外汇柱状图数据
+# Backtest: FX bar data 回测：外汇K线数据
 
 > Tutorial for NautilusTrader a high-performance algorithmic trading platform and event driven backtester.
 >
@@ -18,7 +18,7 @@
 
 > This tutorial runs through how to set up a `BacktestEngine` (low-level API) for a single 'one-shot' backtest run using FX bar data.
 >
-> 本教程介绍如何设置 `BacktestEngine`（低级 API）以使用外汇柱状图数据运行单个“一次性”回测。
+> 本教程介绍如何设置 `BacktestEngine`（低级 API）以使用外汇K线数据运行单个“一次性”回测。
 
 ## Prerequisites 先决条件
 
@@ -125,7 +125,7 @@ engine.add_venue(
 
 > Now we can add instruments and data. For this backtest we'll pre-process bid and ask side bar data into quote ticks using a `QuoteTickDataWrangler`.
 >
-> 现在我们可以添加工具和数据了。对于此回测，我们将使用 `QuoteTickDataWrangler` 将买卖双方柱状图数据预处理为报价。
+> 现在我们可以添加工具和数据了。对于此回测，我们将使用 `QuoteTickDataWrangler` 将买卖双方K线数据预处理为报价。
 
 ```python
 # Add instruments
