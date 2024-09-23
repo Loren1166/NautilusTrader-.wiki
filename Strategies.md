@@ -307,7 +307,7 @@ The trader instances central Cache can be accessed to fetch data and execution o
 ## Fetching data
 获取数据
 The following example shows how data can be fetched from the cache (assuming some instrument ID attribute is assigned):
-以下示例展示了如何从缓存中获取数据（假设分配了一些仪器 ID 属性）：
+以下示例展示了如何从缓存中获取数据（假设分配了一些Instrument ID 属性）：
 
 ```python
 last_quote = self.cache.quote_tick(self.instrument_id)
@@ -466,7 +466,7 @@ def buy(self) -> None:
 # Canceling orders
 取消订单
 Orders can be canceled individually, as a batch, or all orders for an instrument (with an optional side filter).
-可以单独取消订单、批量取消订单，或者取消某个仪器的所有订单（可选的侧面过滤）。
+可以单独取消订单、批量取消订单，或者取消某个Instrument的所有订单（可选的侧面过滤）。
 
 If the order is already closed or already pending cancel, then a warning will be logged.
 如果订单已经关闭或已经待取消，则会记录警告。
@@ -584,7 +584,7 @@ class MyStrategyConfig(StrategyConfig):
 # note
 备注
 Even though it often makes sense to define a strategy which will trade a single instrument. The number of instruments a single strategy can work with is only limited by machine resources.
-即使通常定义一个交易单一仪器的策略是合理的，但单一策略可以处理的仪器数量仅受机器资源的限制。
+即使通常定义一个交易单一Instrument的策略是合理的，但单一策略可以处理的Instrument数量仅受机器资源的限制。
 
 ## Managed GTD expiry
 管理 GTD 过期
@@ -600,7 +600,7 @@ Some venues (such as Binance Futures) support the GTD time in force, so to avoid
 ## Multiple strategies
 多个策略
 If you intend running multiple instances of the same strategy, with different configurations (such as trading different instruments), then you will need to define a unique order_id_tag for each of these strategies (as shown above).
-如果您打算运行相同策略的多个实例，具有不同的配置（例如交易不同的仪器），则需要为每个策略定义一个唯一的 order_id_tag（如上所示）。
+如果您打算运行相同策略的多个实例，具有不同的配置（例如交易不同的Instrument），则需要为每个策略定义一个唯一的 order_id_tag（如上所示）。
 
 # note
 备注
@@ -623,7 +623,7 @@ Architecture
 # Next
 下一个
 Instruments
-仪器
+Instrument
 
 # Strategy implementation
 策略实现
