@@ -2474,16 +2474,3 @@ def name(self) -> str:
     """
     ...
 ```
-
-Previous
-Interactive Brokers
-Next
-Backtest
-
-上一篇
-Interactive Brokers
-下一篇
-Backtest
-
-
-
