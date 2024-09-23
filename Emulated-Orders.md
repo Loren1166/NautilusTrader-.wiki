@@ -117,29 +117,3 @@ order.is_emulated
 > If a running system either crashes or shuts down with active emulated orders, then they will be reloaded inside the `OrderEmulator` from any configured cache database.
 >
 > 如果正在运行的系统在具有活动模拟订单的情况下崩溃或关闭，则它们将从任何已配置的缓存数据库重新加载到 `OrderEmulator` 中。
-
-Previous
-Advanced Orders
-Next
-Synthetic Instruments
-Submitting for emulation
-Life cycle
-Held emulated orders
-Released emulated orders
-Order types
-Querying
-Persisted emulated orders
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-高级订单
-下一篇
-合成工具
-提交模拟
-生命周期
-持有的模拟订单
-发布的模拟订单
-订单类型
-查询
-持久化的模拟订单
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
