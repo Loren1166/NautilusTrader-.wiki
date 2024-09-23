@@ -2,7 +2,7 @@
 
 > NautilusTrader can handle trade execution and order management for multiple strategies and venues simultaneously (per instance). Several interacting components are involved in execution, making it crucial to understand the possible flows of execution messages (commands and events).
 >
-> NautilusTrader 可以同时处理多个策略和交易场所的交易执行和订单管理（每个实例）。执行涉及多个交互组件，因此了解执行消息（命令和事件）的可能流程至关重要。
+> NautilusTrader 可以同时处理多个策略和交易平台的交易执行和订单管理（每个实例）。执行涉及多个交互组件，因此了解执行消息（命令和事件）的可能流程至关重要。
 
 > The main execution-related components include:
 >
@@ -86,7 +86,7 @@ query_order(...)
 
 > An order management system (OMS) type refers to the method used for assigning orders to positions and tracking those positions for an instrument. OMS types apply to both strategies and venues (simulated and real). Even if a venue doesn't explicitly state the method in use, an OMS type is always in effect. The OMS type for a component can be specified using the `OmsType` enum.
 >
-> 订单管理系统 (OMS) 类型是指用于将订单分配给头寸并跟踪工具的这些头寸的方法。OMS 类型适用于策略和交易场所（模拟和真实）。即使交易场所没有明确说明使用的方法，OMS 类型也始终有效。可以使用 `OmsType` 枚举指定组件的 OMS 类型。
+> 订单管理系统 (OMS) 类型是指用于将订单分配给头寸并跟踪工具的这些头寸的方法。OMS 类型适用于策略和交易平台（模拟和真实）。即使交易平台没有明确说明使用的方法，OMS 类型也始终有效。可以使用 `OmsType` 枚举指定组件的 OMS 类型。
 
 > The `OmsType` enum has three variants:
 >
@@ -98,18 +98,18 @@ query_order(...)
 
 > The table below describes different configuration combinations and their applicable scenarios. When the strategy and venue OMS types differ, the ExecutionEngine handles this by overriding or assigning `position_id` values for received `OrderFilled` events. A "virtual position" refers to a position ID that exists within the Nautilus system but not on the venue in reality.
 >
-> 下表描述了不同的配置组合及其适用场景。当策略和交易场所 OMS 类型不同时，ExecutionEngine 通过覆盖或分配接收到的 `OrderFilled` 事件的 `position_id` 值来处理此问题。“虚拟头寸”是指存在于 Nautilus 系统中但在交易场所实际上不存在的头寸 ID。
+> 下表描述了不同的配置组合及其适用场景。当策略和交易平台 OMS 类型不同时，ExecutionEngine 通过覆盖或分配接收到的 `OrderFilled` 事件的 `position_id` 值来处理此问题。“虚拟头寸”是指存在于 Nautilus 系统中但在交易平台实际上不存在的头寸 ID。
 
 | Strategy OMS | Venue OMS | Description                                                                                                                                                                               |
 | :---------- | :-------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| NETTING     | NETTING   | The strategy uses the venues native OMS type, with a single position ID per instrument ID.  策略使用交易场所的原生 OMS 类型，每个工具 ID 只有一个头寸 ID。                                         |
-| HEDGING     | HEDGING   | The strategy uses the venues native OMS type, with multiple position IDs per instrument ID (both LONG and SHORT).  策略使用交易场所的原生 OMS 类型，每个工具 ID 具有多个头寸 ID（多头和空头）。 |
+| NETTING     | NETTING   | The strategy uses the venues native OMS type, with a single position ID per instrument ID.  策略使用交易平台的原生 OMS 类型，每个工具 ID 只有一个头寸 ID。                                         |
+| HEDGING     | HEDGING   | The strategy uses the venues native OMS type, with multiple position IDs per instrument ID (both LONG and SHORT).  策略使用交易平台的原生 OMS 类型，每个工具 ID 具有多个头寸 ID（多头和空头）。 |
 | NETTING     | HEDGING   | The strategy overrides the venues native OMS type. The venue tracks multiple positions per instrument ID, but Nautilus maintains a single position ID.                                       |
 | HEDGING     | NETTING   | The strategy overrides the venues native OMS type. The venue tracks a single position per instrument ID, but Nautilus maintains multiple position IDs.                                     |
 
 > Configuring OMS types separately for strategies and venues increases platform complexity but allows for a wide range of trading styles and preferences (see below).
 >
-> 为策略和交易场所单独配置 OMS 类型会增加平台的复杂性，但允许各种交易风格和偏好（见下文）。
+> 为策略和交易平台单独配置 OMS 类型会增加平台的复杂性，但允许各种交易风格和偏好（见下文）。
 
 > OMS config examples:
 >
@@ -125,19 +125,19 @@ query_order(...)
 
 > Nautilus does not yet support venue-side hedging modes such as Binance BOTH vs. LONG/SHORT where the venue nets per direction. It is advised to keep Binance account configurations as BOTH so that a single position is netted.
 >
-> Nautilus 尚未支持交易场所端的对冲模式，例如 Binance 的 BOTH 与 LONG/SHORT，其中交易场所按方向净额结算。建议将 Binance 账户配置保留为 BOTH，以便净额结算单个头寸。
+> Nautilus 尚未支持交易平台端的对冲模式，例如 Binance 的 BOTH 与 LONG/SHORT，其中交易平台按方向净额结算。建议将 Binance 账户配置保留为 BOTH，以便净额结算单个头寸。
 
 ## OMS configuration OMS 配置
 
 > If a strategy OMS type is not explicitly set using the `oms_type` configuration option, it will default to `UNSPECIFIED`. This means the ExecutionEngine will not override any venue `position_ids`, and the OMS type will follow the venue's OMS type.
 >
-> 如果没有使用 `oms_type` 配置选项显式设置策略 OMS 类型，则默认值为 `UNSPECIFIED`。这意味着 ExecutionEngine 不会覆盖任何交易场所的 `position_ids`，并且 OMS 类型将遵循交易场所的 OMS 类型。
+> 如果没有使用 `oms_type` 配置选项显式设置策略 OMS 类型，则默认值为 `UNSPECIFIED`。这意味着 ExecutionEngine 不会覆盖任何交易平台的 `position_ids`，并且 OMS 类型将遵循交易平台的 OMS 类型。
 
 ## tip 提示
 
 > When configuring a backtest, you can specify the `oms_type` for the venue. To enhance backtest accuracy, it is recommended to match this with the actual OMS type used by the venue in practice.
 >
-> 配置回测时，您可以为交易场所指定 `oms_type`。为了提高回测的准确性，建议将其与交易场所实际使用的 OMS 类型相匹配。
+> 配置回测时，您可以为交易平台指定 `oms_type`。为了提高回测的准确性，建议将其与交易平台实际使用的 OMS 类型相匹配。
 
 ## Risk engine 风险引擎
 
@@ -390,13 +390,13 @@ def orders_for_exec_spawn(self, exec_spawn_id: ClientOrderId) -> list[Order]:
 
 > Unless reconciliation is disabled by setting the `reconciliation` configuration parameter to `false`, the execution engine will perform the execution reconciliation procedure for each venue. Additionally, you can specify the lookback window for reconciliation by setting the `reconciliation_lookback_mins` configuration parameter.
 >
-> 除非通过将 `reconciliation` 配置参数设置为 `false` 来禁用对账，否则执行引擎将为每个交易场所执行执行对账过程。此外，您可以通过设置 `reconciliation_lookback_mins` 配置参数来指定对账的回溯窗口。
+> 除非通过将 `reconciliation` 配置参数设置为 `false` 来禁用对账，否则执行引擎将为每个交易平台执行执行对账过程。此外，您可以通过设置 `reconciliation_lookback_mins` 配置参数来指定对账的回溯窗口。
 
 ## tip 提示
 
 > It's recommended not to set a specific `reconciliation_lookback_mins`. This allows the requests made to the venues to utilize the maximum execution history available for reconciliation.
 >
-> 建议不要设置特定的 `reconciliation_lookback_mins`。这允许向交易场所发出的请求利用可用于对账的最大执行历史记录。
+> 建议不要设置特定的 `reconciliation_lookback_mins`。这允许向交易平台发出的请求利用可用于对账的最大执行历史记录。
 
 ## warning 警告
 
@@ -406,11 +406,11 @@ def orders_for_exec_spawn(self, exec_spawn_id: ClientOrderId) -> list[Order]:
 
 > Additionally, some venues may filter or drop execution information under certain conditions, resulting in further information loss. This would not occur if all events were persisted in the cache database.
 >
-> 此外，某些交易场所可能会在某些条件下过滤或删除执行信息，从而导致进一步的信息丢失。如果所有事件都持久化在缓存数据库中，则不会发生这种情况。
+> 此外，某些交易平台可能会在某些条件下过滤或删除执行信息，从而导致进一步的信息丢失。如果所有事件都持久化在缓存数据库中，则不会发生这种情况。
 
 > Each strategy can also be configured to claim any external orders for an instrument ID generated during reconciliation using the `external_order_claims` configuration parameter. This is useful in situations where, at system start, there is no cached state or it is desirable for a strategy to resume its operations and continue managing existing open orders at the venue for an instrument.
 >
-> 还可以将每个策略配置为使用 `external_order_claims` 配置参数声明对账期间生成的工具 ID 的任何外部订单。这在系统启动时没有缓存状态或希望策略恢复其操作并继续管理交易场所中工具的现有未平仓订单的情况下非常有用。
+> 还可以将每个策略配置为使用 `external_order_claims` 配置参数声明对账期间生成的工具 ID 的任何外部订单。这在系统启动时没有缓存状态或希望策略恢复其操作并继续管理交易平台中工具的现有未平仓订单的情况下非常有用。
 
 ## info 信息
 
@@ -439,7 +439,7 @@ def orders_for_exec_spawn(self, exec_spawn_id: ClientOrderId) -> list[Order]:
 >     *   If any trade reports are missing, inferred `OrderFilled` events are generated  如果缺少任何交易报告，则生成推断的 `OrderFilled` 事件
 >     *   If any client order ID is not recognized or an order report lacks a client order ID, external order events are generated  如果任何客户端订单 ID 未被识别或订单报告缺少客户端订单 ID，则生成外部订单事件
 > *   Position Reconciliation:  头寸对账：
->     *   Ensure the net position per instrument matches the position reports returned from the venue  确保每个工具的净头寸与从交易场所返回的头寸报告匹配
+>     *   Ensure the net position per instrument matches the position reports returned from the venue  确保每个工具的净头寸与从交易平台返回的头寸报告匹配
 >     *   If the position state resulting from order reconciliation does not match the external state, external order events will be generated to resolve discrepancies  如果订单对账产生的头寸状态与外部状态不匹配，将生成外部订单事件以解决差异
 > *   If reconciliation fails, the system will not continue to start, and an error will be logged.  如果对账失败，系统将不会继续启动，并且会记录错误。
 
@@ -447,7 +447,7 @@ def orders_for_exec_spawn(self, exec_spawn_id: ClientOrderId) -> list[Order]:
 
 > The current reconciliation procedure can experience state mismatches if the lookback window is misconfigured or if the venue omits certain order or trade reports due to filter conditions.
 >
-> 如果回溯窗口配置错误，或者交易场所由于过滤条件而省略了某些订单或交易报告，则当前的对账过程可能会遇到状态不匹配。
+> 如果回溯窗口配置错误，或者交易平台由于过滤条件而省略了某些订单或交易报告，则当前的对账过程可能会遇到状态不匹配。
 
 > If you encounter reconciliation issues, drop any cached state or ensure the account is flat at system shutdown and startup.
 >
