@@ -165,22 +165,3 @@
 > By configuring these parameters thoughtfully, you can ensure that your trading system operates efficiently, handles orders correctly, and remains resilient in the face of potential issues, such as lost events or conflicting data.
 >
 > 通过仔细配置这些参数，您可以确保您的交易系统高效运行，正确处理订单，并在面对潜在问题（例如事件丢失或数据冲突）时保持弹性。
-
-Previous
-Backtesting
-Next
-Adapters
-Configuration
-Execution Engine configuration
-Strategy configuration
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-回溯测试
-下一篇
-适配器
-配置
-执行引擎配置
-策略配置
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
-
