@@ -2,7 +2,7 @@
 
 > NautilusTrader is modularly designed to work with adapters, enabling connectivity to trading venues and data providers by converting their raw APIs into a unified interface.
 >
-> NautilusTrader 采用模块化设计，可与适配器配合使用，通过将其原始 API 转换为统一接口来实现与交易场所和数据提供商的连接。
+> NautilusTrader 采用模块化设计，可与适配器配合使用，通过将其原始 API 转换为统一接口来实现与交易平台和数据提供商的连接。
 
 > The following integrations are currently supported:
 >
@@ -20,7 +20,7 @@
 | Interactive Brokers | INTERACTIVE_BROKERS | Brokerage (multi-venue)     | status | Guide |
 
 > *   **ID:** The default client ID for the integrations adapter clients.  **ID：** 集成适配器客户端的默认客户端 ID。
-> *   **Type:** The type of integration (often the venue type).  **类型：** 集成类型（通常是交易场所类型）。
+> *   **Type:** The type of integration (often the venue type).  **类型：** 集成类型（通常是交易平台类型）。
 
 ## Status 状态
 
