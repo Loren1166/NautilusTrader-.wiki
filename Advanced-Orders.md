@@ -55,27 +55,3 @@
 > You should be aware of the margin requirements of positions, as bracketing a position will consume more order margin.
 >
 > 您应该注意头寸的保证金要求，因为括号订单会消耗更多的订单保证金。
-
-Previous
-Custom Data
-Next
-Emulated Orders
-Order Lists
-Contingency Types
-One Triggers the Other (OTO)
-One Cancels the Other (OCO)
-One Updates the Other (OUO)
-Bracket Orders
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-自定义数据
-下一篇
-模拟订单
-订单列表
-附带类型
-一个触发另一个 (OTO)
-一个取消另一个 (OCO)
-一个更新另一个 (OUO)
-括号订单
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
