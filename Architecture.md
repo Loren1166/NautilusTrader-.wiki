@@ -274,16 +274,3 @@ Every attempt has been made to accurately document the possible exceptions which
 > 为了获得最佳性能，并防止与 Python 的内存模型和相等性相关的潜在问题，强烈建议在单独的进程中运行每个交易实例。
 
 ---
-
-**Previous**  
-Overview  
-**上一步**  
-概述  
-
-**Next**  
-Strategies  
-**下一步**  
-策略  
-
-© 2024 Nautech Systems Pty Ltd. All rights reserved.  
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
