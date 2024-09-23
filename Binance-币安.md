@@ -1369,7 +1369,7 @@ class BinanceTicker(Data)
 
 > Parameters:
 >
-> *   `instrument_id` (`InstrumentId`): The instrument ID.  `instrument_id` (`InstrumentId`)：工具 ID。
+> *   `instrument_id` (`InstrumentId`): The instrument ID.  `instrument_id` (`InstrumentId`)：Instrument ID。
 > *   `price_change` (`Decimal`): The price change.  `price_change` (`Decimal`)：价格变化。
 > *   `price_change_percent` (`Decimal`): The price change percent.  `price_change_percent` (`Decimal`)：价格变化百分比。
 > *   `weighted_avg_price` (`Decimal`): The weighted average price.  `weighted_avg_price` (`Decimal`)：加权平均价格。
@@ -1510,7 +1510,7 @@ class BinanceFuturesDataClient(BinanceCommonDataClient)
 > *   `msgbus` (`MessageBus`): The message bus for the client.  `msgbus` (`MessageBus`)：客户端的消息总线。
 > *   `cache` (`Cache`): The cache for the client.  `cache` (`Cache`)：客户端的缓存。
 > *   `clock` (`LiveClock`): The clock for the client.  `clock` (`LiveClock`)：客户端的时钟。
-> *   `instrument_provider` (`InstrumentProvider`): The instrument provider.  `instrument_provider` (`InstrumentProvider`)：工具提供程序。
+> *   `instrument_provider` (`InstrumentProvider`): The instrument provider.  `instrument_provider` (`InstrumentProvider`)：Instrument适配器。
 > *   `base_url_ws` (`str`): The base URL for the WebSocket client.  `base_url_ws` (`str`)：WebSocket 客户端的基本 URL。
 > *   `config` (`BinanceDataClientConfig`): The configuration for the client.  `config` (`BinanceDataClientConfig`)：客户端的配置。
 > *   `account_type` (`BinanceAccountType`, default `'USDT_FUTURE'`): The account type for the client.  `account_type` (`BinanceAccountType`，默认值 `'USDT_FUTURE'`)：客户端的账户类型。
@@ -1789,7 +1789,7 @@ def request_instrument(self, instrument_id: InstrumentId, correlation_id: UUID4,
     ----------
     instrument_id : InstrumentId
         The instrument ID for the request.
-        # 请求的工具 ID。
+        # 请求的Instrument ID。
     correlation_id : UUID4
         The correlation ID for the request.
         # 请求的相关性 ID。
@@ -1835,7 +1835,7 @@ def request_order_book_snapshot(self, instrument_id: InstrumentId, limit: int, c
     ----------
     instrument_id : InstrumentId
         The instrument ID for the order book snapshot request.
-        # 订单簿快照请求的工具 ID。
+        # 订单簿快照请求的Instrument ID。
     limit : int
         The limit on the depth of the order book snapshot.
         # 订单簿快照的深度限制。
@@ -1854,7 +1854,7 @@ def request_quote_ticks(self, instrument_id: InstrumentId, limit: int, correlati
     ----------
     instrument_id : InstrumentId
         The tick instrument ID for the request.
-        # 请求的报价工具 ID。
+        # 请求的报价Instrument ID。
     limit : int
         The limit for the number of returned ticks.
         # 返回的报价数量限制。
@@ -1880,7 +1880,7 @@ def request_trade_ticks(self, instrument_id: InstrumentId, limit: int, correlati
     ----------
     instrument_id : InstrumentId
         The tick instrument ID for the request.
-        # 请求的交易工具 ID。
+        # 请求的交易Instrument ID。
     limit : int
         The limit for the number of returned ticks.
         # 返回的交易数量限制。
@@ -2024,7 +2024,7 @@ def subscribe_bars(self, bar_type: BarType) -> void:
 def subscribe_instrument(self, instrument_id: InstrumentId) -> void:
     """
     Subscribe to the Instrument with the given instrument ID.
-    # 订阅具有给定工具 ID 的工具。
+    # 订阅具有给定Instrument ID 的Instrument。
 
     """
     ...
@@ -2037,7 +2037,7 @@ def subscribe_instrument_close(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to subscribe to.
-        # 要订阅的报价工具。
+        # 要订阅的报价Instrument。
 
     """
     ...
@@ -2050,7 +2050,7 @@ def subscribe_instrument_status(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to subscribe to.
-        # 要订阅的报价工具。
+        # 要订阅的报价Instrument。
 
     """
     ...
@@ -2058,7 +2058,7 @@ def subscribe_instrument_status(self, instrument_id: InstrumentId) -> void:
 def subscribe_instruments(self) -> void:
     """
     Subscribe to all Instrument data.
-    # 订阅所有工具数据。
+    # 订阅所有Instrument数据。
 
     """
     ...
@@ -2071,7 +2071,7 @@ def subscribe_order_book_deltas(self, instrument_id: InstrumentId, book_type: Bo
     ----------
     instrument_id : InstrumentId
         The order book instrument to subscribe to.
-        # 要订阅的订单簿工具。
+        # 要订阅的订单簿Instrument。
     book_type : BookType {L1_MBP, L2_MBP, L3_MBO}
         The order book type.
         # 订单簿类型。
@@ -2093,7 +2093,7 @@ def subscribe_order_book_snapshots(self, instrument_id: InstrumentId, book_type:
     ----------
     instrument_id : InstrumentId
         The order book instrument to subscribe to.
-        # 要订阅的订单簿工具。
+        # 要订阅的订单簿Instrument。
     book_type : BookType {L1_MBP, L2_MBP, L3_MBO}
         The order book level.
         # 订单簿级别。
@@ -2115,7 +2115,7 @@ def subscribe_quote_ticks(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to subscribe to.
-        # 要订阅的报价工具。
+        # 要订阅的报价Instrument。
 
     """
     ...
@@ -2128,7 +2128,7 @@ def subscribe_trade_ticks(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to subscribe to.
-        # 要订阅的交易工具。
+        # 要订阅的交易Instrument。
 
     """
     ...
@@ -2290,7 +2290,7 @@ def unsubscribe_instrument(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The instrument to unsubscribe from.
-        # 要取消订阅的工具。
+        # 要取消订阅的Instrument。
 
     """
     ...
@@ -2303,7 +2303,7 @@ def unsubscribe_instrument_close(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to unsubscribe from.
-        # 要取消订阅的报价工具。
+        # 要取消订阅的报价Instrument。
 
     """
     ...
@@ -2316,7 +2316,7 @@ def unsubscribe_instrument_status(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The instrument status updates to unsubscribe from.
-        # 要取消订阅的工具状态更新。
+        # 要取消订阅的Instrument状态更新。
 
     """
     ...
@@ -2324,7 +2324,7 @@ def unsubscribe_instrument_status(self, instrument_id: InstrumentId) -> void:
 def unsubscribe_instruments(self) -> void:
     """
     Unsubscribe from all Instrument data.
-    # 取消订阅所有工具数据。
+    # 取消订阅所有Instrument数据。
 
     """
     ...
@@ -2337,7 +2337,7 @@ def unsubscribe_order_book_deltas(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The order book instrument to unsubscribe from.
-        # 要取消订阅的订单簿工具。
+        # 要取消订阅的订单簿Instrument。
 
     """
     ...
@@ -2350,7 +2350,7 @@ def unsubscribe_order_book_snapshots(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The order book instrument to unsubscribe from.
-        # 要取消订阅的订单簿工具。
+        # 要取消订阅的订单簿Instrument。
 
     """
     ...
@@ -2363,7 +2363,7 @@ def unsubscribe_quote_ticks(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to unsubscribe from.
-        # 要取消订阅的报价工具。
+        # 要取消订阅的报价Instrument。
 
     """
     ...
@@ -2376,7 +2376,7 @@ def unsubscribe_trade_ticks(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to unsubscribe from.
-        # 要取消订阅的交易工具。
+        # 要取消订阅的交易Instrument。
 
     """
     ...
@@ -2567,7 +2567,7 @@ class BinanceFuturesExecutionClient(BinanceCommonExecutionClient)
 > *   `msgbus` (`MessageBus`): The message bus for the client.  `msgbus` (`MessageBus`)：客户端的消息总线。
 > *   `cache` (`Cache`): The cache for the client.  `cache` (`Cache`)：客户端的缓存。
 > *   `clock` (`LiveClock`): The clock for the client.  `clock` (`LiveClock`)：客户端的时钟。
-> *   `instrument_provider` (`BinanceFuturesInstrumentProvider`): The instrument provider.  `instrument_provider` (`BinanceFuturesInstrumentProvider`)：工具提供程序。
+> *   `instrument_provider` (`BinanceFuturesInstrumentProvider`): The instrument provider.  `instrument_provider` (`BinanceFuturesInstrumentProvider`)：Instrument适配器。
 > *   `base_url_ws` (`str`): The base URL for the WebSocket client.  `base_url_ws` (`str`)：WebSocket 客户端的基本 URL。
 > *   `config` (`BinanceExecClientConfig`): The configuration for the client.  `config` (`BinanceExecClientConfig`)：客户端的配置。
 > *   `account_type` (`BinanceAccountType`, default `'USDT_FUTURE'`): The account type for the client.  `account_type` (`BinanceAccountType`，默认值 `'USDT_FUTURE'`)：客户端的账户类型。
@@ -2792,7 +2792,7 @@ async def generate_fill_reports(self, instrument_id: InstrumentId | None = None,
     ----------
     instrument_id : InstrumentId, optional
         The instrument ID query filter.
-        # 工具 ID 查询过滤器。
+        # Instrument ID 查询过滤器。
     venue_order_id : VenueOrderId, optional
         The venue order ID (assigned by the venue) query filter.
         # 交易平台订单 ID（由交易平台分配）查询过滤器。
@@ -2838,7 +2838,7 @@ def generate_order_accepted(self, strategy_id: StrategyId, instrument_id: Instru
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -2863,7 +2863,7 @@ def generate_order_cancel_rejected(self, strategy_id: StrategyId, instrument_id:
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -2891,7 +2891,7 @@ def generate_order_canceled(self, strategy_id: StrategyId, instrument_id: Instru
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -2916,7 +2916,7 @@ def generate_order_expired(self, strategy_id: StrategyId, instrument_id: Instrum
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -2941,7 +2941,7 @@ def generate_order_filled(self, strategy_id: StrategyId, instrument_id: Instrume
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -2995,7 +2995,7 @@ def generate_order_modify_rejected(self, strategy_id: StrategyId, instrument_id:
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -3023,7 +3023,7 @@ def generate_order_rejected(self, strategy_id: StrategyId, instrument_id: Instru
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -3047,7 +3047,7 @@ async def generate_order_status_report(self, instrument_id: InstrumentId, client
     ----------
     instrument_id : InstrumentId
         The instrument ID for the report.
-        # 报告的工具 ID。
+        # 报告的Instrument ID。
     client_order_id : ClientOrderId, optional
         The client order ID for the report.
         # 报告的客户端订单 ID。
@@ -3077,7 +3077,7 @@ async def generate_order_status_reports(self, instrument_id: InstrumentId | None
     ----------
     instrument_id : InstrumentId, optional
         The instrument ID query filter.
-        # 工具 ID 查询过滤器。
+        # Instrument ID 查询过滤器。
     start : pd.Timestamp, optional
         The start datetime (UTC) query filter.
         # 开始日期时间（UTC）查询过滤器。
@@ -3106,7 +3106,7 @@ def generate_order_submitted(self, strategy_id: StrategyId, instrument_id: Instr
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -3128,7 +3128,7 @@ def generate_order_triggered(self, strategy_id: StrategyId, instrument_id: Instr
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -3153,7 +3153,7 @@ def generate_order_updated(self, strategy_id: StrategyId, instrument_id: Instrum
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -3189,7 +3189,7 @@ async def generate_position_status_reports(self, instrument_id: InstrumentId | N
     ----------
     instrument_id : InstrumentId, optional
         The instrument ID query filter.
-        # 工具 ID 查询过滤器。
+        # Instrument ID 查询过滤器。
     start : pd.Timestamp, optional
         The start datetime (UTC) query filter.
         # 开始日期时间（UTC）查询过滤器。
@@ -3555,7 +3555,7 @@ def venue(self) -> Venue | None:
 
 ## Providers 提供程序
 
-### class BinanceFuturesInstrumentProvider 币安期货工具提供程序
+### class BinanceFuturesInstrumentProvider 币安期货Instrument适配器
 
 ```python
 class BinanceFuturesInstrumentProvider(InstrumentProvider)
@@ -3563,7 +3563,7 @@ class BinanceFuturesInstrumentProvider(InstrumentProvider)
 
 > Provides a means of loading instruments from the Binance Futures exchange.
 >
-> 提供从币安期货交易所加载工具的方法。
+> 提供从币安期货交易所加载Instrument的方法。
 
 > Parameters:
 >
@@ -3574,7 +3574,7 @@ class BinanceFuturesInstrumentProvider(InstrumentProvider)
 async def load_all_async(self, filters: dict | None = None) -> None:
     """
     Load the latest instruments into the provider asynchronously, optionally applying the given filters.
-    # 异步加载最新的工具到提供程序中，可选地应用给定的过滤器。
+    # 异步加载最新的Instrument到提供程序中，可选地应用给定的过滤器。
 
     """
     ...
@@ -3587,10 +3587,10 @@ async def load_ids_async(self, instrument_ids: list[InstrumentId], filters: dict
     ----------
     instrument_ids : list[InstrumentId]
         The instrument IDs to load.
-        # 要加载的工具 ID。
+        # 要加载的Instrument ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易平台的工具加载过滤器。
+        # 要应用的特定于交易平台的Instrument加载过滤器。
 
     Raises
     ------
@@ -3608,10 +3608,10 @@ async def load_async(self, instrument_id: InstrumentId, filters: dict | None = N
     ----------
     instrument_id : InstrumentId
         The instrument ID to load.
-        # 要加载的工具 ID。
+        # 要加载的Instrument ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易平台的工具加载过滤器。
+        # 要应用的特定于交易平台的Instrument加载过滤器。
 
     Raises
     ------
@@ -3629,7 +3629,7 @@ def add(self, instrument: Instrument) -> None:
     ----------
     instrument : Instrument
         The instrument to add.
-        # 要添加的工具。
+        # 要添加的Instrument。
 
     """
     ...
@@ -3642,7 +3642,7 @@ def add_bulk(self, instruments: list[Instrument]) -> None:
     ----------
     instruments : list[Instrument]
         The instruments to add.
-        # 要添加的工具。
+        # 要添加的Instrument。
 
     """
     ...
@@ -3713,7 +3713,7 @@ def find(self, instrument_id: InstrumentId) -> Instrument | None:
     ----------
     instrument_id : InstrumentId
         The ID for the instrument
-        # 工具的 ID
+        # Instrument的 ID
 
     Returns
     -------
@@ -3764,10 +3764,10 @@ def load(self, instrument_id: InstrumentId, filters: dict | None = None) -> None
     ----------
     instrument_id : InstrumentId
         The instrument ID to load.
-        # 要加载的工具 ID。
+        # 要加载的Instrument ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易平台的工具加载过滤器。
+        # 要应用的特定于交易平台的Instrument加载过滤器。
 
     """
     ...
@@ -3780,7 +3780,7 @@ def load_all(self, filters: dict | None = None) -> None:
     ----------
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易平台的工具加载过滤器。
+        # 要应用的特定于交易平台的Instrument加载过滤器。
 
     """
     ...
@@ -3793,10 +3793,10 @@ def load_ids(self, instrument_ids: list[InstrumentId], filters: dict | None = No
     ----------
     instrument_ids : list[InstrumentId]
         The instrument IDs to load.
-        # 要加载的工具 ID。
+        # 要加载的Instrument ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易平台的工具加载过滤器。
+        # 要应用的特定于交易平台的Instrument加载过滤器。
 
     """
     ...
@@ -3816,11 +3816,11 @@ class BinanceFuturesMarkPriceUpdate(Data)
 
 > Parameters:
 >
-> *   `instrument_id` (`InstrumentId`): The instrument ID for the update.  `instrument_id` (`InstrumentId`)：更新的工具 ID。
-> *   `mark` (`Price`): The mark price for the instrument.  `mark` (`Price`)：工具的标记价格。
-> *   `index` (`Price`): The index price for the instrument.  `index` (`Price`)：工具的指数价格。
-> *   `estimated_settle` (`Price`): The estimated settle price for the instrument (only useful in the last hour before the settlement starts).  `estimated_settle` (`Price`)：工具的估计结算价格（仅在结算开始前最后一小时有用）。
-> *   `funding_rate` (`Decimal`): The current funding rate for the instrument.  `funding_rate` (`Decimal`)：工具的当前资金费率。
+> *   `instrument_id` (`InstrumentId`): The instrument ID for the update.  `instrument_id` (`InstrumentId`)：更新的Instrument ID。
+> *   `mark` (`Price`): The mark price for the instrument.  `mark` (`Price`)：Instrument的标记价格。
+> *   `index` (`Price`): The index price for the instrument.  `index` (`Price`)：Instrument的指数价格。
+> *   `estimated_settle` (`Price`): The estimated settle price for the instrument (only useful in the last hour before the settlement starts).  `estimated_settle` (`Price`)：Instrument的估计结算价格（仅在结算开始前最后一小时有用）。
+> *   `funding_rate` (`Decimal`): The current funding rate for the instrument.  `funding_rate` (`Decimal`)：Instrument的当前资金费率。
 > *   `ts_next_funding` (`uint64_t`): UNIX timestamp (nanoseconds) when next funding will occur.  `ts_next_funding` (`uint64_t`)：下一次资金发生时的 UNIX 时间戳（纳秒）。
 > *   `ts_event` (`uint64_t`): UNIX timestamp (nanoseconds) when the data event occurred.  `ts_event` (`uint64_t`)：数据事件发生时的 UNIX 时间戳（纳秒）。
 > *   `ts_init` (`uint64_t`): UNIX timestamp (nanoseconds) when the data object was initialized.  `ts_init` (`uint64_t`)：数据对象初始化时的 UNIX 时间戳（纳秒）。
@@ -3939,7 +3939,7 @@ class BinanceSpotDataClient(BinanceCommonDataClient)
 > *   `msgbus` (`MessageBus`): The message bus for the client.  `msgbus` (`MessageBus`)：客户端的消息总线。
 > *   `cache` (`Cache`): The cache for the client.  `cache` (`Cache`)：客户端的缓存。
 > *   `clock` (`LiveClock`): The clock for the client.  `clock` (`LiveClock`)：客户端的时钟。
-> *   `instrument_provider` (`InstrumentProvider`): The instrument provider.  `instrument_provider` (`InstrumentProvider`)：工具提供程序。
+> *   `instrument_provider` (`InstrumentProvider`): The instrument provider.  `instrument_provider` (`InstrumentProvider`)：Instrument适配器。
 > *   `base_url_ws` (`str`): The base URL for the WebSocket client.  `base_url_ws` (`str`)：WebSocket 客户端的基本 URL。
 > *   `config` (`BinanceDataClientConfig`): The configuration for the client.  `config` (`BinanceDataClientConfig`)：客户端的配置。
 > *   `account_type` (`BinanceAccountType`, default `'SPOT'`): The account type for the client.  `account_type` (`BinanceAccountType`，默认值 `'SPOT'`)：客户端的账户类型。
@@ -4218,7 +4218,7 @@ def request_instrument(self, instrument_id: InstrumentId, correlation_id: UUID4,
     ----------
     instrument_id : InstrumentId
         The instrument ID for the request.
-        # 请求的工具 ID。
+        # 请求的Instrument ID。
     correlation_id : UUID4
         The correlation ID for the request.
         # 请求的相关性 ID。
@@ -4264,7 +4264,7 @@ def request_order_book_snapshot(self, instrument_id: InstrumentId, limit: int, c
     ----------
     instrument_id : InstrumentId
         The instrument ID for the order book snapshot request.
-        # 订单簿快照请求的工具 ID。
+        # 订单簿快照请求的Instrument ID。
     limit : int
         The limit on the depth of the order book snapshot.
         # 订单簿快照的深度限制。
@@ -4283,7 +4283,7 @@ def request_quote_ticks(self, instrument_id: InstrumentId, limit: int, correlati
     ----------
     instrument_id : InstrumentId
         The tick instrument ID for the request.
-        # 请求的报价工具 ID。
+        # 请求的报价Instrument ID。
     limit : int
         The limit for the number of returned ticks.
         # 返回的报价数量限制。
@@ -4309,7 +4309,7 @@ def request_trade_ticks(self, instrument_id: InstrumentId, limit: int, correlati
     ----------
     instrument_id : InstrumentId
         The tick instrument ID for the request.
-        # 请求的交易工具 ID。
+        # 请求的交易Instrument ID。
     limit : int
         The limit for the number of returned ticks.
         # 返回的交易数量限制。
@@ -4453,7 +4453,7 @@ def subscribe_bars(self, bar_type: BarType) -> void:
 def subscribe_instrument(self, instrument_id: InstrumentId) -> void:
     """
     Subscribe to the Instrument with the given instrument ID.
-    # 订阅具有给定工具 ID 的工具。
+    # 订阅具有给定Instrument ID 的Instrument。
 
     """
     ...
@@ -4466,7 +4466,7 @@ def subscribe_instrument_close(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to subscribe to.
-        # 要订阅的报价工具。
+        # 要订阅的报价Instrument。
 
     """
     ...
@@ -4479,7 +4479,7 @@ def subscribe_instrument_status(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to subscribe to.
-        # 要订阅的报价工具。
+        # 要订阅的报价Instrument。
 
     """
     ...
@@ -4487,7 +4487,7 @@ def subscribe_instrument_status(self, instrument_id: InstrumentId) -> void:
 def subscribe_instruments(self) -> void:
     """
     Subscribe to all Instrument data.
-    # 订阅所有工具数据。
+    # 订阅所有Instrument数据。
 
     """
     ...
@@ -4500,7 +4500,7 @@ def subscribe_order_book_deltas(self, instrument_id: InstrumentId, book_type: Bo
     ----------
     instrument_id : InstrumentId
         The order book instrument to subscribe to.
-        # 要订阅的订单簿工具。
+        # 要订阅的订单簿Instrument。
     book_type : BookType {L1_MBP, L2_MBP, L3_MBO}
         The order book type.
         # 订单簿类型。
@@ -4522,7 +4522,7 @@ def subscribe_order_book_snapshots(self, instrument_id: InstrumentId, book_type:
     ----------
     instrument_id : InstrumentId
         The order book instrument to subscribe to.
-        # 要订阅的订单簿工具。
+        # 要订阅的订单簿Instrument。
     book_type : BookType {L1_MBP, L2_MBP, L3_MBO}
         The order book level.
         # 订单簿级别。
@@ -4544,7 +4544,7 @@ def subscribe_quote_ticks(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to subscribe to.
-        # 要订阅的报价工具。
+        # 要订阅的报价Instrument。
 
     """
     ...
@@ -4557,7 +4557,7 @@ def subscribe_trade_ticks(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to subscribe to.
-        # 要订阅的交易工具。
+        # 要订阅的交易Instrument。
 
     """
     ...
@@ -4719,7 +4719,7 @@ def unsubscribe_instrument(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The instrument to unsubscribe from.
-        # 要取消订阅的工具。
+        # 要取消订阅的Instrument。
 
     """
     ...
@@ -4732,7 +4732,7 @@ def unsubscribe_instrument_close(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to unsubscribe from.
-        # 要取消订阅的报价工具。
+        # 要取消订阅的报价Instrument。
 
     """
     ...
@@ -4745,7 +4745,7 @@ def unsubscribe_instrument_status(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The instrument status updates to unsubscribe from.
-        # 要取消订阅的工具状态更新。
+        # 要取消订阅的Instrument状态更新。
 
     """
     ...
@@ -4753,7 +4753,7 @@ def unsubscribe_instrument_status(self, instrument_id: InstrumentId) -> void:
 def unsubscribe_instruments(self) -> void:
     """
     Unsubscribe from all Instrument data.
-    # 取消订阅所有工具数据。
+    # 取消订阅所有Instrument数据。
 
     """
     ...
@@ -4766,7 +4766,7 @@ def unsubscribe_order_book_deltas(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The order book instrument to unsubscribe from.
-        # 要取消订阅的订单簿工具。
+        # 要取消订阅的订单簿Instrument。
 
     """
     ...
@@ -4779,7 +4779,7 @@ def unsubscribe_order_book_snapshots(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The order book instrument to unsubscribe from.
-        # 要取消订阅的订单簿工具。
+        # 要取消订阅的订单簿Instrument。
 
     """
     ...
@@ -4792,7 +4792,7 @@ def unsubscribe_quote_ticks(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to unsubscribe from.
-        # 要取消订阅的报价工具。
+        # 要取消订阅的报价Instrument。
 
     """
     ...
@@ -4805,7 +4805,7 @@ def unsubscribe_trade_ticks(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to unsubscribe from.
-        # 要取消订阅的交易工具。
+        # 要取消订阅的交易Instrument。
 
     """
     ...
@@ -4969,7 +4969,7 @@ class BinanceSpotExecutionClient(BinanceCommonExecutionClient)
 > *   `msgbus` (`MessageBus`): The message bus for the client.  `msgbus` (`MessageBus`)：客户端的消息总线。
 > *   `cache` (`Cache`): The cache for the client.  `cache` (`Cache`)：客户端的缓存。
 > *   `clock` (`LiveClock`): The clock for the client.  `clock` (`LiveClock`)：客户端的时钟。
-> *   `instrument_provider` (`BinanceSpotInstrumentProvider`): The instrument provider.  `instrument_provider` (`BinanceSpotInstrumentProvider`)：工具提供程序。
+> *   `instrument_provider` (`BinanceSpotInstrumentProvider`): The instrument provider.  `instrument_provider` (`BinanceSpotInstrumentProvider`)：Instrument适配器。
 > *   `base_url_ws` (`str`): The base URL for the WebSocket client.  `base_url_ws` (`str`)：WebSocket 客户端的基本 URL。
 > *   `config` (`BinanceExecClientConfig`): The configuration for the client.  `config` (`BinanceExecClientConfig`)：客户端的配置。
 > *   `account_type` (`BinanceAccountType`, default `'SPOT'`): The account type for the client.  `account_type` (`BinanceAccountType`，默认值 `'SPOT'`)：客户端的账户类型。
@@ -5194,7 +5194,7 @@ async def generate_fill_reports(self, instrument_id: InstrumentId | None = None,
     ----------
     instrument_id : InstrumentId, optional
         The instrument ID query filter.
-        # 工具 ID 查询过滤器。
+        # Instrument ID 查询过滤器。
     venue_order_id : VenueOrderId, optional
         The venue order ID (assigned by the venue) query filter.
         # 交易平台订单 ID（由交易平台分配）查询过滤器。
@@ -5240,7 +5240,7 @@ def generate_order_accepted(self, strategy_id: StrategyId, instrument_id: Instru
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -5265,7 +5265,7 @@ def generate_order_cancel_rejected(self, strategy_id: StrategyId, instrument_id:
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -5293,7 +5293,7 @@ def generate_order_canceled(self, strategy_id: StrategyId, instrument_id: Instru
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -5318,7 +5318,7 @@ def generate_order_expired(self, strategy_id: StrategyId, instrument_id: Instrum
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -5343,7 +5343,7 @@ def generate_order_filled(self, strategy_id: StrategyId, instrument_id: Instrume
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -5397,7 +5397,7 @@ def generate_order_modify_rejected(self, strategy_id: StrategyId, instrument_id:
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -5425,7 +5425,7 @@ def generate_order_rejected(self, strategy_id: StrategyId, instrument_id: Instru
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -5449,7 +5449,7 @@ async def generate_order_status_report(self, instrument_id: InstrumentId, client
     ----------
     instrument_id : InstrumentId
         The instrument ID for the report.
-        # 报告的工具 ID。
+        # 报告的Instrument ID。
     client_order_id : ClientOrderId, optional
         The client order ID for the report.
         # 报告的客户端订单 ID。
@@ -5479,7 +5479,7 @@ async def generate_order_status_reports(self, instrument_id: InstrumentId | None
     ----------
     instrument_id : InstrumentId, optional
         The instrument ID query filter.
-        # 工具 ID 查询过滤器。
+        # Instrument ID 查询过滤器。
     start : pd.Timestamp, optional
         The start datetime (UTC) query filter.
         # 开始日期时间（UTC）查询过滤器。
@@ -5508,7 +5508,7 @@ def generate_order_submitted(self, strategy_id: StrategyId, instrument_id: Instr
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -5530,7 +5530,7 @@ def generate_order_triggered(self, strategy_id: StrategyId, instrument_id: Instr
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -5555,7 +5555,7 @@ def generate_order_updated(self, strategy_id: StrategyId, instrument_id: Instrum
         # 与事件关联的策略 ID。
     instrument_id : InstrumentId
         The instrument ID.
-        # 工具 ID。
+        # Instrument ID。
     client_order_id : ClientOrderId
         The client order ID.
         # 客户端订单 ID。
@@ -5591,7 +5591,7 @@ async def generate_position_status_reports(self, instrument_id: InstrumentId | N
     ----------
     instrument_id : InstrumentId, optional
         The instrument ID query filter.
-        # 工具 ID 查询过滤器。
+        # Instrument ID 查询过滤器。
     start : pd.Timestamp, optional
         The start datetime (UTC) query filter.
         # 开始日期时间（UTC）查询过滤器。
@@ -5957,7 +5957,7 @@ def venue(self) -> Venue | None:
 
 ## Providers 提供程序
 
-### class BinanceSpotInstrumentProvider 币安现货工具提供程序
+### class BinanceSpotInstrumentProvider 币安现货Instrument适配器
 
 ```python
 class BinanceSpotInstrumentProvider(InstrumentProvider)
@@ -5965,7 +5965,7 @@ class BinanceSpotInstrumentProvider(InstrumentProvider)
 
 > Provides a means of loading instruments from the Binance Spot/Margin exchange.
 >
-> 提供从币安现货/保证金交易所加载工具的方法。
+> 提供从币安现货/保证金交易所加载Instrument的方法。
 
 > Parameters:
 >
@@ -5979,7 +5979,7 @@ class BinanceSpotInstrumentProvider(InstrumentProvider)
 async def load_all_async(self, filters: dict | None = None) -> None:
     """
     Load the latest instruments into the provider asynchronously, optionally applying the given filters.
-    # 异步加载最新的工具到提供程序中，可选地应用给定的过滤器。
+    # 异步加载最新的Instrument到提供程序中，可选地应用给定的过滤器。
 
     """
     ...
@@ -5992,10 +5992,10 @@ async def load_ids_async(self, instrument_ids: list[InstrumentId], filters: dict
     ----------
     instrument_ids : list[InstrumentId]
         The instrument IDs to load.
-        # 要加载的工具 ID。
+        # 要加载的Instrument ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易平台的工具加载过滤器。
+        # 要应用的特定于交易平台的Instrument加载过滤器。
 
     Raises
     ------
@@ -6013,10 +6013,10 @@ async def load_async(self, instrument_id: InstrumentId, filters: dict | None = N
     ----------
     instrument_id : InstrumentId
         The instrument ID to load.
-        # 要加载的工具 ID。
+        # 要加载的Instrument ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易平台的工具加载过滤器。
+        # 要应用的特定于交易平台的Instrument加载过滤器。
 
     Raises
     ------
@@ -6034,7 +6034,7 @@ def add(self, instrument: Instrument) -> None:
     ----------
     instrument : Instrument
         The instrument to add.
-        # 要添加的工具。
+        # 要添加的Instrument。
 
     """
     ...
@@ -6047,7 +6047,7 @@ def add_bulk(self, instruments: list[Instrument]) -> None:
     ----------
     instruments : list[Instrument]
         The instruments to add.
-        # 要添加的工具。
+        # 要添加的Instrument。
 
     """
     ...
@@ -6118,7 +6118,7 @@ def find(self, instrument_id: InstrumentId) -> Instrument | None:
     ----------
     instrument_id : InstrumentId
         The ID for the instrument
-        # 工具的 ID
+        # Instrument的 ID
 
     Returns
     -------
@@ -6169,10 +6169,10 @@ def load(self, instrument_id: InstrumentId, filters: dict | None = None) -> None
     ----------
     instrument_id : InstrumentId
         The instrument ID to load.
-        # 要加载的工具 ID。
+        # 要加载的Instrument ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易平台的工具加载过滤器。
+        # 要应用的特定于交易平台的Instrument加载过滤器。
 
     """
     ...
@@ -6185,7 +6185,7 @@ def load_all(self, filters: dict | None = None) -> None:
     ----------
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易平台的工具加载过滤器。
+        # 要应用的特定于交易平台的Instrument加载过滤器。
 
     """
     ...
@@ -6198,10 +6198,10 @@ def load_ids(self, instrument_ids: list[InstrumentId], filters: dict | None = No
     ----------
     instrument_ids : list[InstrumentId]
         The instrument IDs to load.
-        # 要加载的工具 ID。
+        # 要加载的Instrument ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易平台的工具加载过滤器。
+        # 要应用的特定于交易平台的Instrument加载过滤器。
 
     """
     ...
