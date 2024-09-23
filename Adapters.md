@@ -10,28 +10,28 @@
 
 > *   `HttpClient`  HTTP 客户端
 > *   `WebSocketClient`  WebSocket 客户端
-> *   `InstrumentProvider`  工具提供程序
+> *   `InstrumentProvider`  Instrument适配器
 > *   `DataClient`  数据客户端
 > *   `ExecutionClient`  执行客户端
 
-## Instrument providers 工具提供程序
+## Instrument providers Instrument适配器
 
 > Instrument providers do as their name suggests - instantiating Nautilus `Instrument` objects by parsing the publisher or venues raw API.
 >
-> 工具提供程序顾名思义 - 通过解析发布者或交易平台的原始 API 来实例化 Nautilus `Instrument` 对象。
+> Instrument适配器顾名思义 - 通过解析发布者或交易平台的原始 API 来实例化 Nautilus `Instrument` 对象。
 
 > The use cases for the instruments available from an `InstrumentProvider` are either:
 >
-> `InstrumentProvider` 提供的工具的用例是：
+> `InstrumentProvider` 提供的Instrument的用例是：
 
-> *   Used standalone to discover the instruments available for an integration, using these for research or backtesting purposes.  独立使用以发现集成可用的工具，将它们用于研究或回测目的。
+> *   Used standalone to discover the instruments available for an integration, using these for research or backtesting purposes.  独立使用以发现集成可用的Instrument，将它们用于研究或回测目的。
 > *   Used in a sandbox or live environment context for consumption by actors/strategies.  在沙盒或实时环境上下文中使用，供参与者/策略使用。
 
 ### Research and backtesting 研究和回测
 
 > Here is an example of discovering the current instruments for the Binance Futures testnet:
 >
-> 以下是发现 Binance Futures 测试网当前工具的示例：
+> 以下是发现 Binance Futures 测试网当前Instrument的示例：
 
 ```python
 from nautilus_trader.adapters.binance.common.enums import BinanceAccountType
@@ -69,7 +69,7 @@ await provider.load_all_async()
 
 > **All instruments are automatically loaded on start:**
 >
-> **启动时自动加载所有工具：**
+> **启动时自动加载所有Instrument：**
 
 ```python
 from nautilus_trader.config import InstrumentProviderConfig
@@ -79,7 +79,7 @@ InstrumentProviderConfig(load_all=True)
 
 > **Only those instruments explicitly specified in the configuration are loaded on start:**
 >
-> **启动时仅加载配置中明确指定的工具：**
+> **启动时仅加载配置中明确指定的Instrument：**
 
 ```python
 InstrumentProviderConfig(load_ids=["BTCUSDT-PERP.BINANCE", "ETHUSDT-PERP.BINANCE"])
@@ -97,7 +97,7 @@ InstrumentProviderConfig(load_ids=["BTCUSDT-PERP.BINANCE", "ETHUSDT-PERP.BINANCE
 
 > An example of this is a `DataRequest` for an `Instrument`, which the `Actor` class implements (copied below). Any `Actor` or `Strategy` can call a `request_instrument` method with an `InstrumentId` to request the instrument from a `DataClient`.
 >
-> 这方面的一个例子是 `Instrument` 的 `DataRequest`，`Actor` 类实现了它（如下所示）。任何 `Actor` 或 `Strategy` 都可以使用 `InstrumentId` 调用 `request_instrument` 方法从 `DataClient` 请求工具。
+> 这方面的一个例子是 `Instrument` 的 `DataRequest`，`Actor` 类实现了它（如下所示）。任何 `Actor` 或 `Strategy` 都可以使用 `InstrumentId` 调用 `request_instrument` 方法从 `DataClient` 请求Instrument。
 
 > In this particular case, the `Actor` implements a separate method `request_instrument`. A similar type of `DataRequest` could be instantiated and called from anywhere and/or anytime in the actor/strategy code.
 >
