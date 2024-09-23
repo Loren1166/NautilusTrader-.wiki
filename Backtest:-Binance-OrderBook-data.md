@@ -1,8 +1,8 @@
-# Backtest: Binance OrderBook data 回溯测试：Binance 订单簿数据
+# Backtest: Binance OrderBook data 回测：Binance 订单簿数据
 
 > Tutorial for NautilusTrader a high-performance algorithmic trading platform and event driven backtester.
 >
-> NautilusTrader 教程，一个高性能算法交易平台和事件驱动的回溯测试器。
+> NautilusTrader 教程，一个高性能算法交易平台和事件驱动的回测器。
 
 > View source on GitHub.
 >
@@ -18,7 +18,7 @@
 
 > This tutorial runs through how to set up the data catalog and a `BacktestNode` to backtest an `OrderBookImbalance` strategy or order book data. This example requires you bring your own Binance order book data.
 >
-> 本教程介绍如何设置数据目录和 `BacktestNode` 以回溯测试 `OrderBookImbalance` 策略或订单簿数据。此示例要求您自带 Binance 订单簿数据。
+> 本教程介绍如何设置数据目录和 `BacktestNode` 以回测 `OrderBookImbalance` 策略或订单簿数据。此示例要求您自带 Binance 订单簿数据。
 
 ## Prerequisites 先决条件
 
@@ -127,7 +127,7 @@ print(len(deltas))
 deltas[:10]
 ```
 
-## Configure backtest 配置回溯测试
+## Configure backtest 配置回测
 
 ```python
 instrument = catalog.instruments()[0]
@@ -191,7 +191,7 @@ config = BacktestRunConfig(
 config
 ```
 
-## Run the backtest 运行回溯测试
+## Run the backtest 运行回测
 
 ```python
 node = BacktestNode(configs=[config])
@@ -212,31 +212,3 @@ engine.trader.generate_positions_report()
 
 engine.trader.generate_account_report(Venue("BINANCE"))
 ```
-
-Previous
-Backtest: FX bar data
-Next
-Databento data catalog
-Overview
-Prerequisites
-Imports
-Loading data
-Process deltas using a wrangler
-Set up data catalog
-Configure backtest
-Run the backtest
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-回溯测试：外汇柱状图数据
-下一篇
-Databento 数据目录
-概述
-先决条件
-导入
-加载数据
-使用整理器处理增量
-设置数据目录
-配置回溯测试
-运行回溯测试
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
