@@ -81,11 +81,11 @@ class MyDataPoint(Data):
 
 > These timestamps enable Nautilus to correctly order data streams for backtests using monotonically increasing `ts_init` UNIX nanoseconds.
 >
-> 这些时间戳使 Nautilus 能够使用单调递增的 `ts_init` UNIX 纳秒正确地对回溯测试的数据流进行排序。
+> 这些时间戳使 Nautilus 能够使用单调递增的 `ts_init` UNIX 纳秒正确地对回测的数据流进行排序。
 
 > We can now work with this data type for backtesting and live trading. For instance, we could now create an adapter which is able to parse and create objects of this type - and send them back to the DataEngine for consumption by subscribers.
 >
-> 我们现在可以使用此数据类型进行回溯测试和实时交易。例如，我们现在可以创建一个能够解析和创建此类型对象的适配器 - 并将它们发送回 DataEngine 以供订阅者使用。
+> 我们现在可以使用此数据类型进行回测和实时交易。例如，我们现在可以创建一个能够解析和创建此类型对象的适配器 - 并将它们发送回 DataEngine 以供订阅者使用。
 
 > You can subscribe to these custom data types within your actor/strategy in the following way:
 >
@@ -316,33 +316,3 @@ class GreeksData(Data):
         delta: float = 0.0,
   ) -> GreeksData: ...
 ```
-
-Previous
-Actors
-Next
-Advanced Orders
-Publishing and receiving signal data
-Option Greeks example
-Publishing and receiving data
-Writing and reading data using the cache
-Writing and reading data using a catalog
-Creating a custom data class automatically
-Custom data type stub
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-参与者
-下一篇
-高级订单
-发布和接收信号数据
-期权希腊字母示例
-发布和接收数据
-使用缓存写入和读取数据
-使用目录写入和读取数据
-自动创建自定义数据类
-自定义数据类型存根
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
-
-
-
-
