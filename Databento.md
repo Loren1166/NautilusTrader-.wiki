@@ -220,11 +220,11 @@
 >
 > 此架构仅表示最佳报价（报价和交易）。与 MBO 消息一样，某些消息携带交易信息，因此在解码 MBP-1 消息时，如果消息是交易，Nautilus 将生成一个 `QuoteTick` 和一个 `TradeTick`。
 
-### OHLCV (bar aggregates) OHLCV（柱状图聚合）
+### OHLCV (bar aggregates) OHLCV（K线聚合）
 
 > The Databento bar aggregation messages are timestamped at the open of the bar interval. The Nautilus decoder will normalize the `ts_event` timestamps to the close of the bar (original `ts_event` + bar interval).
 >
-> Databento 柱状图聚合消息的时间戳是柱状图间隔的开始时间。Nautilus 解码器会将 `ts_event` 时间戳规范化为柱状图的结束时间（原始 `ts_event` + 柱状图间隔）。
+> Databento K线聚合消息的时间戳是K线间隔的开始时间。Nautilus 解码器会将 `ts_event` 时间戳规范化为K线的结束时间（原始 `ts_event` + K线间隔）。
 
 ### Imbalance & Statistics 不平衡和统计
 
