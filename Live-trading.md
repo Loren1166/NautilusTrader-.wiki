@@ -24,7 +24,7 @@
 
 > The `LiveExecEngineConfig` sets up the live execution engine, managing order processing, execution events, and reconciliation with trading venues. The following outlines the main configuration options.
 >
-> `LiveExecEngineConfig` 设置实时执行引擎，管理订单处理、执行事件以及与交易场所的对账。以下概述了主要的配置选项。
+> `LiveExecEngineConfig` 设置实时执行引擎，管理订单处理、执行事件以及与交易平台的对账。以下概述了主要的配置选项。
 
 ## info 信息
 
@@ -36,13 +36,13 @@
 
 > **Purpose:** Ensures that the system state remains consistent with the trading venue by recovering any missed events, such as order and position status updates.
 >
-> **目的：** 通过恢复任何错过的事件（例如订单和头寸状态更新）来确保系统状态与交易场所保持一致。
+> **目的：** 通过恢复任何错过的事件（例如订单和头寸状态更新）来确保系统状态与交易平台保持一致。
 
 > **Settings:**
 >
 > **设置：**
 
-> *   `reconciliation`: (default `True`): Activates reconciliation at startup, aligning the system's internal state with the execution venue's state.  `reconciliation`：（默认值 `True`）：在启动时激活对账，将系统的内部状态与执行场所的状态对齐。
+> *   `reconciliation`: (default `True`): Activates reconciliation at startup, aligning the system's internal state with the execution venue's state.  `reconciliation`：（默认值 `True`）：在启动时激活对账，将系统的内部状态与执行平台的状态对齐。
 > *   `reconciliation_lookback_mins`: Specifies how far back (in minutes) the system should request past events to reconcile. This provides recovery for uncached execution state.  `reconciliation_lookback_mins`：指定系统应请求多长时间（以分钟为单位）的过去事件进行对账。这为未缓存的执行状态提供恢复。
 
 ## info 信息
@@ -75,7 +75,7 @@
 > **设置：**
 
 > *   `inflight_check_interval_ms`: (default 2,000 ms) Determines how frequently the system checks the status of in-flight orders.  `inflight_check_interval_ms`：（默认值 2,000 毫秒）确定系统检查进行中订单状态的频率。
-> *   `inflight_check_threshold_ms`: (default 5,000 ms) Sets the time threshold after which an in-flight order is considered for a status check with the venue. Adjusting this setting is particularly important if you are colocated with the venue, to avoid potential race conditions.  `inflight_check_threshold_ms`：（默认值 5,000 毫秒）设置时间阈值，在此阈值之后，将考虑使用交易场所对进行中订单进行状态检查。如果您与交易场所共处一地，则调整此设置尤为重要，以避免潜在的竞争条件。
+> *   `inflight_check_threshold_ms`: (default 5,000 ms) Sets the time threshold after which an in-flight order is considered for a status check with the venue. Adjusting this setting is particularly important if you are colocated with the venue, to avoid potential race conditions.  `inflight_check_threshold_ms`：（默认值 5,000 毫秒）设置时间阈值，在此阈值之后，将考虑使用交易平台对进行中订单进行状态检查。如果您与交易平台共处一地，则调整此设置尤为重要，以避免潜在的竞争条件。
 
 #### Queue management 队列管理
 
