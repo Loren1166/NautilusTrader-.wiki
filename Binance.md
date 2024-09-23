@@ -31,7 +31,7 @@
 > 为了向交易者提供完整的 API 功能，集成中包含几种自定义数据类型：
 
 > *   `BinanceTicker` returned when subscribing to Binance 24hr tickers (contains many prices and stats).  订阅币安 24 小时行情时返回 `BinanceTicker`（包含许多价格和统计数据）。
-> *   `BinanceBar` returned when requesting historical, or subscribing to, Binance bars (contains extra volume information).  请求历史记录或订阅币安柱状图时返回 `BinanceBar`（包含额外的交易量信息）。
+> *   `BinanceBar` returned when requesting historical, or subscribing to, Binance bars (contains extra volume information).  请求历史记录或订阅币安K线时返回 `BinanceBar`（包含额外的交易量信息）。
 > *   `BinanceFuturesMarkPriceUpdate` returned when subscribing to Binance Futures mark price updates.  订阅币安期货标记价格更新时返回 `BinanceFuturesMarkPriceUpdate`。
 
 > See the Binance API Reference for full definitions.
@@ -382,7 +382,7 @@ class EMACrossHedgeMode(Strategy):
 
 > Bars are not considered 'Binance specific' and can be subscribed to in the normal way. As more adapters are built out which need for example mark price and funding rate updates, then these methods may eventually become first-class (not requiring custom/generic subscriptions as below).
 >
-> 柱状图不被视为“币安特定”，可以以正常方式订阅。随着更多适配器的构建，例如需要标记价格和资金费率更新，这些方法最终可能会成为一流的（不需要如下所示的自定义/通用订阅）。
+> K线不被视为“币安特定”，可以以正常方式订阅。随着更多适配器的构建，例如需要标记价格和资金费率更新，这些方法最终可能会成为一流的（不需要如下所示的自定义/通用订阅）。
 
 ### BinanceFuturesMarkPriceUpdate
 
