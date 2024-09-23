@@ -82,21 +82,3 @@ node.build()
 > When starting the trading node, you'll receive immediate confirmation of whether your credentials are valid and have trading permissions.
 >
 > 启动交易节点时，您将立即收到您的凭据是否有效以及是否具有交易权限的确认。
-
-Previous
-Integrations
-Next
-Binance
-Overview
-Configuration
-API credentials
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-集成
-下一篇
-币安
-概述
-配置
-API 凭证
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
