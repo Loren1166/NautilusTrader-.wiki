@@ -61,21 +61,3 @@
 > *   A list of `ImportableExecAlgorithmConfig` objects.  `ImportableExecAlgorithmConfig` 对象列表。
 > *   An optional `ImportableControllerConfig` object.  可选的 `ImportableControllerConfig` 对象。
 > *   An optional `BacktestEngineConfig` object (otherwise will be the default).  可选的 `BacktestEngineConfig` 对象（否则将使用默认值）。
-
-Previous
-Data
-Next
-Live trading
-Choosing an API level
-Low-level API
-High-level API
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-数据
-下一篇
-实时交易
-选择 API 级别
-低级 API
-高级 API
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
