@@ -40,7 +40,7 @@
 > 低级 API 围绕单个 `BacktestEngine` 展开，输入通过 Python 脚本“手动”初始化和添加。实例化的 `BacktestEngine` 可以接受：
 
 > *   Lists of `Data` objects which will be automatically sorted into monotonic order by `ts_init`.  `Data` 对象列表，这些对象将按 `ts_init` 自动排序为单调顺序。
-> *   Multiple venues (manually initialized and added).  多个交易场所（手动初始化和添加）。
+> *   Multiple venues (manually initialized and added).  多个交易平台（手动初始化和添加）。
 > *   Multiple actors (manually initialized and added).  多个参与者（手动初始化和添加）。
 > *   Multiple execution algorithms (manually initialized and added).  多个执行算法（手动初始化和添加）。
 
