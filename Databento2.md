@@ -1421,10 +1421,10 @@ def request_bars(self, bar_type: BarType, limit: int, correlation_id: UUID4, sta
     ----------
     bar_type : BarType
         The bar type for the request.
-        # 请求的柱状图类型。
+        # 请求的K线类型。
     limit : int
         The limit for the number of returned bars.
-        # 返回的柱状图数量限制。
+        # 返回的K线数量限制。
     correlation_id : UUID4
         The correlation ID for the request.
         # 请求的相关性 ID。
@@ -1674,7 +1674,7 @@ def subscribe_bars(self, bar_type: BarType) -> void:
     ----------
     bar_type : BarType
         The bar type to subscribe to.
-        # 要订阅的柱状图类型。
+        # 要订阅的K线类型。
 
     """
     ...
@@ -1913,7 +1913,7 @@ def unsubscribe_bars(self, bar_type: BarType) -> void:
     ----------
     bar_type : BarType
         The bar type to unsubscribe from.
-        # 要取消订阅的柱状图类型。
+        # 要取消订阅的K线类型。
 
     """
     ...
