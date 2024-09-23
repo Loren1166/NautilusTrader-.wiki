@@ -23,11 +23,11 @@
 
 > This inheritance ensures chronological data ordering (vital for backtesting), while also enhancing analytics.
 >
-> 这种继承确保了按时间顺序排列数据（这对回溯测试至关重要），同时也增强了分析能力。
+> 这种继承确保了按时间顺序排列数据（这对回测至关重要），同时也增强了分析能力。
 
 > Consistency is key; data flows through the platform in exactly the same way for all system environment contexts (backtest, sandbox, live) primarily through the `MessageBus` to the `DataEngine` and onto subscribed or registered handlers.
 >
-> 一致性是关键；数据以完全相同的方式流经平台，适用于所有系统环境上下文（回溯测试、沙盒、实时），主要通过 `MessageBus` 到 `DataEngine`，然后到已订阅或注册的处理程序。
+> 一致性是关键；数据以完全相同的方式流经平台，适用于所有系统环境上下文（回测、沙盒、实时），主要通过 `MessageBus` 到 `DataEngine`，然后到已订阅或注册的处理程序。
 
 > For those seeking customization, the platform supports user-defined data types. Refer to the advanced Custom data guide for further details.
 >
@@ -39,9 +39,9 @@
 >
 > NautilusTrader 促进了三种主要用例的数据加载和转换：
 
-> *   Populating the `BacktestEngine` directly to run backtests.  直接填充 `BacktestEngine` 以运行回溯测试。
+> *   Populating the `BacktestEngine` directly to run backtests.  直接填充 `BacktestEngine` 以运行回测。
 > *   Persisting the Nautilus-specific Parquet format for the data catalog via `ParquetDataCatalog.write_data(...)` to be later used with a `BacktestNode`.  通过 `ParquetDataCatalog.write_data(...)` 持久化 Nautilus 特定的 Parquet 格式以供数据目录使用，以便稍后与 `BacktestNode` 一起使用。
-> *   For research purposes (to ensure data is consistent between research and backtesting).  用于研究目的（以确保数据在研究和回溯测试之间保持一致）。
+> *   For research purposes (to ensure data is consistent between research and backtesting).  用于研究目的（以确保数据在研究和回测之间保持一致）。
 
 > Regardless of the destination, the process remains the same: converting diverse external data formats into Nautilus data structures.
 >
@@ -251,7 +251,7 @@ deltas = catalog.order_book_deltas(instrument_ids=[instrument.id.value], start=s
 
 > When running backtests in streaming mode with a `BacktestNode`, the data catalog can be used to stream the data in batches.
 >
-> 当使用 `BacktestNode` 以流式传输模式运行回溯测试时，可以使用数据目录分批流式传输数据。
+> 当使用 `BacktestNode` 以流式传输模式运行回测时，可以使用数据目录分批流式传输数据。
 
 > The following example shows how to achieve this by initializing a `BacktestDataConfig` configuration object:
 >
@@ -273,38 +273,4 @@ data_config = BacktestDataConfig(
 
 > This configuration object can then be passed into a `BacktestRunConfig` and then in turn passed into a `BacktestNode` as part of a run. See the Backtest (high-level API) tutorial for further details.
 >
-> 然后可以将此配置对象传递到 `BacktestRunConfig` 中，然后再将其作为运行的一部分传递到 `BacktestNode` 中。有关更多详细信息，请参阅回溯测试（高级 API）教程。
-
-Previous
-Execution
-Next
-Backtesting
-Loading data
-Data loaders
-Data wranglers
-Transformation pipeline
-Data catalog
-Initializing
-Writing data
-Basename template
-Reading data
-Streaming data
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-执行
-下一篇
-回溯测试
-加载数据
-数据加载器
-数据整理器
-转换管道
-数据目录
-初始化
-写入数据
-基本名称模板
-读取数据
-流式传输数据
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
-
-
+> 然后可以将此配置对象传递到 `BacktestRunConfig` 中，然后再将其作为运行的一部分传递到 `BacktestNode` 中。有关更多详细信息，请参阅回测（高级 API）教程。
