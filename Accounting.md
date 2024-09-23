@@ -1,4 +1,4 @@
-# Accounting 会计
+# Accounting 账户管理
 
 > The accounting subpackage defines both different account types and account management machinery.
 >
@@ -6,7 +6,7 @@
 
 > There is also an `ExchangeRateCalculator` for calculating the exchange rate between FX and/or Crypto pairs. The `AccountManager` is mainly used from the `Portfolio` to manage accounting operations.
 >
-> 还有一个 `ExchangeRateCalculator` 用于计算外汇和/或加密货币对之间的汇率。`AccountManager` 主要由 `Portfolio` 使用来管理会计操作。
+> 还有一个 `ExchangeRateCalculator` 用于计算外汇和/或加密货币对之间的汇率。`AccountManager` 主要由 `Portfolio` 来管理记账操作。
 
 > The `AccountFactory` supports customized account types for specific integrations. These custom account types can be registered with the factory and will then be instantiated when an `AccountState` event is received for that integration.
 >
