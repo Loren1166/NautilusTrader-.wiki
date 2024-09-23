@@ -131,7 +131,7 @@ deltas[:10]
 
 ```python
 instrument = catalog.instruments()[0]
-book_type = "L2_MBP"  # Ensure data book type matches venue book type 确保数据簿类型与交易场所簿类型匹配
+book_type = "L2_MBP"  # Ensure data book type matches venue book type 确保数据簿类型与交易平台簿类型匹配
 
 data_configs = [BacktestDataConfig(
         catalog_path=CATALOG_PATH,
@@ -149,7 +149,7 @@ venues_configs = [
         account_type="CASH",
         base_currency=None,
         starting_balances=["20 BTC", "100000 USDT"],
-        book_type=book_type,  # <-- Venues book type 交易场所簿类型
+        book_type=book_type,  # <-- Venues book type 交易平台簿类型
     )
 ]
 
