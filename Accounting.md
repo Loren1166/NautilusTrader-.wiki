@@ -1458,30 +1458,3 @@ class AccountsManager
 > *   `cache` (`CacheFacade`): The read-only cache for the manager.  `cache` (`CacheFacade`)：管理器的只读缓存。
 > *   `logger` (`Logger`): The logger for the manager.  `logger` (`Logger`)：管理器的记录器。
 > *   `clock` (`Clock`): The clock for the manager.  `clock` (`Clock`)：管理器的时钟。
-
-Previous
-Python API
-Next
-Adapters
-class CashAccount
-class MarginAccount
-class ExchangeRateCalculator
-class RolloverInterestCalculator
-class AccountFactory
-class AccountsManager
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-Python API
-下一篇
-适配器
-class CashAccount
-class MarginAccount
-class ExchangeRateCalculator
-class RolloverInterestCalculator
-class AccountFactory
-class AccountsManager
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
-
-
-
