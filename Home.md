@@ -43,7 +43,7 @@ Guided learning experience with a series of comprehensive step-by-step walkthrou
 ### Integrations  
 ### 集成  
 Details adapter integrations for connecting with trading venues and data providers, unifying their raw APIs into a single interface.  
-详细介绍了适配器集成，用于连接交易场所和数据提供商，将它们的原始 API 统一到一个接口中。
+详细介绍了适配器集成，用于连接交易平台和数据提供商，将它们的原始 API 统一到一个接口中。
 
 [See Integrations](#)  
 查看集成
@@ -102,7 +102,7 @@ High-performance trading system
 Nanosecond resolution market simulation  
 纳秒级分辨率的市场模拟  
 Trading across multiple venues  
-跨多个交易场所的交易  
+跨多个交易平台的交易  
 Trading platform for hedge funds  
 对冲基金交易平台  
 Seamless data integration  
@@ -114,7 +114,7 @@ AI and ML trading strategies
 Nautilus trading platform  
 Nautilus 交易平台  
 Multi-venue trading  
-多场所交易  
+多平台交易  
 Unlimited backtesting strategies  
 无限回测策略  
 Fast trading execution solutions  
