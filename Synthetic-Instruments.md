@@ -10,11 +10,11 @@
 
 > Synthetic instruments cannot be traded directly, as they are constructs that only exist locally within the platform. They serve as analytical tools, providing useful metrics based on their component instruments.
 >
-> 合成交易品种不能直接交易，因为它们只是平台内本地存在的构造。它们充当分析工具，根据其组件工具提供有用的指标。
+> 合成交易品种不能直接交易，因为它们只是平台内本地存在的构造。它们充当分析工具，根据其成分标的提供有用的指标。
 
 > In the future, we plan to support order management for synthetic instruments, enabling trading of their component instruments based on the synthetic instrument's behavior.
 >
-> 将来，我们计划支持合成交易品种的订单管理，从而能够根据合成交易品种的行为对其组件工具进行交易。
+> 将来，我们计划支持合成交易品种的订单管理，从而能够根据合成交易品种的行为对其成分标的进行交易。
 
 ## info 信息
 
@@ -26,7 +26,7 @@
 
 > A synthetic instrument is composed of a combination of two or more component instruments (which can include instruments from multiple venues), as well as a "derivation formula". Utilizing the dynamic expression engine powered by the `evalexpr` Rust crate, the platform can evaluate the formula to calculate the latest synthetic price tick from the incoming component instrument prices.
 >
-> 合成交易品种由两个或多个组件工具（可以包括来自多个交易平台的工具）以及“派生公式”的组合组成。利用由 `evalexpr` Rust crate 提供支持的动态表达式引擎，该平台可以评估公式以根据传入的组件工具价格计算最新的合成价格。
+> 合成交易品种由两个或多个成分标的（可以包括来自多个交易平台的工具）以及“派生公式”的组合组成。利用由 `evalexpr` Rust crate 提供支持的动态表达式引擎，该平台可以评估公式以根据传入的成分标的价格计算最新的合成价格。
 
 > See the evalexpr documentation for a full description of available features, operators and precedence.
 >
@@ -36,7 +36,7 @@
 
 > Before defining a new synthetic instrument, ensure that all component instruments are already defined and exist in the cache.
 >
-> 在定义新的合成交易品种之前，请确保所有组件工具都已定义并存在于缓存中。
+> 在定义新的合成交易品种之前，请确保所有成分标的都已定义并存在于缓存中。
 
 ## Subscribing 订阅
 
