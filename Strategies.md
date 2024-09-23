@@ -387,7 +387,7 @@ See the Portfolio statistics guide.
 # Trading commands
 交易命令
 NautilusTrader offers a comprehensive suite of trading commands, enabling granular order management tailored for algorithmic trading. These commands are essential for executing strategies, managing risk, and ensuring seamless interaction with various trading venues. In the following sections, we will delve into the specifics of each command and its use cases.
-NautilusTrader 提供了一整套全面的交易命令，使得针对算法交易的细粒度订单管理成为可能。这些命令对于执行策略、管理风险以及确保与各种交易场所的无缝互动至关重要。在接下来的章节中，我们将深入探讨每个命令的具体内容及其用例。
+NautilusTrader 提供了一整套全面的交易命令，使得针对算法交易的细粒度订单管理成为可能。这些命令对于执行策略、管理风险以及确保与各种交易平台的无缝互动至关重要。在接下来的章节中，我们将深入探讨每个命令的具体内容及其用例。
 
 # info
 信息
@@ -516,7 +516,7 @@ self.cancel_all_orders()
 # Modifying orders
 修改订单
 Orders can be modified individually when emulated, or open on a venue (if supported).
-订单可以在被模拟时或在交易场所（如果支持）时单独修改。
+订单可以在被模拟时或在交易平台（如果支持）时单独修改。
 
 If the order is already closed or already pending cancel, then a warning will be logged. If the order is currently open then the status will become PENDING_UPDATE.
 如果订单已经关闭或已经待取消，则会记录警告。如果订单当前是开放状态，则状态将变为 PENDING_UPDATE。
@@ -540,7 +540,7 @@ Once an order is under the control of an execution algorithm, it cannot be direc
 一旦订单受到执行算法的控制，就不能被策略直接修改（只能取消）。
 
 The following shows how to modify the size of LIMIT BUY order currently open on a venue:
-以下示例展示了如何修改在交易场所当前开放的 LIMIT BUY 订单的大小：
+以下示例展示了如何修改在交易平台当前开放的 LIMIT BUY 订单的大小：
 
 ```python
 from nautilus_trader.model import Quantity
@@ -552,7 +552,7 @@ self.modify_order(order, new_quantity)
 # info
 信息
 The price and trigger price can also be modified (when emulated or supported by a venue).
-价格和触发价格也可以修改（当被模拟或交易场所支持时）。
+价格和触发价格也可以修改（当被模拟或交易平台支持时）。
 
 # Strategy configuration
 策略配置
@@ -595,7 +595,7 @@ To use this option, pass manage_gtd_expiry=True to your StrategyConfig. When an 
 要使用此选项，请将 manage_gtd_expiry=True 传递给您的 StrategyConfig。当以 GTD 的时间限制提交订单时，策略将自动启动内部时间提醒。一旦达到内部 GTD 时间提醒，订单将被取消（如果尚未关闭）。
 
 Some venues (such as Binance Futures) support the GTD time in force, so to avoid conflicts when using managed_gtd_expiry you should set use_gtd=False for your execution client config.
-一些交易场所（如 Binance Futures）支持 GTD 时间限制，因此在使用 managed_gtd_expiry 时，应将 use_gtd=False 设置为您的执行客户端配置。
+一些交易平台（如 Binance Futures）支持 GTD 时间限制，因此在使用 managed_gtd_expiry 时，应将 use_gtd=False 设置为您的执行客户端配置。
 
 ## Multiple strategies
 多个策略
