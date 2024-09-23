@@ -37,7 +37,7 @@ poetry add "nautilus_trader[dydx]"
 > *   `DYDXHttpClient`: Low-level HTTP API connectivity.  `DYDXHttpClient`：低级 HTTP API 连接。
 > *   `DYDXWebSocketClient`: Low-level WebSocket API connectivity.  `DYDXWebSocketClient`：低级 WebSocket API 连接。
 > *   `DYDXAccountGRPCAPI`: Low-level gRPC API connectivity for account updates.  `DYDXAccountGRPCAPI`：用于账户更新的低级 gRPC API 连接。
-> *   `DYDXInstrumentProvider`: Instrument parsing and loading functionality.  `DYDXInstrumentProvider`：工具解析和加载功能。
+> *   `DYDXInstrumentProvider`: Instrument parsing and loading functionality.  `DYDXInstrumentProvider`：Instrument解析和加载功能。
 > *   `DYDXDataClient`: A market data feed manager.  `DYDXDataClient`：市场数据馈送管理器。
 > *   `DYDXExecutionClient`: An account management and trade execution gateway.  `DYDXExecutionClient`：账户管理和交易执行网关。
 > *   `DYDXLiveDataClientFactory`: Factory for dYdX data clients (used by the trading node builder).  `DYDXLiveDataClientFactory`：dYdX 数据客户端的工厂（由交易节点构建器使用）。
@@ -222,7 +222,7 @@ config = TradingNodeConfig(
 
 > Some dYdX instruments are unable to be parsed into Nautilus objects if they contain enormous field values beyond what can be handled by the platform. In these cases, a warn and continue approach is taken (the instrument will not be available).
 >
-> 如果某些 dYdX 工具包含平台无法处理的巨大字段值，则无法将其解析为 Nautilus 对象。在这些情况下，将采用警告并继续的方法（该工具将不可用）。
+> 如果某些 dYdX Instrument包含平台无法处理的巨大字段值，则无法将其解析为 Nautilus 对象。在这些情况下，将采用警告并继续的方法（该Instrument将不可用）。
 
 ### Order books 订单簿
 
