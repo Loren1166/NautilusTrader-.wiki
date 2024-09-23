@@ -1,5 +1,5 @@
 # Instruments
-# 交易品种
+# 交易品种(及交易规则设定)
 The Instrument base class represents the core specification for any tradable asset/contract. There are currently a number of subclasses representing a range of asset classes and instrument classes which are supported by the platform:
 Instrument 基类代表任何可交易资产/合约的核心规范。目前有多个子类表示平台支持的一系列资产类别和标的类别：
 
