@@ -296,12 +296,12 @@ class Actor(Component):
         """
         Add the created synthetic instrument to the cache.
 
-        将创建的合成金融工具添加到缓存中。
+        将创建的合成交易品种添加到缓存中。
 
         Parameters: synthetic (SyntheticInstrument) – The synthetic instrument to add to the cache.
-        参数：synthetic (SyntheticInstrument) - 要添加到缓存中的合成金融工具。
+        参数：synthetic (SyntheticInstrument) - 要添加到缓存中的合成交易品种。
         Raises: KeyError – If synthetic is already in the cache.
-        引发：KeyError - 如果合成金融工具已存在于缓存中。
+        引发：KeyError - 如果合成交易品种已存在于缓存中。
         """
         ...
     
@@ -488,14 +488,14 @@ class Actor(Component):
         """
         Handle the given instrument.
 
-        处理给定的金融工具。
+        处理给定的Instrument。
 
         Passes to on_instrument if state is RUNNING.
 
         如果状态为 RUNNING，则传递给 on_instrument。
 
         Parameters: instrument (Instrument) – The instrument received.
-        参数：instrument (Instrument) - 接收到的金融工具。
+        参数：instrument (Instrument) - 接收到的Instrument。
 
         Warning:
             System method (not intended to be called by user code).
@@ -507,7 +507,7 @@ class Actor(Component):
         """
         Handle the given instrument close update.
 
-        处理给定的金融工具关闭更新。
+        处理给定的Instrument关闭更新。
 
         If state is RUNNING then passes to on_instrument_close.
 
@@ -526,7 +526,7 @@ class Actor(Component):
         """
         Handle the given instrument status update.
 
-        处理给定的金融工具状态更新。
+        处理给定的Instrument状态更新。
 
         If state is RUNNING then passes to on_instrument_status.
 
@@ -545,10 +545,10 @@ class Actor(Component):
         """
         Handle the given instruments data by handling each instrument individually.
 
-        通过单独处理每个金融工具来处理给定的金融工具数据。
+        通过单独处理每个Instrument来处理给定的Instrument数据。
 
         Parameters: instruments (list [Instrument ]) – The instruments received.
-        参数：instruments (list [Instrument ]) - 接收到的金融工具。
+        参数：instruments (list [Instrument ]) - 接收到的Instrument。
 
         Warning:
             System method (not intended to be called by user code).
@@ -869,10 +869,10 @@ class Actor(Component):
         """
         Actions to be performed when running and receives an instrument.
 
-        运行时执行的操作以及接收到的金融工具。
+        运行时执行的操作以及接收到的Instrument。
 
         Parameters: instrument (Instrument) – The instrument received.
-        参数：instrument (Instrument) - 接收到的金融工具。
+        参数：instrument (Instrument) - 接收到的Instrument。
 
         Warning:
             System method (not intended to be called by user code).
@@ -884,10 +884,10 @@ class Actor(Component):
         """
         Actions to be performed when running and receives an instrument close update.
 
-        运行时执行的操作以及接收到的金融工具关闭更新。
+        运行时执行的操作以及接收到的Instrument关闭更新。
 
         Parameters: update (InstrumentClose) – The instrument close received.
-        参数：update (InstrumentClose) - 接收到的金融工具关闭。
+        参数：update (InstrumentClose) - 接收到的Instrument关闭。
 
         Warning:
             System method (not intended to be called by user code).
@@ -899,10 +899,10 @@ class Actor(Component):
         """
         Actions to be performed when running and receives an instrument status update.
 
-        运行时执行的操作以及接收到的金融工具状态更新。
+        运行时执行的操作以及接收到的Instrument状态更新。
 
         Parameters: data (InstrumentStatus) – The instrument status update received.
-        参数：data (InstrumentStatus) - 接收到的金融工具状态更新。
+        参数：data (InstrumentStatus) - 接收到的Instrument状态更新。
 
         Warning:
             System method (not intended to be called by user code).
@@ -1211,12 +1211,12 @@ class Actor(Component):
         """
         Register the given indicator with the actor/strategy to receive quote tick data for the given instrument ID.
 
-        向 actor/strategy 注册给定的指标，以便接收给定金融工具 ID 的报价 tick 数据。
+        向 actor/strategy 注册给定的指标，以便接收给定Instrument ID 的报价 tick 数据。
 
         Parameters:
         参数：
             instrument_id (InstrumentId) – The instrument ID for tick updates.
-            instrument_id (InstrumentId) - tick 更新的金融工具 ID。
+            instrument_id (InstrumentId) - tick 更新的Instrument ID。
             indicator (Indicator) – The indicator to register.
             indicator (Indicator) - 要注册的指标。
         """
@@ -1226,12 +1226,12 @@ class Actor(Component):
         """
         Register the given indicator with the actor/strategy to receive trade tick data for the given instrument ID.
 
-        向 actor/strategy 注册给定的指标，以便接收给定金融工具 ID 的交易 tick 数据。
+        向 actor/strategy 注册给定的指标，以便接收给定Instrument ID 的交易 tick 数据。
 
         Parameters:
         参数：
             instrument_id (InstrumentId) – The instrument ID for tick updates.
-            instrument_id (InstrumentId) - tick 更新的金融工具 ID。
+            instrument_id (InstrumentId) - tick 更新的Instrument ID。
             indicator (indicator) – The indicator to register.
             indicator (indicator) - 要注册的指标。
         """
@@ -1267,7 +1267,7 @@ class Actor(Component):
             end (datetime , optional) – The end datetime (UTC) of request time range. The inclusiveness depends on individual data client implementation.
             end (datetime，可选) - 请求时间范围的结束日期时间（UTC）。包含性取决于各个数据客户端的实现。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的平台推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的平台推断出来。
             callback (Callable [ [UUID4 ] , None ] , optional) – The registered callback, to be called with the request ID when the response has completed processing.
             callback (Callable [ [UUID4 ] , None ]，可选) - 注册的回调函数，当响应完成处理时，将使用请求 ID 调用该回调函数。
 
@@ -1312,7 +1312,7 @@ class Actor(Component):
         """
         Request Instrument data for the given instrument ID.
 
-        请求给定金融工具 ID 的金融工具数据。
+        请求给定Instrument ID 的Instrument数据。
 
         If end is None then will request up to the most recent data.
 
@@ -1321,13 +1321,13 @@ class Actor(Component):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The instrument ID for the request.
-            instrument_id (InstrumentId) - 请求的金融工具 ID。
+            instrument_id (InstrumentId) - 请求的Instrument ID。
             start (datetime , optional) – The start datetime (UTC) of request time range (inclusive).
             start (datetime，可选) - 请求时间范围的开始日期时间（UTC）（含）。
             end (datetime , optional) – The end datetime (UTC) of request time range. The inclusiveness depends on individual data client implementation.
             end (datetime，可选) - 请求时间范围的结束日期时间（UTC）。包含性取决于各个数据客户端的实现。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的平台推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的平台推断出来。
             callback (Callable [ [UUID4 ] , None ] , optional) – The registered callback, to be called with the request ID when the response has completed processing.
             callback (Callable [ [UUID4 ] , None ]，可选) - 注册的回调函数，当响应完成处理时，将使用请求 ID 调用该回调函数。
 
@@ -1348,7 +1348,7 @@ class Actor(Component):
         """
         Request all Instrument data for the given venue.
 
-        请求给定平台的所有金融工具数据。
+        请求给定平台的所有Instrument数据。
 
         If end is None then will request up to the most recent data.
 
@@ -1363,7 +1363,7 @@ class Actor(Component):
             end (datetime , optional) – The end datetime (UTC) of request time range. The inclusiveness depends on individual data client implementation.
             end (datetime，可选) - 请求时间范围的结束日期时间（UTC）。包含性取决于各个数据客户端的实现。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的平台推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的平台推断出来。
             callback (Callable [ [UUID4 ] , None ] , optional) – The registered callback, to be called with the request ID when the response has completed processing.
             callback (Callable [ [UUID4 ] , None ]，可选) - 注册的回调函数，当响应完成处理时，将使用请求 ID 调用该回调函数。
 
@@ -1389,11 +1389,11 @@ class Actor(Component):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The instrument ID for the order book snapshot request.
-            instrument_id (InstrumentId) - 订单簿快照请求的金融工具 ID。
+            instrument_id (InstrumentId) - 订单簿快照请求的Instrument ID。
             limit (int , optional) – The limit on the depth of the order book snapshot (default is None).
             limit (int，可选) - 订单簿快照深度的限制（默认为 None）。
             client_id (ClientId , optional) – The specific client ID for the command. If None, it will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的平台推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的平台推断出来。
             callback (Callable [ [UUID4 ] , None ] , optional) – The registered callback, to be called with the request ID when the response has completed processing.
             callback (Callable [ [UUID4 ] , None ]，可选) - 注册的回调函数，当响应完成处理时，将使用请求 ID 调用该回调函数。
 
@@ -1423,13 +1423,13 @@ class Actor(Component):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The tick instrument ID for the request.
-            instrument_id (InstrumentId) - 请求的 tick 金融工具 ID。
+            instrument_id (InstrumentId) - 请求的 tick Instrument ID。
             start (datetime , optional) – The start datetime (UTC) of request time range (inclusive).
             start (datetime，可选) - 请求时间范围的开始日期时间（UTC）（含）。
             end (datetime , optional) – The end datetime (UTC) of request time range. The inclusiveness depends on individual data client implementation.
             end (datetime，可选) - 请求时间范围的结束日期时间（UTC）。包含性取决于各个数据客户端的实现。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的平台推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的平台推断出来。
             callback (Callable [ [UUID4 ] , None ] , optional) – The registered callback, to be called with the request ID when the response has completed processing.
             callback (Callable [ [UUID4 ] , None ]，可选) - 注册的回调函数，当响应完成处理时，将使用请求 ID 调用该回调函数。
 
@@ -1459,13 +1459,13 @@ class Actor(Component):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The tick instrument ID for the request.
-            instrument_id (InstrumentId) - 请求的 tick 金融工具 ID。
+            instrument_id (InstrumentId) - 请求的 tick Instrument ID。
             start (datetime , optional) – The start datetime (UTC) of request time range (inclusive).
             start (datetime，可选) - 请求时间范围的开始日期时间（UTC）（含）。
             end (datetime , optional) – The end datetime (UTC) of request time range. The inclusiveness depends on individual data client implementation.
             end (datetime，可选) - 请求时间范围的结束日期时间（UTC）。包含性取决于各个数据客户端的实现。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的平台推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的平台推断出来。
             callback (Callable [ [UUID4 ] , None ] , optional) – The registered callback, to be called with the request ID when the response has completed processing.
             callback (Callable [ [UUID4 ] , None ]，可选) - 注册的回调函数，当响应完成处理时，将使用请求 ID 调用该回调函数。
 
@@ -1598,7 +1598,7 @@ class Actor(Component):
             bar_type (BarType) – The bar type to subscribe to.
             bar_type (BarType) - 要订阅的 bar 类型。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的平台推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的平台推断出来。
             await_partial (bool , default False) – If the bar aggregator should await the arrival of a historical partial bar prior to actively aggregating new bars.
             await_partial (bool，默认 False) - bar 聚合器是否应在主动聚合新 bar 之前等待历史部分 bar 的到来。
         """
@@ -1623,14 +1623,14 @@ class Actor(Component):
         """
         Subscribe to update Instrument data for the given instrument ID.
 
-        订阅给定金融工具 ID 的更新金融工具数据。
+        订阅给定Instrument ID 的更新Instrument数据。
 
         Parameters:
         参数：
             instrument_id (InstrumentId) – The instrument ID for the subscription.
-            instrument_id (InstrumentId) - 订阅的金融工具 ID。
+            instrument_id (InstrumentId) - 订阅的Instrument ID。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的平台推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的平台推断出来。
         """
         ...
 
@@ -1638,14 +1638,14 @@ class Actor(Component):
         """
         Subscribe to close updates for the given instrument ID.
 
-        订阅给定金融工具 ID 的收盘价更新。
+        订阅给定Instrument ID 的收盘价更新。
 
         Parameters:
         参数：
             instrument_id (InstrumentId) – The instrument to subscribe to status updates for.
-            instrument_id (InstrumentId) - 要订阅状态更新的金融工具。
+            instrument_id (InstrumentId) - 要订阅状态更新的Instrument。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的平台推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的平台推断出来。
         """
         ...
 
@@ -1653,14 +1653,14 @@ class Actor(Component):
         """
         Subscribe to status updates for the given instrument ID.
 
-        订阅给定金融工具 ID 的状态更新。
+        订阅给定Instrument ID 的状态更新。
 
         Parameters:
         参数：
             instrument_id (InstrumentId) – The instrument to subscribe to status updates for.
-            instrument_id (InstrumentId) - 要订阅状态更新的金融工具。
+            instrument_id (InstrumentId) - 要订阅状态更新的Instrument。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的平台推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的平台推断出来。
         """
         ...
 
@@ -1668,7 +1668,7 @@ class Actor(Component):
         """
         Subscribe to update Instrument data for the given venue.
 
-        订阅给定平台的更新金融工具数据。
+        订阅给定平台的更新Instrument数据。
 
         Parameters:
         参数：
@@ -1683,16 +1683,16 @@ class Actor(Component):
         """
         Subscribe to an OrderBook at a specified interval for the given instrument ID.
 
-        以指定的间隔订阅给定金融工具 ID 的订单簿。
+        以指定的间隔订阅给定Instrument ID 的订单簿。
 
         The DataEngine will only maintain one order book for each instrument. Because of this - the level, depth and kwargs for the stream will be set as per the last subscription request (this will also affect all subscribers).
 
-        数据引擎将只为每个金融工具维护一个订单簿。因此，流的级别、深度和 kwargs 将根据最后一个订阅请求进行设置（这也会影响所有订阅者）。
+        数据引擎将只为每个Instrument维护一个订单簿。因此，流的级别、深度和 kwargs 将根据最后一个订阅请求进行设置（这也会影响所有订阅者）。
 
         Parameters:
         参数：
             instrument_id (InstrumentId) – The order book instrument ID to subscribe to.
-            instrument_id (InstrumentId) - 要订阅的订单簿金融工具 ID。
+            instrument_id (InstrumentId) - 要订阅的订单簿Instrument ID。
             book_type (BookType {L1_MBP, L2_MBP, L3_MBO}) – The order book type.
             book_type (BookType {L1_MBP, L2_MBP, L3_MBO}) - 订单簿类型。
             depth (int , optional) – The maximum depth for the order book. A depth of 0 is maximum depth.
@@ -1702,7 +1702,7 @@ class Actor(Component):
             kwargs (dict , optional) – The keyword arguments for exchange specific parameters.
             kwargs (dict，可选) - 交换特定参数的关键字参数。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的平台推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的平台推断出来。
             managed (bool , default True) – If an order book should be managed by the data engine based on the subscribed feed.
             managed (bool，默认 True) - 是否应根据订阅的源由数据引擎管理订单簿。
 
@@ -1723,12 +1723,12 @@ class Actor(Component):
         """
         Subscribe to the order book data stream, being a snapshot then deltas for the given instrument ID.
 
-        订阅订单簿数据流，即给定金融工具 ID 的快照，然后是增量。
+        订阅订单簿数据流，即给定Instrument ID 的快照，然后是增量。
 
         Parameters:
         参数：
             instrument_id (InstrumentId) – The order book instrument ID to subscribe to.
-            instrument_id (InstrumentId) - 要订阅的订单簿金融工具 ID。
+            instrument_id (InstrumentId) - 要订阅的订单簿Instrument ID。
             book_type (BookType {L1_MBP, L2_MBP, L3_MBO}) – The order book type.
             book_type (BookType {L1_MBP, L2_MBP, L3_MBO}) - 订单簿类型。
             depth (int , optional) – The maximum depth for the order book. A depth of 0 is maximum depth.
@@ -1736,7 +1736,7 @@ class Actor(Component):
             kwargs (dict , optional) – The keyword arguments for exchange specific parameters.
             kwargs (dict，可选) - 交换特定参数的关键字参数。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的平台推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的平台推断出来。
             managed (bool , default True) – If an order book should be managed by the data engine based on the subscribed feed.
             managed (bool，默认 True) - 是否应根据订阅的源由数据引擎管理订单簿。
             pyo3_conversion (bool , default False) – If received deltas should be converted to nautilus_pyo3.OrderBookDeltas prior to being passed to the on_order_book_deltas handler.
@@ -1748,14 +1748,14 @@ class Actor(Component):
         """
         Subscribe to streaming QuoteTick data for the given instrument ID.
 
-        订阅给定金融工具 ID 的流式报价 Tick 数据。
+        订阅给定Instrument ID 的流式报价 Tick 数据。
 
         Parameters:
         参数：
             instrument_id (InstrumentId) – The tick instrument to subscribe to.
-            instrument_id (InstrumentId) - 要订阅的 tick 金融工具。
+            instrument_id (InstrumentId) - 要订阅的 tick Instrument。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的平台推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的平台推断出来。
         """
         ...
 
@@ -1774,14 +1774,14 @@ class Actor(Component):
         """
         Subscribe to streaming TradeTick data for the given instrument ID.
 
-        订阅给定金融工具 ID 的流式交易 Tick 数据。
+        订阅给定Instrument ID 的流式交易 Tick 数据。
 
         Parameters:
         参数：
             instrument_id (InstrumentId) – The tick instrument to subscribe to.
-            instrument_id (InstrumentId) - 要订阅的 tick 金融工具。
+            instrument_id (InstrumentId) - 要订阅的 tick Instrument。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的平台推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的平台推断出来。
         """
         ...
 
@@ -1806,7 +1806,7 @@ class Actor(Component):
             bar_type (BarType) – The bar type to unsubscribe from.
             bar_type (BarType) - 要取消订阅的 bar 类型。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的平台推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的平台推断出来。
         """
         ...
 
@@ -1829,14 +1829,14 @@ class Actor(Component):
         """
         Unsubscribe from update Instrument data for the given instrument ID.
 
-        取消订阅给定金融工具 ID 的更新金融工具数据。
+        取消订阅给定Instrument ID 的更新Instrument数据。
 
         Parameters:
         参数：
             instrument_id (InstrumentId) – The instrument to unsubscribe from.
-            instrument_id (InstrumentId) - 要取消订阅的金融工具。
+            instrument_id (InstrumentId) - 要取消订阅的Instrument。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的平台推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的平台推断出来。
         """
         ...
 
@@ -1849,7 +1849,7 @@ class Actor(Component):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The instrument to unsubscribe to status updates for.
-            instrument_id (InstrumentId) - 要取消订阅状态更新的金融工具。
+            instrument_id (InstrumentId) - 要取消订阅状态更新的Instrument。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue.
             client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从平台推断出来。
         """
@@ -1859,7 +1859,7 @@ class Actor(Component):
         """
         Unsubscribe from update Instrument data for the given venue.
 
-        取消订阅给定平台的更新金融工具数据。
+        取消订阅给定平台的更新Instrument数据。
 
         Parameters:
         参数：
