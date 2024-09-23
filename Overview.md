@@ -27,7 +27,7 @@ The platform is also universal and asset class agnostic - with any REST, WebSock
 - **Advanced**: Time in force IOC, FOK, GTD, AT_THE_OPEN, AT_THE_CLOSE, advanced order types and conditional triggers. Execution instructions post-only, reduce-only, and icebergs. Contingency order lists including OCO, OTO
 - **高级**：时间有效性 IOC、FOK、GTD、开盘价、收盘价，先进的订单类型和条件触发器。执行指令为仅发布、仅减少和冰山单。应急订单列表，包括 OCO、OTO
 - **Backtesting**: Run with multiple venues, instruments and strategies simultaneously using historical quote tick, trade tick, bar, order book and custom data with nanosecond resolution
-- **回测**：使用历史报价 tick、交易 tick、K线、订单簿和自定义数据以纳秒级分辨率同时运行多个平台、工具和策略
+- **回测**：使用历史报价 tick、交易 tick、K线、订单簿和自定义数据以纳秒级分辨率同时运行多个平台、金融产品和策略
 - **Live**: Use identical strategy implementations between backtesting and live deployments
 - **实盘**：在回测和实时部署之间使用相同的策略实现
 - **Multi-venue**: Multiple venue capabilities facilitate market making and statistical arbitrage strategies
