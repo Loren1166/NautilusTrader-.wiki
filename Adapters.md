@@ -24,10 +24,10 @@
 >
 > `InstrumentProvider` 提供的工具的用例是：
 
-> *   Used standalone to discover the instruments available for an integration, using these for research or backtesting purposes.  独立使用以发现集成可用的工具，将它们用于研究或回溯测试目的。
+> *   Used standalone to discover the instruments available for an integration, using these for research or backtesting purposes.  独立使用以发现集成可用的工具，将它们用于研究或回测目的。
 > *   Used in a sandbox or live environment context for consumption by actors/strategies.  在沙盒或实时环境上下文中使用，供参与者/策略使用。
 
-### Research and backtesting 研究和回溯测试
+### Research and backtesting 研究和回测
 
 > Here is an example of discovering the current instruments for the Binance Futures testnet:
 >
@@ -166,27 +166,3 @@ def request_instrument(self, instrument_id: InstrumentId, correlation_id: UUID4)
         correlation_id=correlation_id,
     )
 ```
-
-Previous
-Live trading
-Next
-Logging
-Instrument providers
-Research and backtesting
-Live trading
-Data clients
-Requests
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-实时交易
-下一篇
-日志记录
-工具提供程序
-研究和回溯测试
-实时交易
-数据客户端
-请求
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
-
-
