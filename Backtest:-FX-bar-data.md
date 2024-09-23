@@ -1,8 +1,8 @@
-# Backtest: FX bar data 回溯测试：外汇柱状图数据
+# Backtest: FX bar data 回测：外汇柱状图数据
 
 > Tutorial for NautilusTrader a high-performance algorithmic trading platform and event driven backtester.
 >
-> NautilusTrader 教程，一个高性能算法交易平台和事件驱动的回溯测试器。
+> NautilusTrader 教程，一个高性能算法交易平台和事件驱动的回测器。
 
 > View source on GitHub.
 >
@@ -18,7 +18,7 @@
 
 > This tutorial runs through how to set up a `BacktestEngine` (low-level API) for a single 'one-shot' backtest run using FX bar data.
 >
-> 本教程介绍如何设置 `BacktestEngine`（低级 API）以使用外汇柱状图数据运行单个“一次性”回溯测试。
+> 本教程介绍如何设置 `BacktestEngine`（低级 API）以使用外汇柱状图数据运行单个“一次性”回测。
 
 ## Prerequisites 先决条件
 
@@ -56,21 +56,21 @@ from nautilus_trader.test_kit.providers import TestDataProvider
 from nautilus_trader.test_kit.providers import TestInstrumentProvider
 ```
 
-## Set up backtest engine 设置回溯测试引擎
+## Set up backtest engine 设置回测引擎
 
 ```python
 # Initialize a backtest configuration
-# 初始化回溯测试配置
+# 初始化回测配置
 config = BacktestEngineConfig(
     trader_id="BACKTESTER-001",
     logging=LoggingConfig(log_level="ERROR"),
     risk_engine=RiskEngineConfig(
-        bypass=True,  # Example of bypassing pre-trade risk checks for backtests 回溯测试绕过交易前风险检查的示例
+        bypass=True,  # Example of bypassing pre-trade risk checks for backtests 回测绕过交易前风险检查的示例
     ),
 )
 
 # Build backtest engine
-# 构建回溯测试引擎
+# 构建回测引擎
 engine = BacktestEngine(config=config)
 ```
 
@@ -91,7 +91,7 @@ fx_rollover_interest = FXRolloverInterestModule(config=config)
 
 > For this backtest we'll use a simple probabilistic fill model.
 >
-> 对于此回溯测试，我们将使用一个简单的概率成交模型。
+> 对于此回测，我们将使用一个简单的概率成交模型。
 
 ```python
 fill_model = FillModel(
@@ -106,7 +106,7 @@ fill_model = FillModel(
 
 > For this backtest we just need a single trading venue which will be a similated FX ECN.
 >
-> 对于此回溯测试，我们只需要一个交易场所，它将是一个模拟的外汇 ECN。
+> 对于此回测，我们只需要一个交易场所，它将是一个模拟的外汇 ECN。
 
 ```python
 SIM = Venue("SIM")
@@ -125,7 +125,7 @@ engine.add_venue(
 
 > Now we can add instruments and data. For this backtest we'll pre-process bid and ask side bar data into quote ticks using a `QuoteTickDataWrangler`.
 >
-> 现在我们可以添加工具和数据了。对于此回溯测试，我们将使用 `QuoteTickDataWrangler` 将买卖双方柱状图数据预处理为报价。
+> 现在我们可以添加工具和数据了。对于此回测，我们将使用 `QuoteTickDataWrangler` 将买卖双方柱状图数据预处理为报价。
 
 ```python
 # Add instruments
@@ -147,7 +147,7 @@ engine.add_data(ticks)
 
 > Next we'll configure and initialize a simple `EMACross` strategy we'll use for the backtest.
 >
-> 接下来，我们将配置和初始化一个简单的 `EMACross` 策略，用于回溯测试。
+> 接下来，我们将配置和初始化一个简单的 `EMACross` 策略，用于回测。
 
 ```python
 # Configure your strategy
@@ -166,11 +166,11 @@ strategy = EMACross(config=config)
 engine.add_strategy(strategy=strategy)
 ```
 
-## Run backtest 运行回溯测试
+## Run backtest 运行回测
 
 > We now have everything required to run the backtest. Once the engine has completed running through all the data, a post-analysis report will be logged.
 >
-> 我们现在拥有运行回溯测试所需的一切。一旦引擎完成所有数据的运行，将记录事后分析报告。
+> 我们现在拥有运行回测所需的一切。一旦引擎完成所有数据的运行，将记录事后分析报告。
 
 ```python
 engine.run()
@@ -180,7 +180,7 @@ engine.run()
 
 > Additionally, we can produce various reports to further analyze the backtest result.
 >
-> 此外，我们可以生成各种报告以进一步分析回溯测试结果。
+> 此外，我们可以生成各种报告以进一步分析回测结果。
 
 ```python
 engine.trader.generate_account_report(SIM)
@@ -189,37 +189,3 @@ engine.trader.generate_order_fills_report()
 
 engine.trader.generate_positions_report()
 ```
-
-Previous
-Tutorials
-Next
-Backtest: Binance OrderBook data
-Overview
-Prerequisites
-Imports
-Set up backtest engine
-Add simulation module
-Add fill model
-Add venue
-Add instruments and data
-Configure strategy
-Run backtest
-Generating reports
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-教程
-下一篇
-回溯测试：Binance 订单簿数据
-概述
-先决条件
-导入
-设置回溯测试引擎
-添加模拟模块
-添加成交模型
-添加交易场所
-添加工具和数据
-配置策略
-运行回溯测试
-生成报告
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
