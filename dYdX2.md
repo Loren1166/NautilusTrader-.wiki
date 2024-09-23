@@ -144,7 +144,7 @@ class DYDXExecClientConfig(LiveExecClientConfig)
 
 > `subaccount`: The subaccount number. The venue creates subaccount 0 by default.
 >
-> `subaccount`：子账户编号。默认情况下，交易场所会创建子账户 0。
+> `subaccount`：子账户编号。默认情况下，交易平台会创建子账户 0。
 
 > `mnemonic`: The mnemonic string which is used to generate the private key. The private key is used to sign transactions like submitting orders. If `None` then will source `DYDX_MNEMONIC` or `DYDX_TESTNET_MNEMONIC` environment variables.
 >
