@@ -98,7 +98,7 @@
           <li>数据 (Data)</li>
           <li>事件 (Events)</li>
           <li>标识符 (Identifiers)</li>
-          <li>工具 (Instruments)</li>
+          <li>交易标的配置工具 (Instruments)</li>
           <li>对象 (Objects)</li>
           <li>订单 (Orders)</li>
           <li>持仓 (Position)</li>
