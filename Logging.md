@@ -2,7 +2,7 @@
 
 > The platform provides logging for both backtesting and live trading using a high-performance logging system implemented in Rust with a standardized facade from the `log` crate.
 >
-> 该平台使用 Rust 实现的高性能日志记录系统为回溯测试和实时交易提供日志记录，并使用来自 `log` crate 的标准化外观。
+> 该平台使用 Rust 实现的高性能日志记录系统为回测和实时交易提供日志记录，并使用来自 `log` crate 的标准化外观。
 
 > The core logger operates in a separate thread and uses a multi-producer single consumer (MPSC) channel to receive log messages. This design ensures that the main thread is not blocked by log string formatting or file I/O operations.
 >
@@ -117,7 +117,7 @@ config_node = TradingNodeConfig(
 
 > For backtesting, the `BacktestEngineConfig` class can be used instead of `TradingNodeConfig`, as the same options are available.
 >
-> 对于回溯测试，可以使用 `BacktestEngineConfig` 类代替 `TradingNodeConfig`，因为可以使用相同的选项。
+> 对于回测，可以使用 `BacktestEngineConfig` 类代替 `TradingNodeConfig`，因为可以使用相同的选项。
 
 ### Log Colors 日志颜色
 
@@ -158,29 +158,3 @@ logger = Logger("MyLogger")
 > Only one logging system can be initialized per process with an `init_logging` call, and the `LogGuard` which is returned must be kept alive for the lifetime of the program.
 >
 > 每个进程只能通过 `init_logging` 调用初始化一个日志记录系统，并且返回的 `LogGuard` 必须在程序的整个生命周期内保持活动状态。
-
-Previous
-Adapters
-Next
-Message Bus
-Configuration
-Standard output logging
-File logging
-Component filtering
-Log Colors
-Using a Logger directly
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-适配器
-下一篇
-消息总线
-配置
-标准输出日志记录
-文件日志记录
-组件过滤
-日志颜色
-直接使用 Logger
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
-
-
