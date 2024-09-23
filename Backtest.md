@@ -1084,7 +1084,7 @@ def add_venue(
     ----------
     venue : Venue
         The venue ID.
-        # 交易场所 ID。
+        # 交易平台 ID。
     oms_type : OmsType {HEDGING, NETTING}
         The order management system type for the exchange. If HEDGING will generate new position IDs.
         # 交易所的订单管理系统类型。如果为 HEDGING，将生成新的头寸 ID。
@@ -1111,7 +1111,7 @@ def add_venue(
         # 交易所的成交模型。
     fee_model : FeeModel, optional
         The fee model for the venue.
-        # 交易场所的费用模型。
+        # 交易平台的费用模型。
     latency_model : LatencyModel, optional
         The latency model for the exchange.
         # 交易所的延迟模型。
@@ -1120,7 +1120,7 @@ def add_venue(
         # 用于成交建模的默认订单簿类型。
     routing : bool, default False
         If multi-venue routing should be enabled for the execution client.
-        # 是否应为执行客户端启用多交易场所路由。
+        # 是否应为执行客户端启用多交易平台路由。
     frozen_account : bool, default False
         If the account for this exchange is frozen (balances will not change).
         # 如果此交易所的账户被冻结（余额将不会改变）。
@@ -1132,17 +1132,17 @@ def add_venue(
         # 如果在提交时触发价在市场中，是否拒绝止损订单。
     support_gtd_orders : bool, default True
         If orders with GTD time in force will be supported by the venue.
-        # 交易场所是否支持 GTD 有效期的订单。
+        # 交易平台是否支持 GTD 有效期的订单。
     support_contingent_orders : bool, default True
         If contingent orders will be supported/respected by the venue. If False then its expected the strategy will be
         managing any contingent orders.
-        # 交易场所是否支持/尊重附带订单。如果为 False，则预计策略将管理任何附带订单。
+        # 交易平台是否支持/尊重附带订单。如果为 False，则预计策略将管理任何附带订单。
     use_position_ids : bool, default True
         If venue position IDs will be generated on order fills.
-        # 是否将在订单成交时生成交易场所头寸 ID。
+        # 是否将在订单成交时生成交易平台头寸 ID。
     use_random_ids : bool, default False
         If all venue generated identifiers will be random UUID4’s.
-        # 如果所有交易场所生成的标识符都将是随机的 UUID4。
+        # 如果所有交易平台生成的标识符都将是随机的 UUID4。
     use_reduce_only : bool, default True
         If the reduce_only execution instruction on orders will be honored.
         # 是否将遵守订单上的 `reduce_only` 执行指令。
@@ -1208,7 +1208,7 @@ def change_fill_model(self, venue: Venue, model: FillModel) -> None:
     ----------
     venue : Venue
         The venue of the simulated exchange.
-        # 模拟交易所的交易场所。
+        # 模拟交易所的交易平台。
     model : FillModel
         The fill model to change to.
         # 要更改的成交模型。
@@ -1606,7 +1606,7 @@ class BacktestExecClient(ExecutionClient)
 > *   `msgbus` (`MessageBus`): The message bus for the client.  `msgbus` (`MessageBus`)：客户端的消息总线。
 > *   `cache` (`Cache`): The cache for the client.  `cache` (`Cache`)：客户端的缓存。
 > *   `clock` (`TestClock`): The clock for the client.  `clock` (`TestClock`)：客户端的时钟。
-> *   `routing` (`bool`): If multi-venue routing is enabled for the client.  `routing` (`bool`)：是否为客户端启用多交易场所路由。
+> *   `routing` (`bool`): If multi-venue routing is enabled for the client.  `routing` (`bool`)：是否为客户端启用多交易平台路由。
 > *   `frozen_account` (`bool`): If the backtest run account is frozen.  `frozen_account` (`bool`)：如果回测运行账户被冻结。
 
 ```python
@@ -1760,7 +1760,7 @@ def generate_order_accepted(self, strategy_id: StrategyId, instrument_id: Instru
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     ts_event : uint64_t
         UNIX timestamp (nanoseconds) when the order accepted event occurred.
         # 订单接受事件发生时的 UNIX 时间戳（纳秒）。
@@ -1785,7 +1785,7 @@ def generate_order_cancel_rejected(self, strategy_id: StrategyId, instrument_id:
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     reason : str
         The order cancel rejected reason.
         # 订单取消被拒绝的原因。
@@ -1813,7 +1813,7 @@ def generate_order_canceled(self, strategy_id: StrategyId, instrument_id: Instru
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     ts_event : uint64_t
         UNIX timestamp (nanoseconds) when order canceled event occurred.
         # 订单取消事件发生时的 UNIX 时间戳（纳秒）。
@@ -1838,7 +1838,7 @@ def generate_order_expired(self, strategy_id: StrategyId, instrument_id: Instrum
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     ts_event : uint64_t
         UNIX timestamp (nanoseconds) when the order expired event occurred.
         # 订单过期事件发生时的 UNIX 时间戳（纳秒）。
@@ -1863,14 +1863,14 @@ def generate_order_filled(self, strategy_id: StrategyId, instrument_id: Instrume
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     trade_id : TradeId
         The trade ID.
         # 交易 ID。
     venue_position_id : PositionId, optional with no default so None must be passed explicitly
         The venue position ID associated with the order. If the trading venue has assigned a position ID / ticket
         then pass that here, otherwise pass None and the execution engine OMS will handle position ID resolution.
-        # 与订单关联的交易场所头寸 ID。如果交易场所已分配头寸 ID/票证，则在此处传递，
+        # 与订单关联的交易平台头寸 ID。如果交易平台已分配头寸 ID/票证，则在此处传递，
         # 否则传递 None，执行引擎 OMS 将处理头寸 ID 解析。
     order_side : OrderSide {BUY, SELL}
         The execution order side.
@@ -1917,7 +1917,7 @@ def generate_order_modify_rejected(self, strategy_id: StrategyId, instrument_id:
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     reason : str
         The order update rejected reason.
         # 订单更新被拒绝的原因。
@@ -1992,7 +1992,7 @@ def generate_order_triggered(self, strategy_id: StrategyId, instrument_id: Instr
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     ts_event : uint64_t
         UNIX timestamp (nanoseconds) when the order triggered event occurred.
         # 订单触发事件发生时的 UNIX 时间戳（纳秒）。
@@ -2017,7 +2017,7 @@ def generate_order_updated(self, strategy_id: StrategyId, instrument_id: Instrum
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     quantity : Quantity
         The orders current quantity.
         # 订单的当前数量。
@@ -3722,7 +3722,7 @@ def request_bars(self, bar_type: BarType, start: datetime = None, end: datetime 
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
     callback : Callable[[UUID4], None], optional
         The registered callback, to be called with the request ID when the response
         has completed processing.
@@ -3796,7 +3796,7 @@ def request_instrument(self, instrument_id: InstrumentId, start: datetime = None
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
     callback : Callable[[UUID4], None], optional
         The registered callback, to be called with the request ID when the response
         has completed processing.
@@ -3828,7 +3828,7 @@ def request_instruments(self, venue: Venue, start: datetime = None, end: datetim
     ----------
     venue : Venue
         The venue for the request.
-        # 请求的交易场所。
+        # 请求的交易平台。
     start : datetime, optional
         The start datetime (UTC) of request time range (inclusive).
         # 请求时间范围的开始日期时间（UTC）（包括）。
@@ -3839,7 +3839,7 @@ def request_instruments(self, venue: Venue, start: datetime = None, end: datetim
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
     callback : Callable[[UUID4], None], optional
         The registered callback, to be called with the request ID when the response
         has completed processing.
@@ -3875,7 +3875,7 @@ def request_order_book_snapshot(self, instrument_id: InstrumentId, limit: int, c
         # 订单簿快照的深度限制（默认值为 None）。
     client_id : ClientId, optional
         The specific client ID for the command. If None, it will be inferred from the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
     callback : Callable[[UUID4], None], optional
         The registered callback, to be called with the request ID when the response
         has completed processing.
@@ -3918,7 +3918,7 @@ def request_quote_ticks(self, instrument_id: InstrumentId, start: datetime = Non
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
     callback : Callable[[UUID4], None], optional
         The registered callback, to be called with the request ID when the response
         has completed processing.
@@ -3969,7 +3969,7 @@ def request_trade_ticks(
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
     callback : Callable[[UUID4], None], optional
         The registered callback, to be called with the request ID when the response
         has completed processing.
@@ -4113,7 +4113,7 @@ def subscribe_bars(self, bar_type: BarType, client_id: ClientId = None, await_pa
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
     await_partial : bool, default False
         If the bar aggregator should await the arrival of a historical partial bar
         prior to actively aggregating new bars.
@@ -4150,7 +4150,7 @@ def subscribe_instrument(self, instrument_id: InstrumentId, client_id: ClientId 
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
 
     """
     ...
@@ -4167,7 +4167,7 @@ def subscribe_instrument_close(self, instrument_id: InstrumentId, client_id: Cli
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
 
     """
     ...
@@ -4184,7 +4184,7 @@ def subscribe_instrument_status(self, instrument_id: InstrumentId, client_id: Cl
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
 
     """
     ...
@@ -4197,10 +4197,10 @@ def subscribe_instruments(self, venue: Venue, client_id: ClientId = None) -> voi
     ----------
     venue : Venue
         The venue for the subscription.
-        # 订阅的交易场所。
+        # 订阅的交易平台。
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from the venue.
-        # 命令的特定客户端 ID。如果为 None，则将从交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从交易平台推断。
 
     """
     ...
@@ -4242,7 +4242,7 @@ def subscribe_order_book_at_interval(
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
     managed : bool, default True
         If an order book should be managed by the data engine based on the subscribed feed.
         # 订单簿是否应由数据引擎根据订阅的馈送进行管理。
@@ -4292,7 +4292,7 @@ def subscribe_order_book_deltas(
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
     managed : bool, default True
         If an order book should be managed by the data engine based on the subscribed feed.
         # 订单簿是否应由数据引擎根据订阅的馈送进行管理。
@@ -4317,7 +4317,7 @@ def subscribe_quote_ticks(self, instrument_id: InstrumentId, client_id: ClientId
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
 
     """
     ...
@@ -4350,7 +4350,7 @@ def subscribe_trade_ticks(self, instrument_id: InstrumentId, client_id: ClientId
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
 
     """
     ...
@@ -4402,7 +4402,7 @@ def unsubscribe_bars(self, bar_type: BarType, client_id: ClientId = None) -> voi
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
 
     """
     ...
@@ -4435,7 +4435,7 @@ def unsubscribe_instrument(self, instrument_id: InstrumentId, client_id: ClientI
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
 
     """
     ...
@@ -4451,7 +4451,7 @@ def unsubscribe_instrument_status(self, instrument_id: InstrumentId, client_id: 
         # 要取消订阅状态更新的工具。
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from the venue.
-        # 命令的特定客户端 ID。如果为 None，则将从交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从交易平台推断。
 
     """
     ...
@@ -4464,10 +4464,10 @@ def unsubscribe_instruments(self, venue: Venue, client_id: ClientId = None) -> v
     ----------
     venue : Venue
         The venue for the subscription.
-        # 订阅的交易场所。
+        # 订阅的交易平台。
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from the venue.
-        # 命令的特定客户端 ID。如果为 None，则将从交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从交易平台推断。
 
     """
     ...
@@ -4489,7 +4489,7 @@ def unsubscribe_order_book_at_interval(self, instrument_id: InstrumentId, interv
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
 
     """
     ...
@@ -4506,7 +4506,7 @@ def unsubscribe_order_book_deltas(self, instrument_id: InstrumentId, client_id: 
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
 
     """
     ...
@@ -4523,7 +4523,7 @@ def unsubscribe_quote_ticks(self, instrument_id: InstrumentId, client_id: Client
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
 
     """
     ...
@@ -4540,7 +4540,7 @@ def unsubscribe_trade_ticks(self, instrument_id: InstrumentId, client_id: Client
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
-        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易平台推断。
 
     """
     ...
