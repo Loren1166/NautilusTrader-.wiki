@@ -2568,391 +2568,116 @@ def get_commission(self, order: Order, fill_qty: Quantity, fill_px: Price, instr
     ...
 ```
 
-## Providers 提供程序
-
-### class DatabentoInstrumentProvider Databento 工具提供程序
+### class FXRolloverInterestModule 外汇隔夜利息模块
 
 ```python
-class DatabentoInstrumentProvider(InstrumentProvider)
+class FXRolloverInterestModule(SimulationModule)
 ```
 
-> Provides a means of loading `Instrument` objects from Databento.
+> Provides an FX rollover interest simulation module.
 >
-> 提供从 Databento 加载 `Instrument` 对象的方法。
+> 提供外汇隔夜利息模拟模块。
 
 > Parameters:
 >
-> *   `http_client` (`nautilus_pyo3.DatabentoHistoricalClient`): The Databento historical HTTP client for the provider.  `http_client` (`nautilus_pyo3.DatabentoHistoricalClient`)：提供程序的 Databento 历史 HTTP 客户端。
-> *   `clock` (`LiveClock`): The clock for the provider.  `clock` (`LiveClock`)：提供程序的时钟。
-> *   `live_api_key` (`str`, optional): The specific API secret key for Databento live clients. If not provided then will use the historical HTTP client API key.  `live_api_key` (`str`，可选）：Databento 实时客户端的特定 API 密钥。如果未提供，则将使用历史 HTTP 客户端 API 密钥。
-> *   `live_gateway` (`str`, optional): The live gateway override for Databento live clients.  `live_gateway` (`str`，可选）：Databento 实时客户端的实时网关覆盖。
-> *   `loader` (`DatabentoDataLoader`, optional): The loader for the provider.  `loader` (`DatabentoDataLoader`，可选）：提供程序的加载器。
-> *   `config` (`InstrumentProviderConfig`, optional): The configuration for the provider.  `config` (`InstrumentProviderConfig`，可选）：提供程序的配置。
+> *   `config` (`FXRolloverInterestConfig`)  `config` (`FXRolloverInterestConfig`)
 
 ```python
-async def load_all_async(self, filters: dict | None = None) -> None:
+def __init__(self, config: FXRolloverInterestConfig):
     """
-    Load the latest instruments into the provider asynchronously, optionally applying the given filters.
-    # 异步加载最新的工具到提供程序中，可选地应用给定的过滤器。
+    Provides an FX rollover interest simulation module.
+
+    Parameters
+    ----------
+    config : FXRolloverInterestConfig
 
     """
     ...
 
-async def load_ids_async(self, instrument_ids: list[InstrumentId], filters: dict | None = None) -> None:
+def active_task_ids(self) -> list:
     """
-    Load the latest instrument definitions for the given instrument IDs into the provider by requesting
-    the latest instrument definition messages from Databento.
+    Return the active task identifiers.
 
-    You must only request instrument definitions from one dataset at a time. The Databento dataset will be
-    determined from either the filters, or the venues for the instrument IDs.
+    Returns
+    -------
+    list[TaskId]
+
+    """
+    ...
+
+def add_synthetic(self, synthetic: SyntheticInstrument) -> void:
+    """
+    Add the created synthetic instrument to the cache.
 
     Parameters
     ----------
-    instrument_ids : list[InstrumentId]
-        The instrument IDs to load.
-        # 要加载的工具 ID。
-    filters : dict, optional
-        The optional filters for the instrument definition request.
-        # 工具定义请求的可选过滤器。
+    synthetic : SyntheticInstrument
+        The synthetic instrument to add to the cache.
+        # 要添加到缓存的合成工具。
 
     Raises
     ------
-    ValueError
-        If all venues in instrument_ids are not equal.
-
-    Warnings
-    --------
-    Calling this method will incur a cost to your Databento account in USD.
-    # 调用此方法将导致您的 Databento 账户产生美元成本。
-
-    """
-    ...
-
-async def load_async(self, instrument_id: InstrumentId, filters: dict | None = None) -> None:
-    """
-    Load the latest instrument definition for the given instrument ID into the provider by requesting
-    the latest instrument definition message from Databento.
-
-    The Databento dataset will be determined from either the filters, or the venue for the instrument ID.
-
-    Parameters
-    ----------
-    instrument_id : InstrumentId
-        The instrument ID to load.
-        # 要加载的工具 ID。
-    filters : dict, optional
-        The optional filters for the instrument definition request.
-        # 工具定义请求的可选过滤器。
-
-    Warnings
-    --------
-    Calling this method will incur a cost to your Databento account in USD.
-    # 调用此方法将导致您的 Databento 账户产生美元成本。
-
-    """
-    ...
-
-async def get_range(self, instrument_ids: list[InstrumentId], start: Timestamp | date | str | int, end: Timestamp | date | str | int | None = None, filters: dict | None = None) -> list[Instrument]:
-    """
-    Request a time series of instrument definitions for the given instrument IDs by making a
-    /timeseries.get_range(...) request from Databento.
-
-    Parameters
-    ----------
-    instrument_ids : list[InstrumentId]
-        The instrument IDs for the request.
-        # 请求的工具 ID。
-    start : pd.Timestamp or date or str or int
-        The start datetime of the request time range (inclusive). Assumes UTC as timezone
-        unless passed a tz-aware object. If an integer is passed, then this represents
-        nanoseconds since the UNIX epoch.
-        # 请求时间范围的开始日期时间（包括）。除非传递了时区感知对象，否则假定时区为 UTC。
-        # 如果传递了整数，则表示自 UNIX 纪元以来的纳秒数。
-    end : pd.Timestamp or date or str or int, optional
-        The end datetime of the request time range (exclusive). Assumes UTC as timezone
-        unless passed a tz-aware object. If an integer is passed, then this represents
-        nanoseconds since the UNIX epoch. Values are forward-filled based on the resolution
-        provided. Defaults to the same value as start.
-        # 请求时间范围的结束日期时间（不包括）。除非传递了时区感知对象，否则假定时区为 UTC。
-        # 如果传递了整数，则表示自 UNIX 纪元以来的纳秒数。根据提供的分辨率向前填充值。
-        # 默认为与开始相同的值。
-    filters : dict, optional
-        The optional filters for the instrument definition request.
-        # 工具定义请求的可选过滤器。
-
-    Warnings
-    --------
-    Calling this method will incur a cost to your Databento account in USD.
-    # 调用此方法将导致您的 Databento 账户产生美元成本。
-
-    """
-    ...
-
-def add(self, instrument: Instrument) -> None:
-    """
-    Add the given instrument to the provider.
-
-    Parameters
-    ----------
-    instrument : Instrument
-        The instrument to add.
-        # 要添加的工具。
-
-    """
-    ...
-
-def add_bulk(self, instruments: list[Instrument]) -> None:
-    """
-    Add the given instruments bulk to the provider.
-
-    Parameters
-    ----------
-    instruments : list[Instrument]
-        The instruments to add.
-        # 要添加的工具。
-
-    """
-    ...
-
-def add_currency(self, currency: Currency) -> None:
-    """
-    Add the given currency to the provider.
-
-    Parameters
-    ----------
-    currency : Currency
-        The currency to add.
-        # 要添加的货币。
+    KeyError
+        If synthetic is already in the cache.
 
     """
     ...
 
 @property
-def count(self) -> int:
+def cache(self) -> CacheFacade:
     """
-    Return the count of instruments held by the provider.
+    The read-only cache for the actor.
 
     Returns
     -------
-    int
+    CacheFacade
 
     """
     ...
 
-def currencies(self) -> dict[str, Currency]:
+def cancel_all_tasks(self) -> void:
     """
-    Return all currencies held by the instrument provider.
+    Cancel all queued and active tasks.
+    # 取消所有排队的和活动的 tasks。
+
+    """
+    ...
+
+def cancel_task(self, task_id: TaskId) -> void:
+    """
+    Cancel the task with the given task_id (if queued or active).
+
+    If the task is not found then a warning is logged.
+
+    Parameters
+    ----------
+    task_id : TaskId
+        The task identifier.
+        # 任务标识符。
+
+    """
+    ...
+
+@property
+def clock(self) -> Clock:
+    """
+    The actors clock.
 
     Returns
     -------
-    dict[str, Currency]
+    Clock
 
     """
     ...
 
-def currency(self, code: str) -> Currency | None:
+@property
+def config(self) -> NautilusConfig:
     """
-    Return the currency with the given code (if found).
-
-    Parameters
-    ----------
-    code : str
-        The currency code.
-        # 货币代码。
+    The actors configuration.
 
     Returns
     -------
-    Currency or None
-
-    Raises
-    ------
-    ValueError
-        If code is not a valid string.
-
-    """
-    ...
-
-def find(self, instrument_id: InstrumentId) -> Instrument | None:
-    """
-    Return the instrument for the given instrument ID (if found).
-
-    Parameters
-    ----------
-    instrument_id : InstrumentId
-        The ID for the instrument
-        # 工具的 ID
-
-    Returns
-    -------
-    Instrument or None
-
-    """
-    ...
-
-def get_all(self) -> dict[InstrumentId, Instrument]:
-    """
-    Return all loaded instruments as a map keyed by instrument ID.
-
-    If no instruments loaded, will return an empty dict.
-
-    Returns
-    -------
-    dict[InstrumentId, Instrument]
-
-    """
-    ...
-
-async def initialize(self) -> None:
-    """
-    Initialize the instrument provider.
-
-    If initialize() then will immediately return.
-    # 如果 initialize() 则将立即返回。
-
-    """
-    ...
-
-def list_all(self) -> list[Instrument]:
-    """
-    Return all loaded instruments.
-
-    Returns
-    -------
-    list[Instrument]
-
-    """
-    ...
-
-def load(self, instrument_id: InstrumentId, filters: dict | None = None) -> None:
-    """
-    Load the instrument for the given ID into the provider, optionally applying the given filters.
-
-    Parameters
-    ----------
-    instrument_id : InstrumentId
-        The instrument ID to load.
-        # 要加载的工具 ID。
-    filters : frozendict[*str, Any] or dict[*str, Any], optional
-        The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易场所的工具加载过滤器。
-
-    """
-    ...
-
-def load_all(self, filters: dict | None = None) -> None:
-    """
-    Load the latest instruments into the provider, optionally applying the given filters.
-
-    Parameters
-    ----------
-    filters : frozendict[*str, Any] or dict[*str, Any], optional
-        The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易场所的工具加载过滤器。
-
-    """
-    ...
-
-def load_ids(self, instrument_ids: list[InstrumentId], filters: dict | None = None) -> None:
-    """
-    Load the instruments for the given IDs into the provider, optionally applying the given filters.
-
-    Parameters
-    ----------
-    instrument_ids : list[InstrumentId]
-        The instrument IDs to load.
-        # 要加载的工具 ID。
-    filters : frozendict[*str, Any] or dict[*str, Any], optional
-        The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易场所的工具加载过滤器。
-
-    """
-    ...
-```
-
-## Data 数据
-
-### class DatabentoDataClient Databento 数据客户端
-
-```python
-class DatabentoDataClient(LiveMarketDataClient)
-```
-
-> Provides a data client for the Databento API.
->
-> 为 Databento API 提供数据客户端。
-
-> Both Historical and Live APIs are leveraged to provide historical data for requests, and live data feeds based on subscriptions.
->
-> 利用历史和实时 API 来提供请求的历史数据和基于订阅的实时数据馈送。
-
-> Parameters:
->
-> *   `loop` (`asyncio.AbstractEventLoop`): The event loop for the client.  `loop` (`asyncio.AbstractEventLoop`)：客户端的事件循环。
-> *   `http_client` (`nautilus_pyo3.DatabentoHistoricalClient`): The Databento historical HTTP client.  `http_client` (`nautilus_pyo3.DatabentoHistoricalClient`)：Databento 历史 HTTP 客户端。
-> *   `msgbus` (`MessageBus`): The message bus for the client.  `msgbus` (`MessageBus`)：客户端的消息总线。
-> *   `cache` (`Cache`): The cache for the client.  `cache` (`Cache`)：客户端的缓存。
-> *   `clock` (`LiveClock`): The clock for the client.  `clock` (`LiveClock`)：客户端的时钟。
-> *   `instrument_provder` (`DatabentoInstrumentProvider`): The instrument provider for the client.  `instrument_provder` (`DatabentoInstrumentProvider`)：客户端的工具提供程序。
-> *   `loader` (`DatabentoDataLoader`, optional): The loader for the client.  `loader` (`DatabentoDataLoader`，可选）：客户端的加载器。
-> *   `config` (`DatabentoDataClientConfig`, optional): The configuration for the client.  `config` (`DatabentoDataClientConfig`，可选）：客户端的配置。
-> *   `name` (`str`, optional): The custom client ID.  `name` (`str`，可选）：自定义客户端 ID。
-
-```python
-def subscribe_order_book_deltas(self, instrument_id: InstrumentId, book_type: BookType, depth: int = 0, kwargs: dict = None) -> void:
-    """
-    Subscribe to OrderBookDeltas data for the given instrument ID.
-
-    Parameters
-    ----------
-    instrument_id : InstrumentId
-        The order book instrument to subscribe to.
-        # 要订阅的订单簿工具。
-    book_type : BookType {L1_MBP, L2_MBP, L3_MBO}
-        The order book type.
-        # 订单簿类型。
-    depth : int, optional, default None
-        The maximum depth for the subscription.
-        # 订阅的最大深度。
-    kwargs : dict, optional
-        The keyword arguments for exchange specific parameters.
-        # 交易所特定参数的关键字参数。
-
-    """
-    ...
-
-def connect(self) -> None:
-    """
-    Connect the client.
-    # 连接客户端。
-
-    """
-    ...
-
-def create_task(self, coro: Coroutine, log_msg: str | None = None, actions: Callable | None = None, success_msg: str | None = None, success_color: LogColor = LogColor.NORMAL) -> Task:
-    """
-    Run the given coroutine with error handling and optional callback actions when done.
-
-    Parameters
-    ----------
-    coro : Coroutine
-        The coroutine to run.
-        # 要运行的协程。
-    log_msg : str, optional
-        The log message for the task.
-        # 任务的日志消息。
-    actions : Callable, optional
-        The actions callback to run when the coroutine is done.
-        # 协程完成后要运行的操作回调。
-    success_msg : str, optional
-        The log message to write on actions success.
-        # 操作成功时要写入的日志消息。
-    success_color : LogColor, default NORMAL
-        The log message color for actions success.
-        # 操作成功的日志消息颜色。
-
-    Returns
-    -------
-    asyncio.Task
+    NautilusConfig
 
     """
     ...
@@ -2973,10 +2698,15 @@ def degrade(self) -> void:
     """
     ...
 
-def disconnect(self) -> None:
+def deregister_warning_event(self, event: type) -> void:
     """
-    Disconnect the client.
-    # 断开客户端连接。
+    Deregister the given event type from warning log levels.
+
+    Parameters
+    ----------
+    event : type
+        The event class to deregister.
+        # 要取消注册的事件类。
 
     """
     ...
@@ -2995,6 +2725,10 @@ def dispose(self) -> void:
     and an error will be logged.
 
     """
+    ...
+
+@property
+def exchange(self):
     ...
 
 def fault(self) -> void:
@@ -3028,6 +2762,268 @@ def fully_qualified_name(cls) -> str:
     """
     ...
 
+def handle_bar(self, bar: Bar) -> void:
+    """
+    Handle the given bar data.
+
+    If state is RUNNING then passes to on_bar.
+
+    Parameters
+    ----------
+    bar : Bar
+        The bar received.
+        # 收到的柱状图。
+
+    """
+    ...
+
+def handle_bars(self, bars: list) -> void:
+    """
+    Handle the given historical bar data by handling each bar individually.
+
+    Parameters
+    ----------
+    bars : list[Bar]
+        The bars to handle.
+        # 要处理的柱状图。
+
+    """
+    ...
+
+def handle_data(self, data: Data) -> void:
+    """
+    Handle the given data.
+
+    If state is RUNNING then passes to on_data.
+
+    Parameters
+    ----------
+    data : Data
+        The data received.
+        # 收到的数据。
+
+    """
+    ...
+
+def handle_event(self, event: Event) -> void:
+    """
+    Handle the given event.
+
+    If state is RUNNING then passes to on_event.
+
+    Parameters
+    ----------
+    event : Event
+        The event received.
+        # 收到的事件。
+
+    """
+    ...
+
+def handle_historical_data(self, data: Data) -> void:
+    """
+    Handle the given historical data.
+
+    Parameters
+    ----------
+    data : Data
+        The historical data received.
+        # 收到的历史数据。
+
+    """
+    ...
+
+def handle_instrument(self, instrument: Instrument) -> void:
+    """
+    Handle the given instrument.
+
+    Passes to on_instrument if state is RUNNING.
+
+    Parameters
+    ----------
+    instrument : Instrument
+        The instrument received.
+        # 收到的工具。
+
+    """
+    ...
+
+def handle_instrument_close(self, update: InstrumentClose) -> void:
+    """
+    Handle the given instrument close update.
+
+    If state is RUNNING then passes to on_instrument_close.
+
+    Parameters
+    ----------
+    update : InstrumentClose
+        The update received.
+        # 收到的更新。
+
+    """
+    ...
+
+def handle_instrument_status(self, data: InstrumentStatus) -> void:
+    """
+    Handle the given instrument status update.
+
+    If state is RUNNING then passes to on_instrument_status.
+
+    Parameters
+    ----------
+    data : InstrumentStatus
+        The status update received.
+        # 收到的状态更新。
+
+    """
+    ...
+
+def handle_instruments(self, instruments: list) -> void:
+    """
+    Handle the given instruments data by handling each instrument individually.
+
+    Parameters
+    ----------
+    instruments : list[Instrument]
+        The instruments received.
+        # 收到的工具。
+
+    """
+    ...
+
+def handle_order_book(self, order_book: OrderBook) -> void:
+    """
+    Handle the given order book.
+
+    Passes to on_order_book if state is RUNNING.
+
+    Parameters
+    ----------
+    order_book : OrderBook
+        The order book received.
+        # 收到的订单簿。
+
+    """
+    ...
+
+def handle_order_book_deltas(self, deltas) -> void:
+    """
+    Handle the given order book deltas.
+
+    Passes to on_order_book_deltas if state is RUNNING. The deltas will be
+    nautilus_pyo3.OrderBookDeltas if the pyo3_conversion flag was set for the subscription.
+
+    Parameters
+    ----------
+    deltas : OrderBookDeltas or nautilus_pyo3.OrderBookDeltas
+        The order book deltas received.
+        # 收到的订单簿增量。
+
+    """
+    ...
+
+def handle_quote_tick(self, tick: QuoteTick) -> void:
+    """
+    Handle the given quote tick.
+
+    If state is RUNNING then passes to on_quote_tick.
+
+    Parameters
+    ----------
+    tick : QuoteTick
+        The tick received.
+        # 收到的报价。
+
+    """
+    ...
+
+def handle_quote_ticks(self, ticks: list) -> void:
+    """
+    Handle the given historical quote tick data by handling each tick individually.
+
+    Parameters
+    ----------
+    ticks : list[QuoteTick]
+        The ticks received.
+        # 收到的报价。
+
+    """
+    ...
+
+def handle_trade_tick(self, tick: TradeTick) -> void:
+    """
+    Handle the given trade tick.
+
+    If state is RUNNING then passes to on_trade_tick.
+
+    Parameters
+    ----------
+    tick : TradeTick
+        The tick received.
+        # 收到的交易。
+
+    """
+    ...
+
+def handle_trade_ticks(self, ticks: list) -> void:
+    """
+    Handle the given historical trade tick data by handling each tick individually.
+
+    Parameters
+    ----------
+    ticks : list[TradeTick]
+        The ticks received.
+        # 收到的交易。
+
+    """
+    ...
+
+def has_active_tasks(self) -> bool:
+    """
+    Return a value indicating whether there are any active tasks.
+
+    Returns
+    -------
+    bool
+
+    """
+    ...
+
+def has_any_tasks(self) -> bool:
+    """
+    Return a value indicating whether there are any queued or active tasks.
+
+    Returns
+    -------
+    bool
+
+    """
+    ...
+
+def has_pending_requests(self) -> bool:
+    """
+    Return whether the actor is pending processing for any requests.
+
+    Returns
+    -------
+    bool
+        True if any requests are pending, else False.
+        # 如果有任何请求正在等待处理，则为 True，否则为 False。
+
+    """
+    ...
+
+def has_queued_tasks(self) -> bool:
+    """
+    Return a value indicating whether there are any queued tasks.
+
+    Returns
+    -------
+    bool
+
+    """
+    ...
+
 @property
 def id(self) -> ComponentId:
     """
@@ -3040,14 +3036,15 @@ def id(self) -> ComponentId:
     """
     ...
 
-@property
-def is_connected(self) -> bool:
+def indicators_initialized(self) -> bool:
     """
-    If the client is connected.
+    Return a value indicating whether all indicators are initialized.
 
     Returns
     -------
     bool
+        True if all initialized, else False
+        # 如果全部初始化，则为 True，否则为 False
 
     """
     ...
@@ -3112,6 +3109,25 @@ def is_initialized(self) -> bool:
     """
     ...
 
+def is_pending_request(self, request_id: UUID4) -> bool:
+    """
+    Return whether the request for the given identifier is pending processing.
+
+    Parameters
+    ----------
+    request_id : UUID4
+        The request ID to check.
+        # 要检查的请求 ID。
+
+    Returns
+    -------
+    bool
+        True if request is pending, else False.
+        # 如果请求正在等待处理，则为 True，否则为 False。
+
+    """
+    ...
+
 @property
 def is_running(self) -> bool:
     """
@@ -3142,37 +3158,560 @@ def is_stopped(self) -> bool:
     """
     ...
 
-def request(self, data_type: DataType, correlation_id: UUID4) -> void:
+def load(self, state: dict) -> void:
     """
-    Request data for the given data type.
+    Load the actor/strategy state from the give state dictionary.
+
+    Calls on_load and passes the state.
 
     Parameters
     ----------
-    data_type : DataType
-        The data type for the subscription.
-        # 订阅的数据类型。
-    correlation_id : UUID4
-        The correlation ID for the response.
-        # 响应的相关性 ID。
+    state : dict[*str, object]
+        The state dictionary.
+        # 状态字典。
+
+    Raises
+    ------
+    RuntimeError
+        If actor/strategy is not registered with a trader.
 
     """
     ...
 
-def request_bars(self, bar_type: BarType, limit: int, correlation_id: UUID4, start: datetime = None, end: datetime = None) -> void:
+@property
+def log(self) -> Logger:
+    """
+    The actors logger.
+
+    Returns
+    -------
+    Logger
+
+    """
+    ...
+
+def log_diagnostics(self, logger: Logger) -> void:
+    """
+    Log diagnostics out to the BacktestEngine logger.
+
+    Parameters
+    ----------
+    logger : Logger
+        The logger to log to.
+        # 要记录到的记录器。
+
+    """
+    ...
+
+@property
+def msgbus(self) -> MessageBus | None:
+    """
+    The message bus for the actor (if registered).
+
+    Returns
+    -------
+    MessageBus or None
+
+    """
+    ...
+
+def on_bar(self, bar: Bar) -> void:
+    """
+    Actions to be performed when running and receives a bar.
+
+    Parameters
+    ----------
+    bar : Bar
+        The bar received.
+        # 收到的柱状图。
+
+    """
+    ...
+
+def on_data(self, data) -> void:
+    """
+    Actions to be performed when running and receives data.
+
+    Parameters
+    ----------
+    data : Data
+        The data received.
+        # 收到的数据。
+
+    """
+    ...
+
+def on_degrade(self) -> void:
+    """
+    Actions to be performed on degrade.
+
+    """
+    ...
+
+def on_dispose(self) -> void:
+    """
+    Actions to be performed on dispose.
+
+    Cleanup/release any resources used here.
+    # 在此处清理/释放任何使用的资源。
+
+    """
+    ...
+
+def on_event(self, event: Event) -> void:
+    """
+    Actions to be performed running and receives an event.
+
+    Parameters
+    ----------
+    event : Event
+        The event received.
+        # 收到的事件。
+
+    """
+    ...
+
+def on_fault(self) -> void:
+    """
+    Actions to be performed on fault.
+
+    Cleanup any resources used by the actor here.
+    # 在此处清理参与者使用的任何资源。
+
+    """
+    ...
+
+def on_historical_data(self, data) -> void:
+    """
+    Actions to be performed when running and receives historical data.
+
+    Parameters
+    ----------
+    data : Data
+        The historical data received.
+        # 收到的历史数据。
+
+    """
+    ...
+
+def on_instrument(self, instrument: Instrument) -> void:
+    """
+    Actions to be performed when running and receives an instrument.
+
+    Parameters
+    ----------
+    instrument : Instrument
+        The instrument received.
+        # 收到的工具。
+
+    """
+    ...
+
+def on_instrument_close(self, update: InstrumentClose) -> void:
+    """
+    Actions to be performed when running and receives an instrument close update.
+
+    Parameters
+    ----------
+    update : InstrumentClose
+        The instrument close received.
+        # 收到的工具收盘价。
+
+    """
+    ...
+
+def on_instrument_status(self, data: InstrumentStatus) -> void:
+    """
+    Actions to be performed when running and receives an instrument status update.
+
+    Parameters
+    ----------
+    data : InstrumentStatus
+        The instrument status update received.
+        # 收到的工具状态更新。
+
+    """
+    ...
+
+def on_load(self, state: dict) -> void:
+    """
+    Actions to be performed when the actor state is loaded.
+
+    Saved state values will be contained in the give state dictionary.
+    # 加载参与者状态时要执行的操作。
+
+    # 保存的状态值将包含在给定的状态字典中。
+
+    """
+    ...
+
+def on_order_book(self, order_book: OrderBook) -> void:
+    """
+    Actions to be performed when running and receives an order book.
+
+    Parameters
+    ----------
+    order_book : OrderBook
+        The order book received.
+        # 收到的订单簿。
+
+    """
+    ...
+
+def on_order_book_deltas(self, deltas) -> void:
+    """
+    Actions to be performed when running and receives order book deltas.
+
+    Parameters
+    ----------
+    deltas : OrderBookDeltas or nautilus_pyo3.OrderBookDeltas
+        The order book deltas received.
+        # 收到的订单簿增量。
+
+    """
+    ...
+
+def on_quote_tick(self, tick: QuoteTick) -> void:
+    """
+    Actions to be performed when running and receives a quote tick.
+
+    Parameters
+    ----------
+    tick : QuoteTick
+        The tick received.
+        # 收到的报价。
+
+    """
+    ...
+
+def on_reset(self) -> void:
+    """
+    Actions to be performed on reset.
+    # 重置时要执行的操作。
+
+    """
+    ...
+
+def on_resume(self) -> void:
+    """
+    Actions to be performed on resume.
+    # 恢复时要执行的操作。
+
+    """
+    ...
+
+def on_save(self) -> dict:
+    """
+    Actions to be performed when the actor state is saved.
+
+    Create and return a state dictionary of values to be saved.
+
+    Returns
+    -------
+    dict[str, bytes]
+        The strategy state dictionary.
+        # 策略状态字典。
+
+    """
+    ...
+
+def on_start(self) -> void:
+    """
+    Actions to be performed on start.
+
+    The intent is that this method is called once per trading ‘run’, when initially starting.
+
+    It is recommended to subscribe/request for data here.
+    # 启动时要执行的操作。
+
+    # 目的是在每次交易“运行”开始时调用此方法一次。
+
+    # 建议在此处订阅/请求数据。
+
+    """
+    ...
+
+def on_stop(self) -> void:
+    """
+    Actions to be performed on stop.
+
+    The intent is that this method is called to pause, or when done for day.
+    # 停止时要执行的操作。
+
+    # 目的是在暂停或当天完成时调用此方法。
+
+    """
+    ...
+
+def on_trade_tick(self, tick: TradeTick) -> void:
+    """
+    Actions to be performed when running and receives a trade tick.
+
+    Parameters
+    ----------
+    tick : TradeTick
+        The tick received.
+        # 收到的交易。
+
+    """
+    ...
+
+def pending_requests(self) -> set:
+    """
+    Return the request IDs which are currently pending processing.
+
+    Returns
+    -------
+    set[UUID4]
+
+    """
+    ...
+
+@property
+def portfolio(self) -> PortfolioFacade:
+    """
+    The read-only portfolio for the actor.
+
+    Returns
+    -------
+    PortfolioFacade
+
+    """
+    ...
+
+def pre_process(self, data: Data) -> void:
+    """
+    Abstract method pre_process (implement in subclass).
+    # 抽象方法 pre_process（在子类中实现）。
+
+    """
+    ...
+
+def process(self, ts_now: int) -> void:
+    """
+    Process the given tick through the module.
+
+    Parameters
+    ----------
+    ts_now : uint64_t
+        The current UNIX time (nanoseconds) in the simulated exchange.
+        # 模拟交易所中的当前 UNIX 时间（纳秒）。
+
+    """
+    ...
+
+def publish_data(self, data_type: DataType, data: Data) -> void:
+    """
+    Publish the given data to the message bus.
+
+    Parameters
+    ----------
+    data_type : DataType
+        The data type being published.
+        # 正在发布的数据类型。
+    data : Data
+        The data to publish.
+        # 要发布的数据。
+
+    """
+    ...
+
+def publish_signal(self, name: str, value, ts_event: int = 0) -> void:
+    """
+    Publish the given value as a signal to the message bus.
+
+    Parameters
+    ----------
+    name : str
+        The name of the signal being published. The signal name is case-insensitive
+        and will be capitalized (e.g., ‘example’ becomes ‘SignalExample’).
+        # 正在发布的信号的名称。信号名称不区分大小写，并将大写（例如，“example”变为“SignalExample”）。
+    value : object
+        The signal data to publish.
+        # 要发布的信号数据。
+    ts_event : uint64_t, optional
+        UNIX timestamp (nanoseconds) when the signal event occurred. If None then will
+        timestamp current time.
+        # 信号事件发生时的 UNIX 时间戳（纳秒）。如果为 None，则将使用当前时间的时间戳。
+
+    """
+    ...
+
+def queue_for_executor(self, func: Callable[..., Any], args: tuple = None, kwargs: dict = None):
+    """
+    Queues the callable func to be executed as fn(*args, **kwargs) sequentially.
+
+    Parameters
+    ----------
+    func : Callable
+        The function to be executed.
+        # 要执行的函数。
+    args : positional arguments
+        The positional arguments for the call to func.
+        # 调用 func 的位置参数。
+    kwargs : arbitrary keyword arguments
+        The keyword arguments for the call to func.
+        # 调用 func 的关键字参数。
+
+    Raises
+    ------
+    TypeError
+        If func is not of type Callable.
+
+    """
+    ...
+
+def queued_task_ids(self) -> list:
+    """
+    Return the queued task identifiers.
+
+    Returns
+    -------
+    list[TaskId]
+
+    """
+    ...
+
+def register_base(self, portfolio: PortfolioFacade, msgbus: MessageBus, cache: CacheFacade, clock: Clock) -> void:
+    """
+    Register with a trader.
+
+    Parameters
+    ----------
+    portfolio : PortfolioFacade
+        The read-only portfolio for the actor.
+        # 参与者的只读投资组合。
+    msgbus : MessageBus
+        The message bus for the actor.
+        # 参与者的消息总线。
+    cache : CacheFacade
+        The read-only cache for the actor.
+        # 参与者的只读缓存。
+    clock : Clock
+        The clock for the actor.
+        # 参与者的时钟。
+
+    """
+    ...
+
+def register_executor(self, loop: AbstractEventLoop, executor: Executor) -> void:
+    """
+    Register the given Executor for the actor.
+
+    Parameters
+    ----------
+    loop : asyncio.AsbtractEventLoop
+        The event loop of the application.
+        # 应用程序的事件循环。
+    executor : concurrent.futures.Executor
+        The executor to register.
+        # 要注册的执行器。
+
+    Raises
+    ------
+    TypeError
+        If executor is not of type concurrent.futures.Executor
+
+    """
+    ...
+
+def register_indicator_for_bars(self, bar_type: BarType, indicator: Indicator) -> void:
+    """
+    Register the given indicator with the actor/strategy to receive bar data for the given bar type.
+
+    Parameters
+    ----------
+    bar_type : BarType
+        The bar type for bar updates.
+        # 柱状图更新的柱状图类型。
+    indicator : Indicator
+        The indicator to register.
+        # 要注册的指标。
+
+    """
+    ...
+
+def register_indicator_for_quote_ticks(self, instrument_id: InstrumentId, indicator: Indicator) -> void:
+    """
+    Register the given indicator with the actor/strategy to receive quote tick data for the given instrument ID.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The instrument ID for tick updates.
+        # 报价更新的工具 ID。
+    indicator : Indicator
+        The indicator to register.
+        # 要注册的指标。
+
+    """
+    ...
+
+def register_indicator_for_trade_ticks(self, instrument_id: InstrumentId, indicator: Indicator) -> void:
+    """
+    Register the given indicator with the actor/strategy to receive trade tick data for the given instrument ID.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The instrument ID for tick updates.
+        # 交易更新的工具 ID。
+    indicator : indicator
+        The indicator to register.
+        # 要注册的指标。
+
+    """
+    ...
+
+def register_venue(self, exchange: SimulatedExchange) -> void:
+    """
+    Register the given simulated exchange with the module.
+
+    Parameters
+    ----------
+    exchange : SimulatedExchange
+        The exchange to register.
+        # 要注册的交易所。
+
+    """
+    ...
+
+def register_warning_event(self, event: type) -> void:
+    """
+    Register the given event type for warning log levels.
+
+    Parameters
+    ----------
+    event : type
+        The event class to register.
+        # 要注册的事件类。
+
+    """
+    ...
+
+@property
+def registered_indicators(self) -> list[Indicator]:
+    """
+    Return the registered indicators for the strategy.
+
+    Returns
+    -------
+    list[Indicator]
+
+    """
+    ...
+
+def request_bars(self, bar_type: BarType, start: datetime = None, end: datetime = None, client_id: ClientId = None, callback: Callable[[UUID4], None] | None = None) -> UUID4:
     """
     Request historical Bar data.
+
+    If end is None then will request up to the most recent data.
 
     Parameters
     ----------
     bar_type : BarType
         The bar type for the request.
         # 请求的柱状图类型。
-    limit : int
-        The limit for the number of returned bars.
-        # 返回的柱状图数量限制。
-    correlation_id : UUID4
-        The correlation ID for the request.
-        # 请求的相关性 ID。
     start : datetime, optional
         The start datetime (UTC) of request time range (inclusive).
         # 请求时间范围的开始日期时间（UTC）（包括）。
@@ -3180,22 +3719,73 @@ def request_bars(self, bar_type: BarType, limit: int, correlation_id: UUID4, sta
         The end datetime (UTC) of request time range. The inclusiveness depends on
         individual data client implementation.
         # 请求时间范围的结束日期时间（UTC）。包含性取决于各个数据客户端的实现。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+    callback : Callable[[UUID4], None], optional
+        The registered callback, to be called with the request ID when the response
+        has completed processing.
+        # 已注册的回调，在响应完成处理时将使用请求 ID 调用。
+
+    Returns
+    -------
+    UUID4
+        The request_id for the request.
+        # 请求的 request_id。
+
+    Raises
+    ------
+    ValueError
+        If start and end are not None and start is >= end.
+    TypeError
+        If callback is not None and not of type Callable.
 
     """
     ...
 
-def request_instrument(self, instrument_id: InstrumentId, correlation_id: UUID4, start: datetime = None, end: datetime = None) -> void:
+def request_data(self, data_type: DataType, client_id: ClientId, callback: Callable[[UUID4], None] | None = None) -> UUID4:
+    """
+    Request custom data for the given data type from the given data client.
+
+    Parameters
+    ----------
+    data_type : DataType
+        The data type for the request.
+        # 请求的数据类型。
+    client_id : ClientId
+        The data client ID.
+        # 数据客户端 ID。
+    callback : Callable[[UUID4], None], optional
+        The registered callback, to be called with the request ID when the response
+        has completed processing.
+        # 已注册的回调，在响应完成处理时将使用请求 ID 调用。
+
+    Returns
+    -------
+    UUID4
+        The request_id for the request.
+        # 请求的 request_id。
+
+    Raises
+    ------
+    TypeError
+        If callback is not None and not of type Callable.
+
+    """
+    ...
+
+def request_instrument(self, instrument_id: InstrumentId, start: datetime = None, end: datetime = None, client_id: ClientId = None, callback: Callable[[UUID4], None] | None = None) -> UUID4:
     """
     Request Instrument data for the given instrument ID.
+
+    If end is None then will request up to the most recent data.
 
     Parameters
     ----------
     instrument_id : InstrumentId
         The instrument ID for the request.
         # 请求的工具 ID。
-    correlation_id : UUID4
-        The correlation ID for the request.
-        # 请求的相关性 ID。
     start : datetime, optional
         The start datetime (UTC) of request time range (inclusive).
         # 请求时间范围的开始日期时间（UTC）（包括）。
@@ -3203,22 +3793,42 @@ def request_instrument(self, instrument_id: InstrumentId, correlation_id: UUID4,
         The end datetime (UTC) of request time range. The inclusiveness depends on
         individual data client implementation.
         # 请求时间范围的结束日期时间（UTC）。包含性取决于各个数据客户端的实现。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+    callback : Callable[[UUID4], None], optional
+        The registered callback, to be called with the request ID when the response
+        has completed processing.
+        # 已注册的回调，在响应完成处理时将使用请求 ID 调用。
+
+    Returns
+    -------
+    UUID4
+        The request_id for the request.
+        # 请求的 request_id。
+
+    Raises
+    ------
+    ValueError
+        If start and end are not None and start is >= end.
+    TypeError
+        If callback is not None and not of type Callable.
 
     """
     ...
 
-def request_instruments(self, venue: Venue, correlation_id: UUID4, start: datetime = None, end: datetime = None) -> void:
+def request_instruments(self, venue: Venue, start: datetime = None, end: datetime = None, client_id: ClientId = None, callback: Callable[[UUID4], None] | None = None) -> UUID4:
     """
     Request all Instrument data for the given venue.
+
+    If end is None then will request up to the most recent data.
 
     Parameters
     ----------
     venue : Venue
         The venue for the request.
         # 请求的交易场所。
-    correlation_id : UUID4
-        The correlation ID for the request.
-        # 请求的相关性 ID。
     start : datetime, optional
         The start datetime (UTC) of request time range (inclusive).
         # 请求时间范围的开始日期时间（UTC）（包括）。
@@ -3226,44 +3836,78 @@ def request_instruments(self, venue: Venue, correlation_id: UUID4, start: dateti
         The end datetime (UTC) of request time range. The inclusiveness depends on
         individual data client implementation.
         # 请求时间范围的结束日期时间（UTC）。包含性取决于各个数据客户端的实现。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+    callback : Callable[[UUID4], None], optional
+        The registered callback, to be called with the request ID when the response
+        has completed processing.
+        # 已注册的回调，在响应完成处理时将使用请求 ID 调用。
+
+    Returns
+    -------
+    UUID4
+        The request_id for the request.
+        # 请求的 request_id。
+
+    Raises
+    ------
+    ValueError
+        If start and end are not None and start is >= end.
+    TypeError
+        If callback is not None and not of type Callable.
 
     """
     ...
 
-def request_order_book_snapshot(self, instrument_id: InstrumentId, limit: int, correlation_id: UUID4) -> void:
+def request_order_book_snapshot(self, instrument_id: InstrumentId, limit: int, client_id: ClientId = None, callback: Callable[[UUID4], None] | None = None) -> UUID4:
     """
-    Request order book snapshot data.
+    Request an order book snapshot.
 
     Parameters
     ----------
     instrument_id : InstrumentId
         The instrument ID for the order book snapshot request.
         # 订单簿快照请求的工具 ID。
-    limit : int
-        The limit on the depth of the order book snapshot.
-        # 订单簿快照的深度限制。
-    correction_id : UUID4
-        The correlation ID for the request.
-        # 请求的相关性 ID。
+    limit : int, optional
+        The limit on the depth of the order book snapshot (default is None).
+        # 订单簿快照的深度限制（默认值为 None）。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None, it will be inferred from the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+    callback : Callable[[UUID4], None], optional
+        The registered callback, to be called with the request ID when the response
+        has completed processing.
+        # 已注册的回调，在响应完成处理时将使用请求 ID 调用。
+
+    Returns
+    -------
+    UUID4
+        The request_id for the request.
+        # 请求的 request_id。
+
+    Raises
+    ------
+    ValueError
+        If the instrument_id is None.
+    TypeError
+        If callback is not None and not of type Callable.
 
     """
     ...
 
-def request_quote_ticks(self, instrument_id: InstrumentId, limit: int, correlation_id: UUID4, start: datetime = None, end: datetime = None) -> void:
+def request_quote_ticks(self, instrument_id: InstrumentId, start: datetime = None, end: datetime = None, client_id: ClientId = None, callback: Callable[[UUID4], None] | None = None) -> UUID4:
     """
     Request historical QuoteTick data.
+
+    If end is None then will request up to the most recent data.
 
     Parameters
     ----------
     instrument_id : InstrumentId
         The tick instrument ID for the request.
         # 请求的报价工具 ID。
-    limit : int
-        The limit for the number of returned ticks.
-        # 返回的报价数量限制。
-    correlation_id : UUID4
-        The correlation ID for the request.
-        # 请求的相关性 ID。
     start : datetime, optional
         The start datetime (UTC) of request time range (inclusive).
         # 请求时间范围的开始日期时间（UTC）（包括）。
@@ -3271,524 +3915,42 @@ def request_quote_ticks(self, instrument_id: InstrumentId, limit: int, correlati
         The end datetime (UTC) of request time range. The inclusiveness depends on
         individual data client implementation.
         # 请求时间范围的结束日期时间（UTC）。包含性取决于各个数据客户端的实现。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+    callback : Callable[[UUID4], None], optional
+        The registered callback, to be called with the request ID when the response
+        has completed processing.
+        # 已注册的回调，在响应完成处理时将使用请求 ID 调用。
+
+    Returns
+    -------
+    UUID4
+        The request_id for the request.
+        # 请求的 request_id。
+
+    Raises
+    ------
+    ValueError
+        If start and end are not None and start is >= end.
+    TypeError
+        If callback is not None and not of type Callable.
 
     """
     ...
 
-def request_trade_ticks(self, instrument_id: InstrumentId, limit: int, correlation_id: UUID4, start: datetime = None, end: datetime = None) -> void:
+def request_trade_ticks(self, instrument_id: InstrumentId, start: datetime = None, end: datetime = None, client_id: ClientId = None, callback: Callable[[UUID4], None] | None = None) -> UUID4:
     """
     Request historical TradeTick data.
+
+    If end is None then will request up to the most recent data.
 
     Parameters
     ----------
     instrument_id : InstrumentId
         The tick instrument ID for the request.
         # 请求的交易工具 ID。
-    limit : int
-        The limit for the number of returned ticks.
-        # 返回的交易数量限制。
-    correlation_id : UUID4
-        The correlation ID for the request.
-        # 请求的相关性 ID。
     start : datetime, optional
         The start datetime (UTC) of request time range (inclusive).
-        # 请求时间范围的开始日期时间（UTC）（包括）。
-    end : datetime, optional
-        The end datetime (UTC) of request time range. The inclusiveness depends on
-        individual data client implementation.
-        # 请求时间范围的结束日期时间（UTC）。包含性取决于各个数据客户端的实现。
-
-    """
-    ...
-
-def reset(self) -> void:
-    """
-    Reset the component.
-
-    All stateful fields are reset to their initial value.
-
-    While executing on_reset() any exception will be logged and reraised, then the component will remain in a RESETTING state.
-
-    Warnings
-    --------
-    Do not override.
-
-    If the component is not in a valid state from which to execute this method, then the component state will not change,
-    and an error will be logged.
-
-    """
-    ...
-
-def resume(self) -> void:
-    """
-    Resume the component.
-
-    While executing on_resume() any exception will be logged and reraised, then the component will remain in a RESUMING state.
-
-    Warnings
-    --------
-    Do not override.
-
-    If the component is not in a valid state from which to execute this method, then the component state will not change,
-    and an error will be logged.
-
-    """
-    ...
-
-async def run_after_delay(delay: float, coro: Coroutine) -> None:
-    """
-    Run the given coroutine after a delay.
-
-    Parameters
-    ----------
-    delay : float
-        The delay (seconds) before running the coroutine.
-        # 运行协程之前的延迟（以秒为单位）。
-    coro : Coroutine
-        The coroutine to run after the initial delay.
-        # 初始延迟后要运行的协程。
-
-    """
-    ...
-
-def start(self) -> void:
-    """
-    Start the component.
-
-    While executing on_start() any exception will be logged and reraised, then the component will remain in a STARTING state.
-
-    Warnings
-    --------
-    Do not override.
-
-    If the component is not in a valid state from which to execute this method, then the component state will not change,
-    and an error will be logged.
-
-    """
-    ...
-
-@property
-def state(self) -> ComponentState:
-    """
-    ComponentState
-
-    Return the components current state.
-    # 返回组件的当前状态。
-
-    Returns
-    -------
-    ComponentState
-
-    """
-    ...
-
-def stop(self) -> void:
-    """
-    Stop the component.
-
-    While executing on_stop() any exception will be logged and reraised, then the component will remain in a STOPPING state.
-
-    Warnings
-    --------
-    Do not override.
-
-    If the component is not in a valid state from which to execute this method, then the component state will not change,
-    and an error will be logged.
-
-    """
-    ...
-
-def subscribe(self, data_type: DataType) -> void:
-    """
-    Subscribe to data for the given data type.
-
-    Parameters
-    ----------
-    data_type : DataType
-        The data type for the subscription.
-        # 订阅的数据类型。
-
-    """
-    ...
-
-def subscribe_bars(self, bar_type: BarType) -> void:
-    """
-    Subscribe to Bar data for the given bar type.
-
-    Parameters
-    ----------
-    bar_type : BarType
-        The bar type to subscribe to.
-        # 要订阅的柱状图类型。
-
-    """
-    ...
-
-def subscribe_instrument(self, instrument_id: InstrumentId) -> void:
-    """
-    Subscribe to the Instrument with the given instrument ID.
-    # 订阅具有给定工具 ID 的工具。
-
-    """
-    ...
-
-def subscribe_instrument_close(self, instrument_id: InstrumentId) -> void:
-    """
-    Subscribe to InstrumentClose updates for the given instrument ID.
-
-    Parameters
-    ----------
-    instrument_id : InstrumentId
-        The tick instrument to subscribe to.
-        # 要订阅的报价工具。
-
-    """
-    ...
-
-def subscribe_instrument_status(self, instrument_id: InstrumentId) -> void:
-    """
-    Subscribe to InstrumentStatus data for the given instrument ID.
-
-    Parameters
-    ----------
-    instrument_id : InstrumentId
-        The tick instrument to subscribe to.
-        # 要订阅的报价工具。
-
-    """
-    ...
-
-def subscribe_instruments(self) -> void:
-    """
-    Subscribe to all Instrument data.
-    # 订阅所有工具数据。
-
-    """
-    ...
-
-def subscribe_order_book_deltas(self, instrument_id: InstrumentId, book_type: BookType, depth: int = 0, kwargs: dict = None) -> void:
-    """
-    Subscribe to OrderBookDeltas data for the given instrument ID.
-
-    Parameters
-    ----------
-    instrument_id : InstrumentId
-        The order book instrument to subscribe to.
-        # 要订阅的订单簿工具。
-    book_type : BookType {L1_MBP, L2_MBP, L3_MBO}
-        The order book type.
-        # 订单簿类型。
-    depth : int, optional, default None
-        The maximum depth for the subscription.
-        # 订阅的最大深度。
-    kwargs : dict, optional
-        The keyword arguments for exchange specific parameters.
-        # 交易所特定参数的关键字参数。
-
-    """
-    ...
-
-def subscribe_order_book_snapshots(self, instrument_id: InstrumentId, book_type: BookType, depth: int = 0, kwargs: dict = None) -> void:
-    """
-    Subscribe to OrderBook snapshots data for the given instrument ID.
-
-    Parameters
-    ----------
-    instrument_id : InstrumentId
-        The order book instrument to subscribe to.
-        # 要订阅的订单簿工具。
-    book_type : BookType {L1_MBP, L2_MBP, L3_MBO}
-        The order book level.
-        # 订单簿级别。
-    depth : int, optional
-        The maximum depth for the order book. A depth of 0 is maximum depth.
-        # 订单簿的最大深度。深度为 0 表示最大深度。
-    kwargs : dict, optional
-        The keyword arguments for exchange specific parameters.
-        # 交易所特定参数的关键字参数。
-
-    """
-    ...
-
-def subscribe_quote_ticks(self, instrument_id: InstrumentId) -> void:
-    """
-    Subscribe to QuoteTick data for the given instrument ID.
-
-    Parameters
-    ----------
-    instrument_id : InstrumentId
-        The tick instrument to subscribe to.
-        # 要订阅的报价工具。
-
-    """
-    ...
-
-def subscribe_trade_ticks(self, instrument_id: InstrumentId) -> void:
-    """
-    Subscribe to TradeTick data for the given instrument ID.
-
-    Parameters
-    ----------
-    instrument_id : InstrumentId
-        The tick instrument to subscribe to.
-        # 要订阅的交易工具。
-
-    """
-    ...
-
-def subscribed_bars(self) -> list:
-    """
-    Return the bar types subscribed to.
-
-    Returns
-    -------
-    list[BarType]
-
-    """
-    ...
-
-def subscribed_custom_data(self) -> list:
-    """
-    Return the custom data types subscribed to.
-
-    Returns
-    -------
-    list[DataType]
-
-    """
-    ...
-
-def subscribed_instrument_close(self) -> list:
-    """
-    Return the instrument closes subscribed to.
-
-    Returns
-    -------
-    list[InstrumentId]
-
-    """
-    ...
-
-def subscribed_instrument_status(self) -> list:
-    """
-    Return the status update instruments subscribed to.
-
-    Returns
-    -------
-    list[InstrumentId]
-
-    """
-    ...
-
-def subscribed_instruments(self) -> list:
-    """
-    Return the instruments subscribed to.
-
-    Returns
-    -------
-    list[InstrumentId]
-
-    """
-    ...
-
-def subscribed_order_book_deltas(self) -> list:
-    """
-    Return the order book delta instruments subscribed to.
-
-    Returns
-    -------
-    list[InstrumentId]
-
-    """
-    ...
-
-def subscribed_order_book_snapshots(self) -> list:
-    """
-    Return the order book snapshot instruments subscribed to.
-
-    Returns
-    -------
-    list[InstrumentId]
-
-    """
-    ...
-
-def subscribed_quote_ticks(self) -> list:
-    """
-    Return the quote tick instruments subscribed to.
-
-    Returns
-    -------
-    list[InstrumentId]
-
-    """
-    ...
-
-def subscribed_trade_ticks(self) -> list:
-    """
-    Return the trade tick instruments subscribed to.
-
-    Returns
-    -------
-    list[InstrumentId]
-
-    """
-    ...
-
-@property
-def trader_id(self) -> TraderId:
-    """
-    The trader ID associated with the component.
-
-    Returns
-    -------
-    TraderId
-
-    """
-    ...
-
-@property
-def type(self) -> type:
-    """
-    The components type.
-
-    Returns
-    -------
-    type
-
-    """
-    ...
-
-def unsubscribe(self, data_type: DataType) -> void:
-    """
-    Unsubscribe from data for the given data type.
-
-    Parameters
-    ----------
-    data_type : DataType
-        The data type for the subscription.
-        # 订阅的数据类型。
-
-    """
-    ...
-
-def unsubscribe_bars(self, bar_type: BarType) -> void:
-    """
-    Unsubscribe from Bar data for the given bar type.
-
-    Parameters
-    ----------
-    bar_type : BarType
-        The bar type to unsubscribe from.
-        # 要取消订阅的柱状图类型。
-
-    """
-    ...
-
-def unsubscribe_instrument(self, instrument_id: InstrumentId) -> void:
-    """
-    Unsubscribe from Instrument data for the given instrument ID.
-
-    Parameters
-    ----------
-    instrument_id : InstrumentId
-        The instrument to unsubscribe from.
-        # 要取消订阅的工具。
-
-    """
-    ...
-
-def unsubscribe_instrument_close(self, instrument_id: InstrumentId) -> void:
-    """
-    Unsubscribe from InstrumentClose data for the given instrument ID.
-
-    Parameters
-    ----------
-    instrument_id : InstrumentId
-        The tick instrument to unsubscribe from.
-        # 要取消订阅的报价工具。
-
-    """
-    ...
-
-def unsubscribe_instrument_status(self, instrument_id: InstrumentId) -> void:
-    """
-    Unsubscribe from InstrumentStatus data for the given instrument ID.
-
-    Parameters
-    ----------
-    instrument_id : InstrumentId
-        The instrument status updates to unsubscribe from.
-        # 要取消订阅的工具状态更新。
-
-    """
-    ...
-
-def unsubscribe_instruments(self) -> void:
-    """
-    Unsubscribe from all Instrument data.
-    # 取消订阅所有工具数据。
-
-    """
-    ...
-
-def unsubscribe_order_book_deltas(self, instrument_id: InstrumentId) -> void:
-    """
-    Unsubscribe from OrderBookDeltas data for the given instrument ID.
-
-    Parameters
-    ----------
-    instrument_id : InstrumentId
-        The order book instrument to unsubscribe from.
-        # 要取消订阅的订单簿工具。
-
-    """
-    ...
-
-def unsubscribe_order_book_snapshots(self, instrument_id: InstrumentId) -> void:
-    """
-    Unsubscribe from OrderBook snapshots data for the given instrument ID.
-
-    Parameters
-    ----------
-    instrument_id : InstrumentId
-        The order book instrument to unsubscribe from.
-        # 要取消订阅的订单簿工具。
-
-    """
-    ...
-
-def unsubscribe_quote_ticks(self, instrument_id: InstrumentId) -> void:
-    """
-    Unsubscribe from QuoteTick data for the given instrument ID.
-
-    Parameters
-    ----------
-    instrument_id : InstrumentId
-        The tick instrument to unsubscribe from.
-        # 要取消订阅的报价工具。
-
-    """
-    ...
-
-def unsubscribe_trade_ticks(self, instrument_id: InstrumentId) -> void:
-    """
-    Unsubscribe from TradeTick data for the given instrument ID.
-
-    Parameters
-    ----------
-    instrument_id : InstrumentId
-        The tick instrument ID to unsubscribe from.
-        # 要取消订阅的交易工具。
-
-    """
-    ...
-
-@property
-def venue(self) -> Venue | None:
-    """
-    The clients venue ID (if applicable).
-
-    Returns
-    -------
-    
+        # 请求时间范围的开始日期时间（
