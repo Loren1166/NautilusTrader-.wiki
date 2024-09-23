@@ -2,7 +2,7 @@
 
 > The platform makes it possible to emulate most order types locally, regardless of whether the type is supported on a trading venue. The logic and code paths for order emulation are exactly the same for all environment contexts and utilize a common `OrderEmulator` component.
 >
-> 该平台可以在本地模拟大多数订单类型，无论交易场所是否支持该类型。所有环境上下文中订单模拟的逻辑和代码路径完全相同，并且使用通用的 `OrderEmulator` 组件。
+> 该平台可以在本地模拟大多数订单类型，无论交易平台是否支持该类型。所有环境上下文中订单模拟的逻辑和代码路径完全相同，并且使用通用的 `OrderEmulator` 组件。
 
 ## info 信息
 
@@ -60,11 +60,11 @@
 > *   The order will be transformed to either a `MARKET` or `LIMIT` order (see below table) through an additional `OrderInitialized` event.  该订单将通过一个额外的 `OrderInitialized` 事件转换为 `MARKET` 或 `LIMIT` 订单（见下表）。
 > *   The orders `emulation_trigger` will be set to `NONE` (it will no longer be treated as an emulated order by any component).  订单的 `emulation_trigger` 将设置为 `NONE`（它将不再被任何组件视为模拟订单）。
 > *   The order attached to the original `SubmitOrder` command will be sent back to the `RiskEngine` for additional checks since any modification/updates.  自任何修改/更新以来，附加到原始 `SubmitOrder` 命令的订单将被发送回 `RiskEngine` 以进行其他检查。
-> *   If not denied, then the command will continue to the `ExecutionEngine` and on to the trading venue via an `ExecutionClient` as normal.  如果没有被拒绝，则该命令将继续发送到 `ExecutionEngine`，然后通过 `ExecutionClient` 正常发送到交易场所。
+> *   If not denied, then the command will continue to the `ExecutionEngine` and on to the trading venue via an `ExecutionClient` as normal.  如果没有被拒绝，则该命令将继续发送到 `ExecutionEngine`，然后通过 `ExecutionClient` 正常发送到交易平台。
 
 > The following table lists which order types are possible to emulate, and which order type they transform to when being released for submission to the trading venue.
 >
-> 下表列出了可以模拟的订单类型，以及在发布以提交到交易场所时它们转换为哪种订单类型。
+> 下表列出了可以模拟的订单类型，以及在发布以提交到交易平台时它们转换为哪种订单类型。
 
 | Order types        | Can emulate | Released type |
 | :----------------- | :---------- | :------------- |
