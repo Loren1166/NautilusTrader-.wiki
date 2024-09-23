@@ -2,7 +2,7 @@
 
 > Tutorial for NautilusTrader a high-performance algorithmic trading platform and event driven backtester.
 >
-> NautilusTrader 教程，一个高性能算法交易平台和事件驱动的回溯测试器。
+> NautilusTrader 教程，一个高性能算法交易平台和事件驱动的回测器。
 
 > View source on GitHub.
 >
@@ -261,25 +261,3 @@ trades = catalog.trade_ticks([instrument_id])
 
 len(trades)
 ```
-
-Previous
-Backtest: Binance OrderBook data
-Next
-Integrations
-Overview
-Prerequisites
-Requesting data
-Write to data catalog
-Preparing a month of AAPL trades
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-回溯测试：Binance 订单簿数据
-下一篇
-集成
-概述
-先决条件
-请求数据
-写入数据目录
-准备一个月的 AAPL 交易
-© 2024 Nautech Systems Pty Ltd. 保留
