@@ -172,7 +172,7 @@ To configure the `BacktestNode`, we first need to create an instance of `Backtes
 - `engine`: The engine of the backtest, representing our core system, which will also contain our strategy
 - `engine`: 回测的引擎，表示我们的核心系统，它还将包含我们的策略
 - `venues`: The simulated venues (exchanges or brokers) available during the backtest
-- `venues`: 回测中可用的模拟场所（交易所或经纪商）
+- `venues`: 回测中可用的模拟平台（交易所或经纪商）
 - `data`: The input data we wish to use in the backtest
 - `data`: 我们希望在回测中使用的输入数据
 
