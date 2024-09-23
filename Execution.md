@@ -86,15 +86,15 @@ query_order(...)
 
 > An order management system (OMS) type refers to the method used for assigning orders to positions and tracking those positions for an instrument. OMS types apply to both strategies and venues (simulated and real). Even if a venue doesn't explicitly state the method in use, an OMS type is always in effect. The OMS type for a component can be specified using the `OmsType` enum.
 >
-> 订单管理系统 (OMS) 类型是指用于将订单分配给头寸并跟踪工具的这些头寸的方法。OMS 类型适用于策略和交易平台（模拟和真实）。即使交易平台没有明确说明使用的方法，OMS 类型也始终有效。可以使用 `OmsType` 枚举指定组件的 OMS 类型。
+> 订单管理系统 (OMS) 类型是指用于将订单分配给头寸并跟踪Instrument的这些头寸的方法。OMS 类型适用于策略和交易平台（模拟和真实）。即使交易平台没有明确说明使用的方法，OMS 类型也始终有效。可以使用 `OmsType` 枚举指定组件的 OMS 类型。
 
 > The `OmsType` enum has three variants:
 >
 > `OmsType` 枚举有三个变体：
 
 > *   UNSPECIFIED: The OMS type defaults based on where it is applied (details below).  未指定：OMS 类型根据应用位置的默认值（详细信息如下）。
-> *   NETTING: Positions are combined into a single position per instrument ID.  净额结算：头寸按每个工具 ID 合并为单个头寸。
-> *   HEDGING: Multiple positions per instrument ID are supported (both long and short).  对冲：支持每个工具 ID 的多个头寸（多头和空头）。
+> *   NETTING: Positions are combined into a single position per instrument ID.  净额结算：头寸按每个Instrument ID 合并为单个头寸。
+> *   HEDGING: Multiple positions per instrument ID are supported (both long and short).  对冲：支持每个Instrument ID 的多个头寸（多头和空头）。
 
 > The table below describes different configuration combinations and their applicable scenarios. When the strategy and venue OMS types differ, the ExecutionEngine handles this by overriding or assigning `position_id` values for received `OrderFilled` events. A "virtual position" refers to a position ID that exists within the Nautilus system but not on the venue in reality.
 >
@@ -102,8 +102,8 @@ query_order(...)
 
 | Strategy OMS | Venue OMS | Description                                                                                                                                                                               |
 | :---------- | :-------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| NETTING     | NETTING   | The strategy uses the venues native OMS type, with a single position ID per instrument ID.  策略使用交易平台的原生 OMS 类型，每个工具 ID 只有一个头寸 ID。                                         |
-| HEDGING     | HEDGING   | The strategy uses the venues native OMS type, with multiple position IDs per instrument ID (both LONG and SHORT).  策略使用交易平台的原生 OMS 类型，每个工具 ID 具有多个头寸 ID（多头和空头）。 |
+| NETTING     | NETTING   | The strategy uses the venues native OMS type, with a single position ID per instrument ID.  策略使用交易平台的原生 OMS 类型，每个Instrument ID 只有一个头寸 ID。                                         |
+| HEDGING     | HEDGING   | The strategy uses the venues native OMS type, with multiple position IDs per instrument ID (both LONG and SHORT).  策略使用交易平台的原生 OMS 类型，每个Instrument ID 具有多个头寸 ID（多头和空头）。 |
 | NETTING     | HEDGING   | The strategy overrides the venues native OMS type. The venue tracks multiple positions per instrument ID, but Nautilus maintains a single position ID.                                       |
 | HEDGING     | NETTING   | The strategy overrides the venues native OMS type. The venue tracks a single position per instrument ID, but Nautilus maintains multiple position IDs.                                     |
 
@@ -150,10 +150,10 @@ query_order(...)
 > RiskEngine 包含几个内置的交易前风险检查，包括：
 
 > *   Price precisions correct for the instrument 价格精度是否正确
-> *   Prices are positive (unless an option type instrument)  价格是否为正数（除非是期权类型工具）
+> *   Prices are positive (unless an option type instrument)  价格是否为正数（除非是期权类型Instrument）
 > *   Quantity precisions correct for the instrument  数量精度是否正确
-> *   Below maximum notional for the instrument  是否低于该工具的最大名义价值
-> *   Within maximum or minimum quantity for the instrument  是否在该工具的最大或最小数量范围内
+> *   Below maximum notional for the instrument  是否低于该Instrument的最大名义价值
+> *   Within maximum or minimum quantity for the instrument  是否在该Instrument的最大或最小数量范围内
 > *   Only reducing position when a `reduce_only` execution instruction is specified for the order  仅在为订单指定了 `reduce_only` 执行指令时才减少头寸
 
 > If any risk check fails, an `OrderDenied` event is generated, effectively closing the order and preventing it from progressing further. This event includes a human-readable reason for the denial.
@@ -410,7 +410,7 @@ def orders_for_exec_spawn(self, exec_spawn_id: ClientOrderId) -> list[Order]:
 
 > Each strategy can also be configured to claim any external orders for an instrument ID generated during reconciliation using the `external_order_claims` configuration parameter. This is useful in situations where, at system start, there is no cached state or it is desirable for a strategy to resume its operations and continue managing existing open orders at the venue for an instrument.
 >
-> 还可以将每个策略配置为使用 `external_order_claims` 配置参数声明对账期间生成的工具 ID 的任何外部订单。这在系统启动时没有缓存状态或希望策略恢复其操作并继续管理交易平台中工具的现有未平仓订单的情况下非常有用。
+> 还可以将每个策略配置为使用 `external_order_claims` 配置参数声明对账期间生成的Instrument ID 的任何外部订单。这在系统启动时没有缓存状态或希望策略恢复其操作并继续管理交易平台中Instrument的现有未平仓订单的情况下非常有用。
 
 ## info 信息
 
@@ -439,7 +439,7 @@ def orders_for_exec_spawn(self, exec_spawn_id: ClientOrderId) -> list[Order]:
 >     *   If any trade reports are missing, inferred `OrderFilled` events are generated  如果缺少任何交易报告，则生成推断的 `OrderFilled` 事件
 >     *   If any client order ID is not recognized or an order report lacks a client order ID, external order events are generated  如果任何客户端订单 ID 未被识别或订单报告缺少客户端订单 ID，则生成外部订单事件
 > *   Position Reconciliation:  头寸对账：
->     *   Ensure the net position per instrument matches the position reports returned from the venue  确保每个工具的净头寸与从交易平台返回的头寸报告匹配
+>     *   Ensure the net position per instrument matches the position reports returned from the venue  确保每个Instrument的净头寸与从交易平台返回的头寸报告匹配
 >     *   If the position state resulting from order reconciliation does not match the external state, external order events will be generated to resolve discrepancies  如果订单对账产生的头寸状态与外部状态不匹配，将生成外部订单事件以解决差异
 > *   If reconciliation fails, the system will not continue to start, and an error will be logged.  如果对账失败，系统将不会继续启动，并且会记录错误。
 
