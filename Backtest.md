@@ -3940,7 +3940,15 @@ def request_quote_ticks(self, instrument_id: InstrumentId, start: datetime = Non
     """
     ...
 
-def request_trade_ticks(self, instrument_id: InstrumentId, start: datetime = None, end: datetime = None, client_id: ClientId = None, callback: Callable[[UUID4], None] | None = None) -> UUID4:
+```python
+def request_trade_ticks(
+    self,
+    instrument_id: InstrumentId,
+    start: datetime = None,
+    end: datetime = None,
+    client_id: ClientId = None,
+    callback: Callable[[UUID4], None] | None = None,
+) -> UUID4:
     """
     Request historical TradeTick data.
 
@@ -3953,4 +3961,757 @@ def request_trade_ticks(self, instrument_id: InstrumentId, start: datetime = Non
         # 请求的交易工具 ID。
     start : datetime, optional
         The start datetime (UTC) of request time range (inclusive).
-        # 请求时间范围的开始日期时间（
+        # 请求时间范围的开始日期时间（UTC）（包括）。
+    end : datetime, optional
+        The end datetime (UTC) of request time range. The inclusiveness depends on
+        individual data client implementation.
+        # 请求时间范围的结束日期时间（UTC）。包含性取决于各个数据客户端的实现。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+    callback : Callable[[UUID4], None], optional
+        The registered callback, to be called with the request ID when the response
+        has completed processing.
+        # 已注册的回调，在响应完成处理时将使用请求 ID 调用。
+
+    Returns
+    -------
+    UUID4
+        The request_id for the request.
+        # 请求的 request_id。
+
+    Raises
+    ------
+    ValueError
+        If start and end are not None and start is >= end.
+    TypeError
+        If callback is not None and not of type Callable.
+
+    """
+    ...
+
+def reset(self) -> void:
+    ...
+
+def resume(self) -> void:
+    """
+    Resume the component.
+
+    While executing on_resume() any exception will be logged and reraised, then the component will remain in a RESUMING state.
+
+    Warnings
+    --------
+    Do not override.
+
+    If the component is not in a valid state from which to execute this method, then the component state will not change,
+    and an error will be logged.
+
+    """
+    ...
+
+def run_in_executor(self, func: Callable[..., Any], args: tuple = None, kwargs: dict = None) -> TaskId:
+    """
+    Schedules the callable func to be executed as fn(*args, **kwargs).
+
+    Parameters
+    ----------
+    func : Callable
+        The function to be executed.
+        # 要执行的函数。
+    args : positional arguments
+        The positional arguments for the call to func.
+        # 调用 func 的位置参数。
+    kwargs : arbitrary keyword arguments
+        The keyword arguments for the call to func.
+        # 调用 func 的关键字参数。
+
+    Returns
+    -------
+    TaskId
+        The unique task identifier for the execution. This also corresponds to any future objects memory address.
+        # 执行的唯一任务标识符。这也对应于任何 future 对象的内存地址。
+
+    Raises
+    ------
+    TypeError
+        If func is not of type Callable.
+
+    """
+    ...
+
+def save(self) -> dict:
+    """
+    Return the actor/strategy state dictionary to be saved.
+
+    Calls on_save.
+
+    Raises
+    ------
+    RuntimeError
+        If actor/strategy is not registered with a trader.
+
+    """
+    ...
+
+def start(self) -> void:
+    """
+    Start the component.
+
+    While executing on_start() any exception will be logged and reraised, then the component will remain in a STARTING state.
+
+    Warnings
+    --------
+    Do not override.
+
+    If the component is not in a valid state from which to execute this method, then the component state will not change,
+    and an error will be logged.
+
+    """
+    ...
+
+@property
+def state(self) -> ComponentState:
+    """
+    ComponentState
+
+    Return the components current state.
+    # 返回组件的当前状态。
+
+    Returns
+    -------
+    ComponentState
+
+    """
+    ...
+
+def stop(self) -> void:
+    """
+    Stop the component.
+
+    While executing on_stop() any exception will be logged and reraised, then the component will remain in a STOPPING state.
+
+    Warnings
+    --------
+    Do not override.
+
+    If the component is not in a valid state from which to execute this method, then the component state will not change,
+    and an error will be logged.
+
+    """
+    ...
+
+def subscribe_bars(self, bar_type: BarType, client_id: ClientId = None, await_partial: bool = False) -> void:
+    """
+    Subscribe to streaming Bar data for the given bar type.
+
+    Parameters
+    ----------
+    bar_type : BarType
+        The bar type to subscribe to.
+        # 要订阅的柱状图类型。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+    await_partial : bool, default False
+        If the bar aggregator should await the arrival of a historical partial bar
+        prior to actively aggregating new bars.
+        # 是否应等待历史部分柱状图到达，然后再主动聚合新的柱状图。
+
+    """
+    ...
+
+def subscribe_data(self, data_type: DataType, client_id: ClientId = None) -> void:
+    """
+    Subscribe to data of the given data type.
+
+    Parameters
+    ----------
+    data_type : DataType
+        The data type to subscribe to.
+        # 要订阅的数据类型。
+    client_id : ClientId, optional
+        The data client ID. If supplied then a Subscribe command will be sent to the corresponding data client.
+        # 数据客户端 ID。如果提供，则 Subscribe 命令将发送到相应的数据客户端。
+
+    """
+    ...
+
+def subscribe_instrument(self, instrument_id: InstrumentId, client_id: ClientId = None) -> void:
+    """
+    Subscribe to update Instrument data for the given instrument ID.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The instrument ID for the subscription.
+        # 订阅的工具 ID。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+
+    """
+    ...
+
+def subscribe_instrument_close(self, instrument_id: InstrumentId, client_id: ClientId = None) -> void:
+    """
+    Subscribe to close updates for the given instrument ID.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The instrument to subscribe to status updates for.
+        # 要订阅状态更新的工具。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+
+    """
+    ...
+
+def subscribe_instrument_status(self, instrument_id: InstrumentId, client_id: ClientId = None) -> void:
+    """
+    Subscribe to status updates for the given instrument ID.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The instrument to subscribe to status updates for.
+        # 要订阅状态更新的工具。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+
+    """
+    ...
+
+def subscribe_instruments(self, venue: Venue, client_id: ClientId = None) -> void:
+    """
+    Subscribe to update Instrument data for the given venue.
+
+    Parameters
+    ----------
+    venue : Venue
+        The venue for the subscription.
+        # 订阅的交易场所。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from the venue.
+        # 命令的特定客户端 ID。如果为 None，则将从交易场所推断。
+
+    """
+    ...
+
+def subscribe_order_book_at_interval(
+    self,
+    instrument_id: InstrumentId,
+    book_type: BookType = BookType.L2_MBP,
+    depth: int = 0,
+    interval_ms: int = 1000,
+    kwargs: dict = None,
+    client_id: ClientId = None,
+    managed: bool = True,
+) -> void:
+    """
+    Subscribe to an OrderBook at a specified interval for the given instrument ID.
+
+    The DataEngine will only maintain one order book for each instrument. Because of this - the level,
+    depth and kwargs for the stream will be set as per the last subscription request (this will also affect
+    all subscribers).
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The order book instrument ID to subscribe to.
+        # 要订阅的订单簿工具 ID。
+    book_type : BookType {L1_MBP, L2_MBP, L3_MBO}
+        The order book type.
+        # 订单簿类型。
+    depth : int, optional
+        The maximum depth for the order book. A depth of 0 is maximum depth.
+        # 订单簿的最大深度。深度为 0 表示最大深度。
+    interval_ms : int
+        The order book snapshot interval in milliseconds (must be positive).
+        # 订单簿快照间隔（以毫秒为单位）（必须为正数）。
+    kwargs : dict, optional
+        The keyword arguments for exchange specific parameters.
+        # 交易所特定参数的关键字参数。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+    managed : bool, default True
+        If an order book should be managed by the data engine based on the subscribed feed.
+        # 订单簿是否应由数据引擎根据订阅的馈送进行管理。
+
+    Raises
+    ------
+    ValueError
+        If depth is negative (< 0).
+    ValueError
+        If interval_ms is not positive (> 0).
+
+    Warnings
+    --------
+    Consider subscribing to order book deltas if you need intervals less than 100 milliseconds.
+    # 如果您需要小于 100 毫秒的间隔，请考虑订阅订单簿增量。
+
+    """
+    ...
+
+def subscribe_order_book_deltas(
+    self,
+    instrument_id: InstrumentId,
+    book_type: BookType = BookType.L2_MBP,
+    depth: int = 0,
+    kwargs: dict = None,
+    client_id: ClientId = None,
+    managed: bool = True,
+    pyo3_conversion: bool = False,
+) -> void:
+    """
+    Subscribe to the order book data stream, being a snapshot then deltas for the given instrument ID.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The order book instrument ID to subscribe to.
+        # 要订阅的订单簿工具 ID。
+    book_type : BookType {L1_MBP, L2_MBP, L3_MBO}
+        The order book type.
+        # 订单簿类型。
+    depth : int, optional
+        The maximum depth for the order book. A depth of 0 is maximum depth.
+        # 订单簿的最大深度。深度为 0 表示最大深度。
+    kwargs : dict, optional
+        The keyword arguments for exchange specific parameters.
+        # 交易所特定参数的关键字参数。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+    managed : bool, default True
+        If an order book should be managed by the data engine based on the subscribed feed.
+        # 订单簿是否应由数据引擎根据订阅的馈送进行管理。
+    pyo3_conversion : bool, default False
+        If received deltas should be converted to nautilus_pyo3.OrderBookDeltas prior to being
+        passed to the on_order_book_deltas handler.
+        # 是否应在传递给 on_order_book_deltas 处理程序之前将接收到的增量转换为
+        # nautilus_pyo3.OrderBookDeltas。
+
+    """
+    ...
+
+def subscribe_quote_ticks(self, instrument_id: InstrumentId, client_id: ClientId = None) -> void:
+    """
+    Subscribe to streaming QuoteTick data for the given instrument ID.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The tick instrument to subscribe to.
+        # 要订阅的报价工具。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+
+    """
+    ...
+
+def subscribe_signal(self, name: str = "") -> void:
+    """
+    Subscribe to a specific signal by name, or to all signals if no name is provided.
+
+    Parameters
+    ----------
+    name : str, optional
+        The name of the signal to subscribe to. If not provided or an empty string is passed,
+        the subscription will include all signals. The signal name is case-insensitive
+        and will be capitalized (e.g., ‘example’ becomes ‘SignalExample*’).
+        # 要订阅的信号的名称。如果未提供名称或传递空字符串，则订阅将包括所有信号。
+        # 信号名称不区分大小写，并将大写（例如，“example”变为“SignalExample*”）。
+
+    """
+    ...
+
+def subscribe_trade_ticks(self, instrument_id: InstrumentId, client_id: ClientId = None) -> void:
+    """
+    Subscribe to streaming TradeTick data for the given instrument ID.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The tick instrument to subscribe to.
+        # 要订阅的交易工具。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+
+    """
+    ...
+
+def to_importable_config(self) -> ImportableActorConfig:
+    """
+    Returns an importable configuration for this actor.
+
+    Returns
+    -------
+    ImportableActorConfig
+
+    """
+    ...
+
+@property
+def trader_id(self) -> TraderId:
+    """
+    The trader ID associated with the component.
+
+    Returns
+    -------
+    TraderId
+
+    """
+    ...
+
+@property
+def type(self) -> type:
+    """
+    The components type.
+
+    Returns
+    -------
+    type
+
+    """
+    ...
+
+def unsubscribe_bars(self, bar_type: BarType, client_id: ClientId = None) -> void:
+    """
+    Unsubscribe from streaming Bar data for the given bar type.
+
+    Parameters
+    ----------
+    bar_type : BarType
+        The bar type to unsubscribe from.
+        # 要取消订阅的柱状图类型。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+
+    """
+    ...
+
+def unsubscribe_data(self, data_type: DataType, client_id: ClientId = None) -> void:
+    """
+    Unsubscribe from data of the given data type.
+
+    Parameters
+    ----------
+    data_type : DataType
+        The data type to unsubscribe from.
+        # 要取消订阅的数据类型。
+    client_id : ClientId, optional
+        The data client ID. If supplied then an Unsubscribe command will be sent to the data client.
+        # 数据客户端 ID。如果提供，则 Unsubscribe 命令将发送到数据客户端。
+
+    """
+    ...
+
+def unsubscribe_instrument(self, instrument_id: InstrumentId, client_id: ClientId = None) -> void:
+    """
+    Unsubscribe from update Instrument data for the given instrument ID.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The instrument to unsubscribe from.
+        # 要取消订阅的工具。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+
+    """
+    ...
+
+def unsubscribe_instrument_status(self, instrument_id: InstrumentId, client_id: ClientId = None) -> void:
+    """
+    Unsubscribe to status updates of the given venue.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The instrument to unsubscribe to status updates for.
+        # 要取消订阅状态更新的工具。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from the venue.
+        # 命令的特定客户端 ID。如果为 None，则将从交易场所推断。
+
+    """
+    ...
+
+def unsubscribe_instruments(self, venue: Venue, client_id: ClientId = None) -> void:
+    """
+    Unsubscribe from update Instrument data for the given venue.
+
+    Parameters
+    ----------
+    venue : Venue
+        The venue for the subscription.
+        # 订阅的交易场所。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from the venue.
+        # 命令的特定客户端 ID。如果为 None，则将从交易场所推断。
+
+    """
+    ...
+
+def unsubscribe_order_book_at_interval(self, instrument_id: InstrumentId, interval_ms: int = 1000, client_id: ClientId = None) -> void:
+    """
+    Unsubscribe from an OrderBook at a specified interval for the given instrument ID.
+
+    The interval must match the previously subscribed interval.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The order book instrument to subscribe to.
+        # 要订阅的订单簿工具。
+    interval_ms : int
+        The order book snapshot interval in milliseconds.
+        # 订单簿快照间隔（以毫秒为单位）。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+
+    """
+    ...
+
+def unsubscribe_order_book_deltas(self, instrument_id: InstrumentId, client_id: ClientId = None) -> void:
+    """
+    Unsubscribe the order book deltas stream for the given instrument ID.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The order book instrument to subscribe to.
+        # 要订阅的订单簿工具。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+
+    """
+    ...
+
+def unsubscribe_quote_ticks(self, instrument_id: InstrumentId, client_id: ClientId = None) -> void:
+    """
+    Unsubscribe from streaming QuoteTick data for the given instrument ID.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The tick instrument to unsubscribe from.
+        # 要取消订阅的报价工具。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+
+    """
+    ...
+
+def unsubscribe_trade_ticks(self, instrument_id: InstrumentId, client_id: ClientId = None) -> void:
+    """
+    Unsubscribe from streaming TradeTick data for the given instrument ID.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The tick instrument ID to unsubscribe from.
+        # 要取消订阅的交易工具 ID。
+    client_id : ClientId, optional
+        The specific client ID for the command. If None then will be inferred from
+        the venue in the instrument ID.
+        # 命令的特定客户端 ID。如果为 None，则将从工具 ID 中的交易场所推断。
+
+    """
+    ...
+
+def update_synthetic(self, synthetic: SyntheticInstrument) -> void:
+    """
+    Update the synthetic instrument in the cache.
+
+    Parameters
+    ----------
+    synthetic : SyntheticInstrument
+        The synthetic instrument to update in the cache.
+        # 要在缓存中更新的合成工具。
+
+    Raises
+    ------
+    KeyError
+        If synthetic does not already exist in the cache.
+
+    """
+    ...
+```
+
+### class BacktestNode 回溯测试节点
+
+```python
+class BacktestNode
+```
+
+> Provides a node for orchestrating groups of backtest runs.
+>
+> 提供一个节点来编排回溯测试运行组。
+
+> Parameters:
+>
+> *   `configs` (`list[BacktestRunConfig]`): The backtest run configurations.  `configs` (`list[BacktestRunConfig]`)：回溯测试运行配置。
+
+> Raises:
+>
+> *   `ValueError`: If `configs` is `None` or empty.  `ValueError`：如果 `configs` 为 `None` 或为空。
+> *   `ValueError`: If `configs` contains a type other than `BacktestRunConfig`.  `ValueError`：如果 `configs` 包含 `BacktestRunConfig` 以外的类型。
+
+```python
+@property
+def configs(self) -> list[BacktestRunConfig]:
+    """
+    Return the loaded backtest run configs for the node.
+
+    Returns
+    -------
+    list[BacktestRunConfig]
+
+    """
+    ...
+
+def get_log_guard(self) -> LogGuard | LogGuard | None:
+    """
+    Return the global logging systems log guard.
+
+    May return None if no internal engines are initialized yet.
+
+    Returns
+    -------
+    nautilus_pyo3.LogGuard | LogGuard | None
+
+    """
+    ...
+
+def get_engine(self, run_config_id: str) -> BacktestEngine | None:
+    """
+    Return the backtest engine associated with the given run config ID (if found).
+
+    Parameters
+    ----------
+    run_config_id : str
+        The run configuration ID for the created engine.
+        # 创建的引擎的运行配置 ID。
+
+    Returns
+    -------
+    BacktestEngine or None
+
+    """
+    ...
+
+def get_engines(self) -> list[BacktestEngine]:
+    """
+    Return all backtest engines created by the node.
+
+    Returns
+    -------
+    list[BacktestEngine]
+
+    """
+    ...
+
+def run(self) -> list[BacktestResult]:
+    """
+    Run the backtest node which will synchronously execute the list of loaded backtest run configs.
+
+    Any exceptions raised from a backtest will be printed to stdout and the next backtest run will commence (if any).
+
+    Returns
+    -------
+    list[BacktestResult]
+        The results of the backtest runs.
+        # 回溯测试运行的结果。
+
+    """
+    ...
+
+@classmethod
+def load_catalog(cls, config: BacktestDataConfig) -> ParquetDataCatalog:
+    ...
+
+@classmethod
+def load_data_config(cls, config: BacktestDataConfig) -> CatalogDataResult:
+    ...
+
+def dispose(self):
+    ...
+```
+
+### class BacktestResult 回溯测试结果
+
+```python
+class BacktestResult
+```
+
+> Represents the results of a single complete backtest run.
+>
+> 表示单个完整回溯测试运行的结果。
+
+```python
+trader_id: str
+machine_id: str
+run_config_id: str | None
+instance_id: str
+run_id: str
+run_started: int | None
+run_finished: int | None
+backtest_start: int | None
+backtest_end: int | None
+elapsed_time: float
+iterations: int
+total_events: int
+total_orders: int
+total_positions: int
+stats_pnls: dict[str, dict[str, float]]
+stats_returns: dict[str, float]
+
+def ensure_plotting(func):
+    """
+    Decorate a function that require a plotting library.
+
+    Ensures library is installed and providers a better error about how to install if not found.
+    # 装饰需要绘图库的函数。
+
+    # 确保已安装库，并在未找到库时提供更好的安装错误消息。
+
+    """
+    ...
+```
+
+Previous
+Analysis
+Next
+Cache
+
+上一篇
+分析
+下一篇
+缓存
+
