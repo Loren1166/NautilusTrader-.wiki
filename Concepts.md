@@ -38,7 +38,7 @@ The orders guide provides more details about the available order types for the p
 ## 执行
 
 NautilusTrader can handle trade execution and order management for multiple strategies and venues simultaneously (per instance). Several interacting components are involved in execution, making it crucial to understand the possible flows of execution messages (commands and events).
-NautilusTrader 可以同时处理多个策略和场所的交易执行和订单管理（每个实例）。执行涉及多个交互组件，因此了解执行消息（命令和事件）的可能流是至关重要的。
+NautilusTrader 可以同时处理多个策略和平台的交易执行和订单管理（每个实例）。执行涉及多个交互组件，因此了解执行消息（命令和事件）的可能流是至关重要的。
 
 ## Data
 ## 数据
@@ -62,7 +62,7 @@ NautilusTrader 中的实盘交易使交易者能够实时部署其回测策略�
 ## 适配器
 
 The NautilusTrader design allows for integrating data providers and/or trading venues through adapter implementations; these can be found in the top-level adapters subpackage.
-NautilusTrader 的设计允许通过适配器实现集成数据提供者和/或交易场所；这些可以在顶层适配器子包中找到。
+NautilusTrader 的设计允许通过适配器实现集成数据提供者和/或交易平台；这些可以在顶层适配器子包中找到。
 
 ## Logging
 ## 日志记录
