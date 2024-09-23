@@ -42,7 +42,7 @@
 
 > As per the Nautilus unification policy for symbols, the native Binance symbols are used where possible including for spot assets and futures contracts. Because NautilusTrader is capable of multi-venue + multi-account trading, it's necessary to explicitly clarify the difference between BTCUSDT as the spot and margin traded pair, and the BTCUSDT perpetual futures contract (this symbol is used for both natively by Binance). Therefore, NautilusTrader appends `-PERP` to all native perpetual symbols. E.g. for Binance Futures, the said instruments symbol is `BTCUSDT-PERP` within the Nautilus system boundary.
 >
-> 根据 Nautilus 的符号统一策略，在可能的情况下使用本地币安符号，包括现货资产和期货合约。由于 NautilusTrader 能够进行多交易场所 + 多账户交易，因此有必要明确区分作为现货和保证金交易对的 BTCUSDT 与 BTCUSDT 永续期货合约之间的区别（此符号由币安本地使用）。因此，NautilusTrader 在所有本地永续符号后附加 `-PERP`。例如，对于币安期货，上述工具符号在 Nautilus 系统边界内为 `BTCUSDT-PERP`。
+> 根据 Nautilus 的符号统一策略，在可能的情况下使用本地币安符号，包括现货资产和期货合约。由于 NautilusTrader 能够进行多交易平台 + 多账户交易，因此有必要明确区分作为现货和保证金交易对的 BTCUSDT 与 BTCUSDT 永续期货合约之间的区别（此符号由币安本地使用）。因此，NautilusTrader 在所有本地永续符号后附加 `-PERP`。例如，对于币安期货，上述工具符号在 Nautilus 系统边界内为 `BTCUSDT-PERP`。
 
 ### Order types 订单类型
 
