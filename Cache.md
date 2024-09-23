@@ -199,10 +199,10 @@ class Cache(CacheFacade):
         """
         Add the given instrument to the cache.
 
-        将给定的金融工具添加到缓存中。
+        将给定的金融Instrument添加到缓存中。
 
         Parameters: instrument (Instrument) – The instrument to add.
-        参数：instrument (Instrument) - 要添加的金融工具。
+        参数：instrument (Instrument) - 要添加的金融Instrument。
         """
         ...
 
@@ -313,10 +313,10 @@ class Cache(CacheFacade):
         """
         Add the given synthetic instrument to the cache.
 
-        将给定的合成金融工具添加到缓存中。
+        将给定的合成金融Instrument添加到缓存中。
 
         Parameters: synthetic (SyntheticInstrument) – The synthetic instrument to add.
-        参数：synthetic (SyntheticInstrument) - 要添加的合成金融工具。
+        参数：synthetic (SyntheticInstrument) - 要添加的合成金融Instrument。
         """
         ...
 
@@ -399,12 +399,12 @@ class Cache(CacheFacade):
         """
         Return a list of BarType for the given instrument ID and price type.
 
-        返回给定金融工具 ID 和价格类型的 BarType 列表。
+        返回给定金融Instrument ID 和价格类型的 BarType 列表。
 
         Parameters:
         参数：
             instrument_id (InstrumentId , optional) – The instrument ID to filter the BarType objects. If None, no filtering is done based on instrument ID.
-            instrument_id (InstrumentId，可选) - 用于过滤 BarType 对象的金融工具 ID。如果为 None，则不会根据金融工具 ID 进行过滤。
+            instrument_id (InstrumentId，可选) - 用于过滤 BarType 对象的金融Instrument ID。如果为 None，则不会根据金融Instrument ID 进行过滤。
             price_type (PriceType or None , optional) – The price type to filter the BarType objects. If None, no filtering is done based on price type.
             price_type (PriceType or None，可选) - 用于过滤 BarType 对象的价格类型。如果为 None，则不会根据价格类型进行过滤。
             aggregation_source (AggregationSource , default AggregationSource.EXTERNAL) – The aggregation source to filter the BarType objects.
@@ -429,14 +429,14 @@ class Cache(CacheFacade):
         """
         The count of order book updates for the given instrument ID.
 
-        给定金融工具 ID 的订单簿更新计数。
+        给定金融Instrument ID 的订单簿更新计数。
 
         Will return zero if there is no book for the instrument ID.
 
-        如果该金融工具 ID 没有订单簿，则将返回零。
+        如果该金融Instrument ID 没有订单簿，则将返回零。
 
         Parameters: instrument_id (InstrumentId) – The instrument ID for the book.
-        参数：instrument_id (InstrumentId) - 订单簿的金融工具 ID。
+        参数：instrument_id (InstrumentId) - 订单簿的金融Instrument ID。
         Return type: int
         """
         ...
@@ -477,7 +477,7 @@ class Cache(CacheFacade):
         """
         Clear the current instruments cache and load instruments from the cache database.
 
-        清除当前金融工具缓存并从缓存数据库加载金融工具。
+        清除当前金融Instrument缓存并从缓存数据库加载金融Instrument。
         """
         ...
 
@@ -509,7 +509,7 @@ class Cache(CacheFacade):
         """
         Clear the current synthetic instruments cache and load synthetic instruments from the cache database.
 
-        清除当前合成金融工具缓存并从缓存数据库加载合成金融工具。
+        清除当前合成金融Instrument缓存并从缓存数据库加载合成金融Instrument。
         """
         ...
 
@@ -588,7 +588,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
         Return type: set[ClientOrderId]
@@ -606,7 +606,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
         Return type: set[ClientOrderId]
@@ -624,7 +624,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
         Return type: set[ClientOrderId]
@@ -642,7 +642,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
         Return type: set[ClientOrderId]
@@ -660,7 +660,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
         Return type: set[ClientOrderId]
@@ -837,10 +837,10 @@ class Cache(CacheFacade):
         """
         Return a value indicating whether the cache has an order book snapshot for the given instrument ID.
 
-        返回值指示缓存是否具有给定金融工具 ID 的订单簿快照。
+        返回值指示缓存是否具有给定金融Instrument ID 的订单簿快照。
 
         Parameters: instrument_id (InstrumentId) – The instrument ID for the order book snapshot.
-        参数：instrument_id (InstrumentId) - 订单簿快照的金融工具 ID。
+        参数：instrument_id (InstrumentId) - 订单簿快照的金融Instrument ID。
         Return type: bool
         """
         ...
@@ -849,10 +849,10 @@ class Cache(CacheFacade):
         """
         Return a value indicating whether the cache has quote ticks for the given instrument ID.
 
-        返回值指示缓存是否具有给定金融工具 ID 的报价 tick。
+        返回值指示缓存是否具有给定金融Instrument ID 的报价 tick。
 
         Parameters: instrument_id (InstrumentId) – The instrument ID for the ticks.
-        参数：instrument_id (InstrumentId) - tick 的金融工具 ID。
+        参数：instrument_id (InstrumentId) - tick 的金融Instrument ID。
         Return type: bool
         """
         ...
@@ -861,10 +861,10 @@ class Cache(CacheFacade):
         """
         Return a value indicating whether the cache has trade ticks for the given instrument ID.
 
-        返回值指示缓存是否具有给定金融工具 ID 的交易 tick。
+        返回值指示缓存是否具有给定金融Instrument ID 的交易 tick。
 
         Parameters: instrument_id (InstrumentId) – The instrument ID for the ticks.
-        参数：instrument_id (InstrumentId) - tick 的金融工具 ID。
+        参数：instrument_id (InstrumentId) - tick 的金融Instrument ID。
         Return type: bool
         """
         ...
@@ -884,10 +884,10 @@ class Cache(CacheFacade):
         """
         Return the instrument corresponding to the given instrument ID.
 
-        返回与给定金融工具 ID 对应的金融工具。
+        返回与给定金融Instrument ID 对应的金融Instrument。
 
         Parameters: instrument_id (InstrumentId) – The instrument ID of the instrument to return.
-        参数：instrument_id (InstrumentId) - 要返回的金融工具的金融工具 ID。
+        参数：instrument_id (InstrumentId) - 要返回的金融Instrument的金融Instrument ID。
         Return type: Instrument or None
         """
         ...
@@ -896,7 +896,7 @@ class Cache(CacheFacade):
         """
         Return all instrument IDs held by the cache.
 
-        返回缓存持有的所有金融工具 ID。
+        返回缓存持有的所有金融Instrument ID。
 
         Parameters: venue (Venue , optional) – The venue filter for the query.
         参数：venue (Venue，可选) - 查询的平台过滤器。
@@ -908,7 +908,7 @@ class Cache(CacheFacade):
         """
         Return all instruments held by the cache.
 
-        返回缓存持有的所有金融工具。
+        返回缓存持有的所有金融Instrument。
 
         Parameters: venue (Venue , optional) – The venue filter for the query.
         参数：venue (Venue，可选) - 查询的平台过滤器。
@@ -1028,10 +1028,10 @@ class Cache(CacheFacade):
         """
         Load the instrument associated with the given instrument_id (if found).
 
-        加载与给定 instrument_id 关联的金融工具（如果找到）。
+        加载与给定 instrument_id 关联的金融Instrument（如果找到）。
 
         Parameters: instrument_id (InstrumentId) – The instrument ID to load.
-        参数：instrument_id (InstrumentId) - 要加载的金融工具 ID。
+        参数：instrument_id (InstrumentId) - 要加载的金融Instrument ID。
         Return type: Instrument or None
         """
         ...
@@ -1075,13 +1075,13 @@ class Cache(CacheFacade):
         """
         Load the synthetic instrument associated with the given instrument_id (if found).
 
-        加载与给定 instrument_id 关联的合成金融工具（如果找到）。
+        加载与给定 instrument_id 关联的合成金融Instrument（如果找到）。
 
         Parameters: instrument_id (InstrumentId) – The synthetic instrument ID to load.
-        参数：instrument_id (InstrumentId) - 要加载的合成金融工具 ID。
+        参数：instrument_id (InstrumentId) - 要加载的合成金融Instrument ID。
         Return type: SyntheticInstrument or None
         Raises: ValueError – If instrument_id is not a synthetic instrument ID.
-        引发：ValueError - 如果 instrument_id 不是合成金融工具 ID。
+        引发：ValueError - 如果 instrument_id 不是合成金融Instrument ID。
         """
         ...
 
@@ -1099,7 +1099,7 @@ class Cache(CacheFacade):
         """
         Return the order book for the given instrument ID.
 
-        返回给定金融工具 ID 的订单簿。
+        返回给定金融Instrument ID 的订单簿。
 
         Parameters: instrument_id (InstrumentId)
         参数：instrument_id (InstrumentId)
@@ -1180,7 +1180,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
             side (OrderSide, default NO_ORDER_SIDE (no filter)) – The order side query filter.
@@ -1204,7 +1204,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
             side (OrderSide, default NO_ORDER_SIDE (no filter)) – The order side query filter.
@@ -1224,7 +1224,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
             side (OrderSide, default NO_ORDER_SIDE (no filter)) – The order side query filter.
@@ -1248,7 +1248,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
             side (OrderSide, default NO_ORDER_SIDE (no filter)) – The order side query filter.
@@ -1268,7 +1268,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
             side (OrderSide, default NO_ORDER_SIDE (no filter)) – The order side query filter.
@@ -1290,7 +1290,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
             side (OrderSide, default NO_ORDER_SIDE (no filter)) – The order side query filter.
@@ -1342,7 +1342,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
             side (OrderSide, default NO_ORDER_SIDE (no filter)) – The order side query filter.
@@ -1362,7 +1362,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
             side (OrderSide, default NO_ORDER_SIDE (no filter)) – The order side query filter.
@@ -1386,7 +1386,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
             side (OrderSide, default NO_ORDER_SIDE (no filter)) – The order side query filter.
@@ -1406,7 +1406,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
             side (OrderSide, default NO_ORDER_SIDE (no filter)) – The order side query filter.
@@ -1426,7 +1426,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
             side (OrderSide, default NO_ORDER_SIDE (no filter)) – The order side query filter.
@@ -1458,7 +1458,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
         Return type: set[PositionId]
@@ -1512,7 +1512,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
         Return type: set[PositionId]
@@ -1530,7 +1530,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
         Return type: set[PositionId]
@@ -1564,7 +1564,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
             side (PositionSide, default NO_POSITION_SIDE (no filter)) – The position side query filter.
@@ -1588,7 +1588,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
         Return type: list[Position]
@@ -1606,7 +1606,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
         Return type: int
@@ -1628,7 +1628,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
             side (PositionSide, default NO_POSITION_SIDE (no filter)) – The position side query filter.
@@ -1648,7 +1648,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
             side (PositionSide, default NO_POSITION_SIDE (no filter)) – The position side query filter.
@@ -1668,7 +1668,7 @@ class Cache(CacheFacade):
             venue (Venue , optional) – The venue ID query filter.
             venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
-            instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
+            instrument_id (InstrumentId，可选) - 金融Instrument ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
             strategy_id (StrategyId，可选) - 策略 ID 查询过滤器。
             side (PositionSide, default NO_POSITION_SIDE (no filter)) – The position side query filter.
@@ -1681,12 +1681,12 @@ class Cache(CacheFacade):
         """
         Return the price for the given instrument ID and price type.
 
-        返回给定金融工具 ID 和价格类型的价格。
+        返回给定金融Instrument ID 和价格类型的价格。
 
         Parameters:
         参数：
             instrument_id (InstrumentId) – The instrument ID for the price.
-            instrument_id (InstrumentId) - 价格的金融工具 ID。
+            instrument_id (InstrumentId) - 价格的金融Instrument ID。
             price_type (PriceType) – The price type for the query.
             price_type (PriceType) - 查询的价格类型。
         Return type: Price or None
@@ -1697,7 +1697,7 @@ class Cache(CacheFacade):
         """
         Return the quote tick for the given instrument ID at the given index.
 
-        返回给定索引处给定金融工具 ID 的报价 tick。
+        返回给定索引处给定金融Instrument ID 的报价 tick。
 
         Last quote tick if no index specified.
 
@@ -1706,7 +1706,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The instrument ID for the tick to get.
-            instrument_id (InstrumentId) - 要获取的 tick 的金融工具 ID。
+            instrument_id (InstrumentId) - 要获取的 tick 的金融Instrument ID。
             index (int , optional) – The index for the tick to get.
             index (int，可选) - 要获取的 tick 的索引。
         Returns: If no ticks or no tick at index then returns None.
@@ -1719,10 +1719,10 @@ class Cache(CacheFacade):
         """
         The count of quote ticks for the given instrument ID.
 
-        给定金融工具 ID 的报价 tick 计数。
+        给定金融Instrument ID 的报价 tick 计数。
 
         Parameters: instrument_id (InstrumentId) – The instrument ID for the ticks.
-        参数：instrument_id (InstrumentId) - tick 的金融工具 ID。
+        参数：instrument_id (InstrumentId) - tick 的金融Instrument ID。
         Return type: int
         """
         ...
@@ -1731,10 +1731,10 @@ class Cache(CacheFacade):
         """
         Return the quote ticks for the given instrument ID.
 
-        返回给定金融工具 ID 的报价 tick。
+        返回给定金融Instrument ID 的报价 tick。
 
         Parameters: instrument_id (InstrumentId) – The instrument ID for the ticks to get.
-        参数：instrument_id (InstrumentId) - 要获取的 tick 的金融工具 ID。
+        参数：instrument_id (InstrumentId) - 要获取的 tick 的金融Instrument ID。
         Return type: list[QuoteTick]
         """
         ...
@@ -1843,13 +1843,13 @@ class Cache(CacheFacade):
         """
         Return the synthetic instrument corresponding to the given instrument ID.
 
-        返回与给定金融工具 ID 对应的合成金融工具。
+        返回与给定金融Instrument ID 对应的合成金融Instrument。
 
         Parameters: instrument_id (InstrumentId) – The instrument ID of the synthetic instrument to return.
-        参数：instrument_id (InstrumentId) - 要返回的合成金融工具的金融工具 ID。
+        参数：instrument_id (InstrumentId) - 要返回的合成金融Instrument的金融Instrument ID。
         Return type: SyntheticInstrument or None
         Raises: ValueError – If instrument_id is not a synthetic instrument ID.
-        引发：ValueError - 如果 instrument_id 不是合成金融工具 ID。
+        引发：ValueError - 如果 instrument_id 不是合成金融Instrument ID。
         """
         ...
 
@@ -1857,7 +1857,7 @@ class Cache(CacheFacade):
         """
         Return all synthetic instrument IDs held by the cache.
 
-        返回缓存持有的所有合成金融工具 ID。
+        返回缓存持有的所有合成金融Instrument ID。
 
         Return type: list[InstrumentId]
         """
@@ -1867,7 +1867,7 @@ class Cache(CacheFacade):
         """
         Return all synthetic instruments held by the cache.
 
-        返回缓存持有的所有合成金融工具。
+        返回缓存持有的所有合成金融Instrument。
 
         Return type: list[SyntheticInstrument]
         """
@@ -1877,7 +1877,7 @@ class Cache(CacheFacade):
         """
         Return the trade tick for the given instrument ID at the given index
 
-        返回给定索引处给定金融工具 ID 的交易 tick。
+        返回给定索引处给定金融Instrument ID 的交易 tick。
 
         Last trade tick if no index specified.
 
@@ -1886,7 +1886,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The instrument ID for the tick to get.
-            instrument_id (InstrumentId) - 要获取的 tick 的金融工具 ID。
+            instrument_id (InstrumentId) - 要获取的 tick 的金融Instrument ID。
             index (int , optional) – The index for the tick to get.
             index (int，可选) - 要获取的 tick 的索引。
         Returns: If no ticks or no tick at index then returns None.
@@ -1899,10 +1899,10 @@ class Cache(CacheFacade):
         """
         The count of trade ticks for the given instrument ID.
 
-        给定金融工具 ID 的交易 tick 计数。
+        给定金融Instrument ID 的交易 tick 计数。
 
         Parameters: instrument_id (InstrumentId) – The instrument ID for the ticks.
-        参数：instrument_id (InstrumentId) - tick 的金融工具 ID。
+        参数：instrument_id (InstrumentId) - tick 的金融Instrument ID。
         Return type: int
         """
         ...
@@ -1911,10 +1911,10 @@ class Cache(CacheFacade):
         """
         Return trade ticks for the given instrument ID.
 
-        返回给定金融工具 ID 的交易 tick。
+        返回给定金融Instrument ID 的交易 tick。
 
         Parameters: instrument_id (InstrumentId) – The instrument ID for the ticks to get.
-        参数：instrument_id (InstrumentId) - 要获取的 tick 的金融工具 ID。
+        参数：instrument_id (InstrumentId) - 要获取的 tick 的金融Instrument ID。
         Return type: list[TradeTick]
         """
         ...
@@ -2071,10 +2071,10 @@ class CacheDatabaseAdapter(CacheDatabaseFacade):
         """
         Add the given instrument to the database.
 
-        将给定的金融工具添加到数据库中。
+        将给定的金融Instrument添加到数据库中。
 
         Parameters: instrument (Instrument) – The instrument to add.
-        参数：instrument (Instrument) - 要添加的金融工具。
+        参数：instrument (Instrument) - 要添加的金融Instrument。
         """
         ...
 
@@ -2110,10 +2110,10 @@ class CacheDatabaseAdapter(CacheDatabaseFacade):
         """
         Add the given synthetic instrument to the database.
 
-        将给定的合成金融工具添加到数据库中。
+        将给定的合成金融Instrument添加到数据库中。
 
         Parameters: synthetic (SyntheticInstrument) – The synthetic instrument to add.
-        参数：synthetic (SyntheticInstrument) - 要添加的合成金融工具。
+        参数：synthetic (SyntheticInstrument) - 要添加的合成金融Instrument。
         """
         ...
 
@@ -2303,10 +2303,10 @@ class CacheDatabaseAdapter(CacheDatabaseFacade):
         """
         Load the instrument associated with the given instrument ID (if found).
 
-        加载与给定金融工具 ID 关联的金融工具（如果找到）。
+        加载与给定金融Instrument ID 关联的金融Instrument（如果找到）。
 
         Parameters: instrument_id (InstrumentId) – The instrument ID to load.
-        参数：instrument_id (InstrumentId) - 要加载的金融工具 ID。
+        参数：instrument_id (InstrumentId) - 要加载的金融Instrument ID。
         Return type: Instrument or None
         """
         ...
@@ -2315,7 +2315,7 @@ class CacheDatabaseAdapter(CacheDatabaseFacade):
         """
         Load all instruments from the database.
 
-        从数据库加载所有金融工具。
+        从数据库加载所有金融Instrument。
 
         Return type: dict[InstrumentId, Instrument]
         """
@@ -2381,13 +2381,13 @@ class CacheDatabaseAdapter(CacheDatabaseFacade):
         """
         Load the synthetic instrument associated with the given synthetic instrument ID (if found).
 
-        加载与给定合成金融工具 ID 关联的合成金融工具（如果找到）。
+        加载与给定合成金融Instrument ID 关联的合成金融Instrument（如果找到）。
 
         Parameters: instrument_id (InstrumentId) – The synthetic instrument ID to load.
-        参数：instrument_id (InstrumentId) - 要加载的合成金融工具 ID。
+        参数：instrument_id (InstrumentId) - 要加载的合成金融Instrument ID。
         Return type: SyntheticInstrument or None
         Raises: ValueError – If instrument_id is not for a synthetic instrument.
-        引发：ValueError - 如果 instrument_id 不是用于合成金融工具。
+        引发：ValueError - 如果 instrument_id 不是用于合成金融Instrument。
         """
         ...
 
@@ -2395,7 +2395,7 @@ class CacheDatabaseAdapter(CacheDatabaseFacade):
         """
         Load all synthetic instruments from the database.
 
-        从数据库加载所有合成金融工具。
+        从数据库加载所有合成金融Instrument。
 
         Return type: dict[InstrumentId, SyntheticInstrument]
         """
