@@ -228,7 +228,7 @@ df
 
 > We'll use an `InstrumentId` of "AAPL.XNAS", where XNAS is the ISO 10383 MIC (Market Identifier Code) for the Nasdaq venue.
 >
-> 我们将使用“AAPL.XNAS”的 `InstrumentId`，其中 XNAS 是 Nasdaq 交易场所的 ISO 10383 MIC（市场标识符代码）。
+> 我们将使用“AAPL.XNAS”的 `InstrumentId`，其中 XNAS 是 Nasdaq 交易平台的 ISO 10383 MIC（市场标识符代码）。
 
 > While passing an `instrument_id` to the loader isn't strictly necessary, it speeds up data loading by eliminating the need for symbology mapping. Additionally, setting the `as_legacy_cython` option to `False` further optimizes the process since we'll be writing the loaded data to the catalog. Although we could use legacy Cython objects, this method is more efficient for loading.
 >
