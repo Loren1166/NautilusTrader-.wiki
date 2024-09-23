@@ -190,7 +190,7 @@ node.build()
 
 > The data client is using the wallet address to determine the trading fees. The trading fees are used during back tests only.
 >
-> 数据客户端使用钱包地址来确定交易费用。交易费用仅在回溯测试期间使用。
+> 数据客户端使用钱包地址来确定交易费用。交易费用仅在回测期间使用。
 
 ### Testnets 测试网
 
@@ -229,37 +229,3 @@ config = TradingNodeConfig(
 > Order books can be maintained at full depth or top-of-book quotes depending on the subscription. The venue does not provide quote ticks, but the adapter subscribes to order book deltas and sends new quote ticks to the DataEngine when there is a top-of-book price or size change.
 >
 > 订单簿可以根据订阅维护完整深度或最佳报价。交易场所不提供报价，但适配器订阅订单簿增量，并在最佳报价或规模发生变化时向 DataEngine 发送新的报价。
-
-Previous
-Databento
-Next
-Interactive Brokers
-Installation
-Overview
-Symbology
-Order types
-Short-term and long-term orders
-Configuration
-Execution clients
-API credentials
-Testnets
-Parser warnings
-Order books
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-Databento
-下一篇
-Interactive Brokers
-安装
-概述
-符号
-订单类型
-短期订单和长期订单
-配置
-执行客户端
-API 凭证
-测试网
-解析器警告
-订单簿
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
