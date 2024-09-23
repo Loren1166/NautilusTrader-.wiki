@@ -1126,7 +1126,7 @@ def add_venue(
         # 如果此交易所的账户被冻结（余额将不会改变）。
     bar_execution : bool, default True
         If bars should be processed by the matching engine(s) (and move the market).
-        # 是否应由匹配引擎处理柱状图（并移动市场）。
+        # 是否应由匹配引擎处理K线（并移动市场）。
     reject_stop_orders : bool, default True
         If stop orders are rejected on submission if trigger price is in the market.
         # 如果在提交时触发价在市场中，是否拒绝止损订单。
@@ -2772,7 +2772,7 @@ def handle_bar(self, bar: Bar) -> void:
     ----------
     bar : Bar
         The bar received.
-        # 收到的柱状图。
+        # 收到的K线。
 
     """
     ...
@@ -2785,7 +2785,7 @@ def handle_bars(self, bars: list) -> void:
     ----------
     bars : list[Bar]
         The bars to handle.
-        # 要处理的柱状图。
+        # 要处理的K线。
 
     """
     ...
@@ -3223,7 +3223,7 @@ def on_bar(self, bar: Bar) -> void:
     ----------
     bar : Bar
         The bar received.
-        # 收到的柱状图。
+        # 收到的K线。
 
     """
     ...
@@ -3623,7 +3623,7 @@ def register_indicator_for_bars(self, bar_type: BarType, indicator: Indicator) -
     ----------
     bar_type : BarType
         The bar type for bar updates.
-        # 柱状图更新的柱状图类型。
+        # K线更新的K线类型。
     indicator : Indicator
         The indicator to register.
         # 要注册的指标。
@@ -3711,7 +3711,7 @@ def request_bars(self, bar_type: BarType, start: datetime = None, end: datetime 
     ----------
     bar_type : BarType
         The bar type for the request.
-        # 请求的柱状图类型。
+        # 请求的K线类型。
     start : datetime, optional
         The start datetime (UTC) of request time range (inclusive).
         # 请求时间范围的开始日期时间（UTC）（包括）。
@@ -4109,7 +4109,7 @@ def subscribe_bars(self, bar_type: BarType, client_id: ClientId = None, await_pa
     ----------
     bar_type : BarType
         The bar type to subscribe to.
-        # 要订阅的柱状图类型。
+        # 要订阅的K线类型。
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
@@ -4117,7 +4117,7 @@ def subscribe_bars(self, bar_type: BarType, client_id: ClientId = None, await_pa
     await_partial : bool, default False
         If the bar aggregator should await the arrival of a historical partial bar
         prior to actively aggregating new bars.
-        # 是否应等待历史部分柱状图到达，然后再主动聚合新的柱状图。
+        # 是否应等待历史部分K线到达，然后再主动聚合新的K线。
 
     """
     ...
@@ -4398,7 +4398,7 @@ def unsubscribe_bars(self, bar_type: BarType, client_id: ClientId = None) -> voi
     ----------
     bar_type : BarType
         The bar type to unsubscribe from.
-        # 要取消订阅的柱状图类型。
+        # 要取消订阅的K线类型。
     client_id : ClientId, optional
         The specific client ID for the command. If None then will be inferred from
         the venue in the instrument ID.
