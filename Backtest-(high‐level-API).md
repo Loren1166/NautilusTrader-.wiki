@@ -11,7 +11,7 @@ NautilusTrader 是一个高性能算法交易平台和事件驱动回测器的�
 ## 概述
 
 This tutorial walks through how to use a BacktestNode to backtest a simple EMA cross strategy on a simulated FX ECN venue using historical quote tick data.
-本教程将介绍如何使用 BacktestNode 在模拟的外汇 ECN 场所上对简单的 EMA 交叉策略进行回测，使用历史报价 tick 数据。
+本教程将介绍如何使用 BacktestNode 在模拟的外汇 ECN 平台上对简单的 EMA 交叉策略进行回测，使用历史报价 tick 数据。
 
 The following points will be covered:
 将涵盖以下几点：
@@ -147,7 +147,7 @@ instrument = catalog.instruments()[0]
 ```
 
 ## Add venues
-## 添加场所
+## 添加平台
 
 ```python
 venue_configs = [
