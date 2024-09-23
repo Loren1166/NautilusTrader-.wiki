@@ -59,7 +59,7 @@ def get_dataset_for_venue(self, venue: Venue) -> str:
     ----------
     venue : Venue
         The venue for the given dataset.
-        # 给定数据集的交易场所。
+        # 给定数据集的交易平台。
 
     Returns
     -------
@@ -758,7 +758,7 @@ def get_dataset_for_venue(self, venue: Venue) -> str:
     ----------
     venue : Venue
         The venue for the given dataset.
-        # 给定数据集的交易场所。
+        # 给定数据集的交易平台。
 
     Returns
     -------
@@ -1089,7 +1089,7 @@ def load(self, instrument_id: InstrumentId, filters: dict | None = None) -> None
         # 要加载的工具 ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易场所的工具加载过滤器。
+        # 要应用的特定于交易平台的工具加载过滤器。
 
     """
     ...
@@ -1102,7 +1102,7 @@ def load_all(self, filters: dict | None = None) -> None:
     ----------
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易场所的工具加载过滤器。
+        # 要应用的特定于交易平台的工具加载过滤器。
 
     """
     ...
@@ -1118,7 +1118,7 @@ def load_ids(self, instrument_ids: list[InstrumentId], filters: dict | None = No
         # 要加载的工具 ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易场所的工具加载过滤器。
+        # 要应用的特定于交易平台的工具加载过滤器。
 
     """
     ...
@@ -1470,7 +1470,7 @@ def request_instruments(self, venue: Venue, correlation_id: UUID4, start: dateti
     ----------
     venue : Venue
         The venue for the request.
-        # 请求的交易场所。
+        # 请求的交易平台。
     correlation_id : UUID4
         The correlation ID for the request.
         # 请求的相关性 ID。
