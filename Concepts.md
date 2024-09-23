@@ -23,10 +23,10 @@ The heart of the NautilusTrader user experience is in writing and working with t
 NautilusTrader 用户体验的核心在于编写和使用交易策略。策略指南涵盖了如何为平台实现交易策略。
 
 ## Instruments
-## 工具
+## 交易标的配置工具
 
 The instrument definitions provide the specification for any tradable asset/contract.
-工具定义提供了可交易资产/合约的规范。
+Instrument定义提供了可交易资产/合约的规范。
 
 ## Orders
 ## 订单
@@ -89,55 +89,3 @@ Here you will find more detailed documentation and examples covering the more ad
 > API 参考文档应被视为平台的真实来源。如果这里描述的概念与 API 参考之间存在任何不一致，则应将 API 参考视为正确信息。我们正在努力确保概念与 API 参考保持最新，并将在不久的将来引入文档测试以帮助实现这一目标。
 
 ---
-
-**Previous**  
-Backtest (low-level API)  
-**上一步**  
-回测（低级 API）  
-
-**Next**  
-Overview  
-**下一步**  
-概述  
-
-**Overview**  
-**概述**  
-
-**Architecture**  
-**架构**  
-
-**Strategies**  
-**策略**  
-
-**Instruments**  
-**工具**  
-
-**Orders**  
-**订单**  
-
-**Execution**  
-**执行**  
-
-**Data**  
-**数据**  
-
-**Backtesting**  
-**回测**  
-
-**Live trading**  
-**实盘交易**  
-
-**Adapters**  
-**适配器**  
-
-**Logging**  
-**日志记录**  
-
-**Message Bus**  
-**消息总线**  
-
-**Advanced**  
-**高级**  
-
-© 2024 Nautech Systems Pty Ltd. All rights reserved.  
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
