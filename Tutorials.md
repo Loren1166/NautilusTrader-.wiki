@@ -56,17 +56,3 @@ https://localhost:8888
 
 > *   https://github.com/jupyterlab/jupyterlab/issues/12845
 > *   https://github.com/deshaw/jupyterlab-limit-output
-
-Previous
-Portfolio Statistics
-Next
-Backtest: FX bar data
-Running in docker
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-投资组合统计
-下一篇
-回溯测试：外汇柱状图数据
-在 docker 中运行
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
