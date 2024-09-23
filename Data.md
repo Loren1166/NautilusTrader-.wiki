@@ -10,9 +10,9 @@
 > *   `QuoteTick`: Top-of-book best bid and ask prices and sizes.  `QuoteTick`：最佳买卖报价和尺寸。
 > *   `TradeTick`: A single trade/match event between counterparties.  `TradeTick`：交易对手之间的单个交易/匹配事件。
 > *   `Bar`: OHLCV bar data, aggregated using a specific aggregation method.  `Bar`：OHLCV K线数据，使用特定的聚合方法聚合。
-> *   `Instrument`: General base class for a tradable instrument.  `Instrument`：可交易工具的通用基类。
-> *   `InstrumentStatus`: An instrument level status event.  `InstrumentStatus`：工具级别状态事件。
-> *   `InstrumentClose`: An instrument closing price.  `InstrumentClose`：工具收盘价。
+> *   `Instrument`: General base class for a tradable instrument.  `Instrument`：可交易Instrument的通用基类。
+> *   `InstrumentStatus`: An instrument level status event.  `InstrumentStatus`：Instrument级别状态事件。
+> *   `InstrumentClose`: An instrument closing price.  `InstrumentClose`：Instrument收盘价。
 
 > Each of these data types inherits from `Data`, which defines two fields:
 >
@@ -205,7 +205,7 @@ catalog.write_data(deltas)
 
 > Nautilus makes no assumptions about how data may be partitioned between files for a particular data type and instrument ID.
 >
-> Nautilus 对特定数据类型和工具 ID 的文件之间如何分区数据不做任何假设。
+> Nautilus 对特定数据类型和Instrument ID 的文件之间如何分区数据不做任何假设。
 
 > The `basename_template` keyword argument is an additional optional naming component for the output files. The template should include placeholders that will be filled in with actual values at runtime. These values can be automatically derived from the data or provided as additional keyword arguments.
 >
@@ -219,7 +219,7 @@ catalog.write_data(deltas)
 
 > Any data which already exists under a filename will be overwritten. If a `basename_template` is not provided, then its very likely existing data for the data type and instrument ID will be overwritten. To prevent data loss, ensure that the `basename_template` (or the default naming scheme) generates unique filenames for different data sets.
 >
-> 文件名下已存在的任何数据都将被覆盖。如果未提供 `basename_template`，则很可能现有数据类型和工具 ID 的数据将被覆盖。为了防止数据丢失，请确保 `basename_template`（或默认命名方案）为不同的数据集生成唯一的文件名。
+> 文件名下已存在的任何数据都将被覆盖。如果未提供 `basename_template`，则很可能现有数据类型和Instrument ID 的数据将被覆盖。为了防止数据丢失，请确保 `basename_template`（或默认命名方案）为不同的数据集生成唯一的文件名。
 
 > Rust Arrow schema implementations are available for the follow data types (enhanced performance):
 >
