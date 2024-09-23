@@ -76,17 +76,17 @@ NautilusTrader 的代码库实际上是一个组合交易系统的框架，以�
 ### 环境上下文
 
 An environment context in NautilusTrader defines the type of data and trading venue you are working with. Understanding these contexts is crucial for effective backtesting, development, and live trading.
-NautilusTrader 中的环境上下文定义了您正在使用的数据和交易场所的类型。理解这些上下文对于有效的回测、开发和实时交易至关重要。
+NautilusTrader 中的环境上下文定义了您正在使用的数据和交易平台的类型。理解这些上下文对于有效的回测、开发和实时交易至关重要。
 
 Here are the available environments you can work with:
 以下是您可以使用的可用环境：
 
 - Backtest: Historical data with simulated venues
-- 回测：带有模拟场所的历史数据
+- 回测：带有模拟平台的历史数据
 - Sandbox: Real-time data with simulated venues
-- 沙盒：带有模拟场所的实时数据
+- 沙盒：带有模拟平台的实时数据
 - Live: Real-time data with live venues (paper trading or real accounts)
-- 实盘：带有真实场所的实时数据（模拟交易或真实账户）
+- 实盘：带有真实平台的实时数据（模拟交易或真实账户）
 
 ## Common core
 ## 公共核心
