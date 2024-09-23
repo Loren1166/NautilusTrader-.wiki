@@ -105,7 +105,7 @@ See the Loading data guide for further details.
 有关更多详细信息，请参阅加载数据指南。
 
 Next, we simply instantiate a ParquetDataCatalog (passing in a directory where to store the data, by default we will just use the current directory). We can then write the instrument and tick data to the catalog, it should only take a couple of minutes to load the data (depending on how many months).
-接下来，我们只需实例化一个 ParquetDataCatalog（传入一个目录以存储数据，默认情况下我们将使用当前目录）。然后，我们可以将工具和 tick 数据写入目录，这可能只需几分钟（具体取决于多少个月）。
+接下来，我们只需实例化一个 ParquetDataCatalog（传入一个目录以存储数据，默认情况下我们将使用当前目录）。然后，我们可以将Instrument和 tick 数据写入目录，这可能只需几分钟（具体取决于多少个月）。
 
 ```python
 CATALOG_PATH = Path.cwd() / "catalog"
@@ -121,7 +121,7 @@ CATALOG_PATH.mkdir(parents=True)
 catalog = ParquetDataCatalog(CATALOG_PATH)
 
 # Write instrument to the catalog
-# 将工具写入目录
+# 将Instrument写入目录
 catalog.write_data([EURUSD])
 
 # Write ticks to catalog
