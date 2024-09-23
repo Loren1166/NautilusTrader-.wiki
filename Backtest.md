@@ -1,14 +1,14 @@
-# Backtest 回溯测试
+# Backtest 回测
 
 > The backtest subpackage groups components relating to backtesting.
 >
-> 回溯测试子包将与回溯测试相关的组件分组。
+> 回测子包将与回测相关的组件分组。
 
 > This module provides a data client for backtesting.
 >
-> 此模块提供用于回溯测试的数据客户端。
+> 此模块提供用于回测的数据客户端。
 
-## class BacktestDataClient 回溯测试数据客户端
+## class BacktestDataClient 回测数据客户端
 
 ```python
 class BacktestDataClient(DataClient)
@@ -16,7 +16,7 @@ class BacktestDataClient(DataClient)
 
 > Provides an implementation of `DataClient` for backtesting.
 >
-> 提供 `DataClient` 的回溯测试实现。
+> 提供 `DataClient` 的回测实现。
 
 > Parameters:
 >
@@ -342,7 +342,7 @@ def venue(self) -> Venue | None:
     ...
 ```
 
-## class BacktestMarketDataClient 回溯测试市场数据客户端
+## class BacktestMarketDataClient 回测市场数据客户端
 
 ```python
 class BacktestMarketDataClient(MarketDataClient)
@@ -350,7 +350,7 @@ class BacktestMarketDataClient(MarketDataClient)
 
 > Provides an implementation of `MarketDataClient` for backtesting.
 >
-> 提供 `MarketDataClient` 的回溯测试实现。
+> 提供 `MarketDataClient` 的回测实现。
 
 > Parameters:
 >
@@ -1590,7 +1590,7 @@ def trader_id(self) -> TraderId:
 
 ```
 
-### class BacktestExecClient 回溯测试执行客户端
+### class BacktestExecClient 回测执行客户端
 
 ```python
 class BacktestExecClient(ExecutionClient)
@@ -1602,12 +1602,12 @@ class BacktestExecClient(ExecutionClient)
 
 > Parameters:
 >
-> *   `exchange` (`SimulatedExchange`): The simulated exchange for the backtest.  `exchange` (`SimulatedExchange`)：用于回溯测试的模拟交易所。
+> *   `exchange` (`SimulatedExchange`): The simulated exchange for the backtest.  `exchange` (`SimulatedExchange`)：用于回测的模拟交易所。
 > *   `msgbus` (`MessageBus`): The message bus for the client.  `msgbus` (`MessageBus`)：客户端的消息总线。
 > *   `cache` (`Cache`): The cache for the client.  `cache` (`Cache`)：客户端的缓存。
 > *   `clock` (`TestClock`): The clock for the client.  `clock` (`TestClock`)：客户端的时钟。
 > *   `routing` (`bool`): If multi-venue routing is enabled for the client.  `routing` (`bool`)：是否为客户端启用多交易场所路由。
-> *   `frozen_account` (`bool`): If the backtest run account is frozen.  `frozen_account` (`bool`)：如果回溯测试运行账户被冻结。
+> *   `frozen_account` (`bool`): If the backtest run account is frozen.  `frozen_account` (`bool`)：如果回测运行账户被冻结。
 
 ```python
 @property
@@ -6509,7 +6509,7 @@ class SimulationModule(Actor):
         ...
 ```
 
-## class BacktestNode 回溯测试节点
+## class BacktestNode 回测节点
 
 ```python
 class BacktestNode(object):
@@ -6620,7 +6620,7 @@ class BacktestNode(object):
         ...
 ```
 
-## class BacktestResult 回溯测试结果
+## class BacktestResult 回测结果
 
 ```python
 class BacktestResult(object):
