@@ -58,21 +58,3 @@
 
 > *   All symbols will match the raw/native/local symbol for the exchange, unless there are conflicts (such as Binance using the same symbol for both Spot and Perpetual Futures markets).  所有符号都将与交易所的原始/本地符号匹配，除非存在冲突（例如 Binance 对现货和永续期货市场使用相同的符号）。
 > *   All timestamps will be either normalized to UNIX nanoseconds, or clearly marked as UNIX milliseconds by appending `_ms` to param and property names.  所有时间戳都将被规范化为 UNIX 纳秒，或者通过在参数和属性名称后附加 `_ms` 清楚地标记为 UNIX 毫秒。
-
-Previous
-Databento data catalog
-Next
-Betfair
-Status
-Implementation goals
-API unification
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-Databento 数据目录
-下一篇
-Betfair
-状态
-实现目标
-API 统一
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
