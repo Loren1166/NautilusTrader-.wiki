@@ -18,7 +18,7 @@
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Overview">概述 (Overview)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Architecture">架构 (Architecture)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Strategies">策略 (Strategies)</a></li>
-    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Instruments">工具 (Instruments)</a></li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Instruments">交易品种设置 (Instruments)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Orders">订单 (Orders)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Execution">执行 (Execution)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Data">数据 (Data)</a></li>
