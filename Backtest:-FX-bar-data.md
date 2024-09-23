@@ -102,17 +102,17 @@ fill_model = FillModel(
 )
 ```
 
-## Add venue 添加交易场所
+## Add venue 添加交易平台
 
 > For this backtest we just need a single trading venue which will be a similated FX ECN.
 >
-> 对于此回测，我们只需要一个交易场所，它将是一个模拟的外汇 ECN。
+> 对于此回测，我们只需要一个交易平台，它将是一个模拟的外汇 ECN。
 
 ```python
 SIM = Venue("SIM")
 engine.add_venue(
     venue=SIM,
-    oms_type=OmsType.HEDGING,  # Venue will generate position IDs 交易场所将生成头寸 ID
+    oms_type=OmsType.HEDGING,  # Venue will generate position IDs 交易平台将生成头寸 ID
     account_type=AccountType.MARGIN,
     base_currency=None,  # Multi-currency account 多币种账户
     starting_balances=[Money(1_000_000, USD), Money(10_000_000, JPY)],
