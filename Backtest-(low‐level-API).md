@@ -21,7 +21,7 @@ The following points will be covered:
 - How to add this data to a BacktestEngine
 - 如何将这些数据添加到 BacktestEngine
 - How to add venues, strategies and execution algorithms to a BacktestEngine
-- 如何将场所、策略和执行算法添加到 BacktestEngine
+- 如何将平台、策略和执行算法添加到 BacktestEngine
 - How to run backtests with a BacktestEngine
 - 如何使用 BacktestEngine 运行回测
 - Post-run analysis and options for repeated runs
@@ -115,17 +115,17 @@ engine = BacktestEngine(config=config)
 ```
 
 ## Add venues
-## 添加场所
+## 添加平台
 
 We'll need a venue to trade on, which should match the market data being added to the engine.
-我们需要一个交易场所，它应与添加到引擎中的市场数据匹配。
+我们需要一个交易平台，它应与添加到引擎中的市场数据匹配。
 
 In this case we'll set up a simulated Binance Spot exchange.
 在这种情况下，我们将设置一个模拟的 Binance 现货交易所。
 
 ```python
 # Add a trading venue (multiple venues possible)
-# 添加交易场所（可以有多个场所）
+# 添加交易平台（可以有多个平台）
 BINANCE = Venue("BINANCE")
 engine.add_venue(
     venue=BINANCE,
@@ -161,7 +161,7 @@ engine.add_data(ticks)
 > The amount of and variety of data types is only limited by machine resources and your imagination (custom types are possible). Also, multiple venues can be used for backtesting, again only limited by machine resources.
 > 
 > **注意**  
-> 数据类型的数量和多样性仅受机器资源和您的想象力的限制（自定义类型是可能的）。此外，可以使用多个场所进行回测，同样仅受机器资源的限制。
+> 数据类型的数量和多样性仅受机器资源和您的想象力的限制（自定义类型是可能的）。此外，可以使用多个平台进行回测，同样仅受机器资源的限制。
 
 ## Add strategies
 ## 添加策略
@@ -225,7 +225,7 @@ engine.add_exec_algorithm(exec_algorithm)
 ## 运行回测
 
 Now that we have our data, venues and trading system configured - we can run a backtest. Simply call the `.run(...)` method which will run a backtest over all available data by default.
-现在我们已经配置了数据、场所和交易系统 - 我们可以运行回测。只需调用 `.run(...)` 方法，默认情况下将对所有可用数据运行回测。
+现在我们已经配置了数据、平台和交易系统 - 我们可以运行回测。只需调用 `.run(...)` 方法，默认情况下将对所有可用数据运行回测。
 
 See the BacktestEngineConfig API reference for a complete description of all available methods and options.
 有关所有可用方法和选项的完整描述，请参见 BacktestEngineConfig API 参考。
