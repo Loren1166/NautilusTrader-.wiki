@@ -22,19 +22,5 @@
 > *   Custom Data  自定义数据
 > *   Advanced Orders  高级订单
 > *   Emulated Orders  模拟订单
-> *   Synthetic Instruments  合成工具
+> *   Synthetic Instruments  合成交易品种
 > *   Portfolio Statistics  投资组合统计
-
-Previous
-Message Bus
-Next
-Actors
-Guides
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-消息总线
-下一篇
-参与者
-指南
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
