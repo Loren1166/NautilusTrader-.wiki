@@ -9,7 +9,7 @@
 > *   `OrderBookDepth10`: Aggregated order book snapshot (10 levels per side).  `OrderBookDepth10`：聚合订单簿快照（每侧 10 个级别）。
 > *   `QuoteTick`: Top-of-book best bid and ask prices and sizes.  `QuoteTick`：最佳买卖报价和尺寸。
 > *   `TradeTick`: A single trade/match event between counterparties.  `TradeTick`：交易对手之间的单个交易/匹配事件。
-> *   `Bar`: OHLCV bar data, aggregated using a specific aggregation method.  `Bar`：OHLCV 柱状图数据，使用特定的聚合方法聚合。
+> *   `Bar`: OHLCV bar data, aggregated using a specific aggregation method.  `Bar`：OHLCV K线数据，使用特定的聚合方法聚合。
 > *   `Instrument`: General base class for a tradable instrument.  `Instrument`：可交易工具的通用基类。
 > *   `InstrumentStatus`: An instrument level status event.  `InstrumentStatus`：工具级别状态事件。
 > *   `InstrumentClose`: An instrument closing price.  `InstrumentClose`：工具收盘价。
