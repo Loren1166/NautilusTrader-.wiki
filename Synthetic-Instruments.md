@@ -20,13 +20,13 @@
 
 > The venue for a synthetic instrument is always designated as 'SYNTH'.
 >
-> 合成交易品种的交易场所始终指定为“SYNTH”。
+> 合成交易品种的交易平台始终指定为“SYNTH”。
 
 ## Formula 公式
 
 > A synthetic instrument is composed of a combination of two or more component instruments (which can include instruments from multiple venues), as well as a "derivation formula". Utilizing the dynamic expression engine powered by the `evalexpr` Rust crate, the platform can evaluate the formula to calculate the latest synthetic price tick from the incoming component instrument prices.
 >
-> 合成交易品种由两个或多个组件工具（可以包括来自多个交易场所的工具）以及“派生公式”的组合组成。利用由 `evalexpr` Rust crate 提供支持的动态表达式引擎，该平台可以评估公式以根据传入的组件工具价格计算最新的合成价格。
+> 合成交易品种由两个或多个组件工具（可以包括来自多个交易平台的工具）以及“派生公式”的组合组成。利用由 `evalexpr` Rust crate 提供支持的动态表达式引擎，该平台可以评估公式以根据传入的组件工具价格计算最新的合成价格。
 
 > See the evalexpr documentation for a full description of available features, operators and precedence.
 >
