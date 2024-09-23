@@ -12,7 +12,7 @@
 
 > *   `BinanceHttpClient`: Low-level HTTP API connectivity.  `BinanceHttpClient`：低级 HTTP API 连接。
 > *   `BinanceWebSocketClient`: Low-level WebSocket API connectivity.  `BinanceWebSocketClient`：低级 WebSocket API 连接。
-> *   `BinanceInstrumentProvider`: Instrument parsing and loading functionality.  `BinanceInstrumentProvider`：工具解析和加载功能。
+> *   `BinanceInstrumentProvider`: Instrument parsing and loading functionality.  `BinanceInstrumentProvider`：Instrument解析和加载功能。
 > *   `BinanceSpotDataClient`/`BinanceFuturesDataClient`: A market data feed manager.  `BinanceSpotDataClient`/`BinanceFuturesDataClient`：市场数据馈送管理器。
 > *   `BinanceSpotExecutionClient`/`BinanceFuturesExecutionClient`: An account management and trade execution gateway.  `BinanceSpotExecutionClient`/`BinanceFuturesExecutionClient`：账户管理和交易执行网关。
 > *   `BinanceLiveDataClientFactory`: Factory for Binance data clients (used by the trading node builder).  `BinanceLiveDataClientFactory`：币安数据客户端的工厂（由交易节点构建器使用）。
@@ -42,7 +42,7 @@
 
 > As per the Nautilus unification policy for symbols, the native Binance symbols are used where possible including for spot assets and futures contracts. Because NautilusTrader is capable of multi-venue + multi-account trading, it's necessary to explicitly clarify the difference between BTCUSDT as the spot and margin traded pair, and the BTCUSDT perpetual futures contract (this symbol is used for both natively by Binance). Therefore, NautilusTrader appends `-PERP` to all native perpetual symbols. E.g. for Binance Futures, the said instruments symbol is `BTCUSDT-PERP` within the Nautilus system boundary.
 >
-> 根据 Nautilus 的符号统一策略，在可能的情况下使用本地币安符号，包括现货资产和期货合约。由于 NautilusTrader 能够进行多交易平台 + 多账户交易，因此有必要明确区分作为现货和保证金交易对的 BTCUSDT 与 BTCUSDT 永续期货合约之间的区别（此符号由币安本地使用）。因此，NautilusTrader 在所有本地永续符号后附加 `-PERP`。例如，对于币安期货，上述工具符号在 Nautilus 系统边界内为 `BTCUSDT-PERP`。
+> 根据 Nautilus 的符号统一策略，在可能的情况下使用本地币安符号，包括现货资产和期货合约。由于 NautilusTrader 能够进行多交易平台 + 多账户交易，因此有必要明确区分作为现货和保证金交易对的 BTCUSDT 与 BTCUSDT 永续期货合约之间的区别（此符号由币安本地使用）。因此，NautilusTrader 在所有本地永续符号后附加 `-PERP`。例如，对于币安期货，上述Instrument符号在 Nautilus 系统边界内为 `BTCUSDT-PERP`。
 
 ### Order types 订单类型
 
@@ -78,8 +78,8 @@
 > 您还必须至少具备以下条件之一：
 
 > *   The `trigger_price` for the order is set (this will act as the Binance `activation_price`).  订单的 `trigger_price` 已设置（这将充当币安的 `activation_price`）。
-> *   (or) you have subscribed to quote ticks for the instrument you're submitting the order for (used to infer activation price).  （或者）您已订阅了要为其提交订单的工具的报价（用于推断激活价格）。
-> *   (or) you have subscribed to trade ticks for the instrument you're submitting the order for (used to infer activation price).  （或者）您已订阅了要为其提交订单的工具的交易（用于推断激活价格）。
+> *   (or) you have subscribed to quote ticks for the instrument you're submitting the order for (used to infer activation price).  （或者）您已订阅了要为其提交订单的Instrument的报价（用于推断激活价格）。
+> *   (or) you have subscribed to trade ticks for the instrument you're submitting the order for (used to infer activation price).  （或者）您已订阅了要为其提交订单的Instrument的交易（用于推断激活价格）。
 
 ## Configuration 配置
 
@@ -242,7 +242,7 @@ config = TradingNodeConfig(
 
 > Some Binance instruments are unable to be parsed into Nautilus objects if they contain enormous field values beyond what can be handled by the platform. In these cases, a warn and continue approach is taken (the instrument will not be available).
 >
-> 如果某些币安工具包含平台无法处理的巨大字段值，则无法将其解析为 Nautilus 对象。在这些情况下，将采用警告并继续的方法（该工具将不可用）。
+> 如果某些币安Instrument包含平台无法处理的巨大字段值，则无法将其解析为 Nautilus 对象。在这些情况下，将采用警告并继续的方法（该Instrument将不可用）。
 
 > These warnings may cause unnecessary log noise, and so it's possible to configure the provider to not log the warnings, as per the client configuration example below:
 >
@@ -345,7 +345,7 @@ class EMACrossHedgeMode(Strategy):
 
 > There is a limitation of one order book per instrument per trader instance. As stream subscriptions may vary, the latest order book data (deltas or snapshots) subscription will be used by the Binance data client.
 >
-> 每个交易者实例每个工具限制一个订单簿。由于流订阅可能会有所不同，币安数据客户端将使用最新的订单簿数据（增量或快照）订阅。
+> 每个交易者实例每个Instrument限制一个订单簿。由于流订阅可能会有所不同，币安数据客户端将使用最新的订单簿数据（增量或快照）订阅。
 
 > Order book snapshot rebuilds will be triggered on:
 >
