@@ -70,10 +70,10 @@
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Accounting">会计 (Accounting)</a></li>
     <li>
       <details>
-        <summary>适配器 (Adapters)</summary>
+        <summary><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Adapters-%E9%80%82%E9%85%8D%E5%99%A8">适配器 (Adapters)</a></summary>
         <ul>
-          <li>Betfair</li>
-          <li>Binance</li>
+          <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Betfair2">Betfair</a></li>
+          <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Binance-%E5%B8%81%E5%AE%89">Binance</a></li>
           <li>Databento</li>
           <li>dYdX</li>
           <li>Interactive Brokers</li>
