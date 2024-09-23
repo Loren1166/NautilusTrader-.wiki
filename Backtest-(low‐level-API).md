@@ -71,7 +71,7 @@ For this tutorial we'll use some stub test data which exists in the NautilusTrad
 在本教程中，我们将使用存在于 NautilusTrader 仓库中的一些示例测试数据（这些数据也用于自动化测试套件以测试平台的正确性）。
 
 Firstly, instantiate a data provider which we can use to read raw CSV trade tick data into memory as a pd.DataFrame. We then need to initialize the instrument which matches the data, in this case the ETHUSDT spot cryptocurrency pair for Binance. We'll use this instrument for the remainder of this backtest run.
-首先，实例化一个数据提供者，以便我们可以将原始 CSV 交易 tick 数据读入内存作为 pd.DataFrame。然后，我们需要初始化与数据匹配的工具，在本例中是 Binance 的 ETHUSDT 现货加密货币对。我们将在本次回测中使用这个工具。
+首先，实例化一个数据提供者，以便我们可以将原始 CSV 交易 tick 数据读入内存作为 pd.DataFrame。然后，我们需要初始化与数据匹配的Instrument，在本例中是 Binance 的 ETHUSDT 现货加密货币对。我们将在本次回测中使用这个Instrument。
 
 ```python
 # Load stub test data
@@ -80,7 +80,7 @@ provider = TestDataProvider()
 trades_df = provider.read_csv_ticks("binance/ethusdt-trades.csv")
 
 # Initialize the instrument which matches the data
-# 初始化与数据匹配的工具
+# 初始化与数据匹配的Instrument
 ETHUSDT_BINANCE = TestInstrumentProvider.ethusdt_binance()
 
 # Process into Nautilus objects
@@ -149,7 +149,7 @@ Then we can add the trade ticks we wrangled earlier.
 
 ```python
 # Add instrument(s)
-# 添加工具
+# 添加Instrument
 engine.add_instrument(ETHUSDT_BINANCE)
 
 # Add data
@@ -173,7 +173,7 @@ Now we can add the trading strategies we’d like to run as part of our system.
 > Multiple strategies and instruments can be used for backtesting, only limited by machine resources.
 > 
 > **注意**  
-> 可以使用多个策略和工具进行回测，仅受机器资源的限制。
+> 可以使用多个策略和Instrument进行回测，仅受机器资源的限制。
 
 Firstly, initialize a strategy configuration, then use this to initialize a strategy which we can add to the engine:
 首先，初始化一个策略配置，然后使用它来初始化一个策略，我们可以将其添加到引擎中：
