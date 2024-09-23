@@ -88,9 +88,9 @@ def from_dbn_file(self, path: PathLike[str] | str, instrument_id: InstrumentId |
         given Nautilus identifier. This option should only be used if the instrument
         ID is definitely know (for instance if all records in a file are guarantted
         to be for the same instrument).
-        # 数据的 Nautilus 工具 ID。这是一个用于优化性能的参数，因为所有记录的符号都将被
-        # 给定的 Nautilus 标识符覆盖。仅当工具 ID 确定已知时才应使用此选项（例如，如果文件中
-        # 的所有记录都保证用于同一工具）。
+        # 数据的 Nautilus Instrument ID。这是一个用于优化性能的参数，因为所有记录的符号都将被
+        # 给定的 Nautilus 标识符覆盖。仅当Instrument ID确定已知时才应使用此选项（例如，如果文件中
+        # 的所有记录都保证用于同一Instrument）。
     as_legacy_cython : bool, True
         If data should be converted to ‘legacy Cython’ objects. You would typically
         only set this False if passing the objects directly to a data catalog for
@@ -139,9 +139,9 @@ class DatabentoDataClientConfig(LiveDataClientConfig)
 > *   `api_key` (`str`, optional): The Databento API secret key. If `None` then will source the `DATABENTO_API_KEY` environment variable.  `api_key` (`str`，可选）：Databento API 密钥。如果为 `None`，则将获取 `DATABENTO_API_KEY` 环境变量。
 > *   `http_gateway` (`str`, optional): The historical HTTP client gateway override.  `http_gateway` (`str`，可选）：历史 HTTP 客户端网关覆盖。
 > *   `live_gateway` (`str`, optional): The live client gateway override.  `live_gateway` (`str`，可选）：实时客户端网关覆盖。
-> *   `parent_symbols` (`dict[*str, set[*str]]`, optional): The Databento parent symbols to subscribe to instrument definitions for on start. This is a map of Databento dataset keys -&gt; to a sequence of the parent symbols, e.g. `{'GLBX.MDP3', ['ES.FUT', 'ES.OPT']}` (for all E-mini S&P 500 futures and options products).  `parent_symbols` (`dict[*str, set[*str]]`，可选）：启动时订阅工具定义的 Databento 父符号。这是 Databento 数据集键 -&gt; 到父符号序列的映射，例如 `{'GLBX.MDP3', ['ES.FUT', 'ES.OPT']}`（适用于所有 E-mini S&P 500 期货和期权产品）。
-> *   `instrument_ids` (`list[InstrumentId]`, optional): The instrument IDs to request instrument definitions for on start.  `instrument_ids` (`list[InstrumentId]`，可选）：启动时请求工具定义的工具 ID。
-> *   `timeout_initial_load` (`float`, default `10.0`): The timeout (seconds) to wait for instruments to load (concurrently per dataset).  `timeout_initial_load` (`float`，默认值 `10.0`)：等待工具加载的超时时间（以秒为单位）（每个数据集并发）。
+> *   `parent_symbols` (`dict[*str, set[*str]]`, optional): The Databento parent symbols to subscribe to instrument definitions for on start. This is a map of Databento dataset keys -&gt; to a sequence of the parent symbols, e.g. `{'GLBX.MDP3', ['ES.FUT', 'ES.OPT']}` (for all E-mini S&P 500 futures and options products).  `parent_symbols` (`dict[*str, set[*str]]`，可选）：启动时订阅Instrument定义的 Databento 父符号。这是 Databento 数据集键 -&gt; 到父符号序列的映射，例如 `{'GLBX.MDP3', ['ES.FUT', 'ES.OPT']}`（适用于所有 E-mini S&P 500 期货和期权产品）。
+> *   `instrument_ids` (`list[InstrumentId]`, optional): The instrument IDs to request instrument definitions for on start.  `instrument_ids` (`list[InstrumentId]`，可选）：启动时请求Instrument定义的Instrument ID。
+> *   `timeout_initial_load` (`float`, default `10.0`): The timeout (seconds) to wait for instruments to load (concurrently per dataset).  `timeout_initial_load` (`float`，默认值 `10.0`)：等待Instrument加载的超时时间（以秒为单位）（每个数据集并发）。
 > *   `mbo_subscriptions_delay` (`float`, default `3.0`): The timeout (seconds) to wait for MBO/L3 subscriptions (concurrently per dataset). After the timeout the MBO order book feed will start and replay messages from the start of the week which encompasses the initial snapshot and then all deltas.  `mbo_subscriptions_delay` (`float`，默认值 `3.0`)：等待 MBO/L3 订阅的超时时间（以秒为单位）（每个数据集并发）。超时后，MBO 订单簿馈送将启动并从包含初始快照和所有增量的星期一开始重放消息。
 
 ```python
@@ -381,9 +381,9 @@ class DatabentoDataClientConfig(LiveDataClientConfig)
 > *   `api_key` (`str`, optional): The Databento API secret key. If `None` then will source the `DATABENTO_API_KEY` environment variable.  `api_key` (`str`，可选）：Databento API 密钥。如果为 `None`，则将获取 `DATABENTO_API_KEY` 环境变量。
 > *   `http_gateway` (`str`, optional): The historical HTTP client gateway override.  `http_gateway` (`str`，可选）：历史 HTTP 客户端网关覆盖。
 > *   `live_gateway` (`str`, optional): The live client gateway override.  `live_gateway` (`str`，可选）：实时客户端网关覆盖。
-> *   `parent_symbols` (`dict[*str, set[*str]]`, optional): The Databento parent symbols to subscribe to instrument definitions for on start. This is a map of Databento dataset keys -&gt; to a sequence of the parent symbols, e.g. `{'GLBX.MDP3', ['ES.FUT', 'ES.OPT']}` (for all E-mini S&P 500 futures and options products).  `parent_symbols` (`dict[*str, set[*str]]`，可选）：启动时订阅工具定义的 Databento 父符号。这是 Databento 数据集键 -&gt; 到父符号序列的映射，例如 `{'GLBX.MDP3', ['ES.FUT', 'ES.OPT']}`（适用于所有 E-mini S&P 500 期货和期权产品）。
-> *   `instrument_ids` (`list[InstrumentId]`, optional): The instrument IDs to request instrument definitions for on start.  `instrument_ids` (`list[InstrumentId]`，可选）：启动时请求工具定义的工具 ID。
-> *   `timeout_initial_load` (`float`, default `10.0`): The timeout (seconds) to wait for instruments to load (concurrently per dataset).  `timeout_initial_load` (`float`，默认值 `10.0`)：等待工具加载的超时时间（以秒为单位）（每个数据集并发）。
+> *   `parent_symbols` (`dict[*str, set[*str]]`, optional): The Databento parent symbols to subscribe to instrument definitions for on start. This is a map of Databento dataset keys -&gt; to a sequence of the parent symbols, e.g. `{'GLBX.MDP3', ['ES.FUT', 'ES.OPT']}` (for all E-mini S&P 500 futures and options products).  `parent_symbols` (`dict[*str, set[*str]]`，可选）：启动时订阅Instrument定义的 Databento 父符号。这是 Databento 数据集键 -&gt; 到父符号序列的映射，例如 `{'GLBX.MDP3', ['ES.FUT', 'ES.OPT']}`（适用于所有 E-mini S&P 500 期货和期权产品）。
+> *   `instrument_ids` (`list[InstrumentId]`, optional): The instrument IDs to request instrument definitions for on start.  `instrument_ids` (`list[InstrumentId]`，可选）：启动时请求Instrument定义的Instrument ID。
+> *   `timeout_initial_load` (`float`, default `10.0`): The timeout (seconds) to wait for instruments to load (concurrently per dataset).  `timeout_initial_load` (`float`，默认值 `10.0`)：等待Instrument加载的超时时间（以秒为单位）（每个数据集并发）。
 > *   `mbo_subscriptions_delay` (`float`, default `3.0`): The timeout (seconds) to wait for MBO/L3 subscriptions (concurrently per dataset). After the timeout the MBO order book feed will start and replay messages from the start of the week which encompasses the initial snapshot and then all deltas.  `mbo_subscriptions_delay` (`float`，默认值 `3.0`)：等待 MBO/L3 订阅的超时时间（以秒为单位）（每个数据集并发）。超时后，MBO 订单簿馈送将启动并从包含初始快照和所有增量的星期一开始重放消息。
 
 ```python
@@ -530,10 +530,10 @@ def get_cached_databento_instrument_provider(http_client: DatabentoHistoricalCli
     ----------
     http_client : nautilus_pyo3.DatabentoHistoricalClient
         The client for the instrument provider.
-        # 工具提供程序的客户端。
+        # Instrument提供程序的客户端。
     clock : LiveClock
         The clock for the instrument provider.
-        # 工具提供程序的时钟。
+        # Instrument提供程序的时钟。
     live_api_key : str, optional
         The specific API secret key for Databento live clients. If not provided then will use the historical HTTP client API key.
         # Databento 实时客户端的特定 API 密钥。如果未提供，则将使用历史 HTTP 客户端 API 密钥。
@@ -545,7 +545,7 @@ def get_cached_databento_instrument_provider(http_client: DatabentoHistoricalCli
         # 提供程序的加载器。
     config : InstrumentProviderConfig
         The configuration for the instrument provider.
-        # 工具提供程序的配置。
+        # Instrument提供程序的配置。
 
     Returns
     -------
@@ -787,9 +787,9 @@ def from_dbn_file(self, path: PathLike[str] | str, instrument_id: InstrumentId |
         given Nautilus identifier. This option should only be used if the instrument
         ID is definitely know (for instance if all records in a file are guarantted
         to be for the same instrument).
-        # 数据的 Nautilus 工具 ID。这是一个用于优化性能的参数，因为所有记录的符号都将被
-        # 给定的 Nautilus 标识符覆盖。仅当工具 ID 确定已知时才应使用此选项（例如，如果文件中
-        # 的所有记录都保证用于同一工具）。
+        # 数据的 Nautilus Instrument ID。这是一个用于优化性能的参数，因为所有记录的符号都将被
+        # 给定的 Nautilus 标识符覆盖。仅当Instrument ID 确定已知时才应使用此选项（例如，如果文件中
+        # 的所有记录都保证用于同一Instrument）。
     as_legacy_cython : bool, True
         If data should be converted to ‘legacy Cython’ objects. You would typically
         only set this False if passing the objects directly to a data catalog for
@@ -825,7 +825,7 @@ def from_dbn_file(self, path: PathLike[str] | str, instrument_id: InstrumentId |
 
 ## Providers 提供程序
 
-### class DatabentoInstrumentProvider Databento 工具提供程序
+### class DatabentoInstrumentProvider Databento Instrument提供程序
 
 ```python
 class DatabentoInstrumentProvider(InstrumentProvider)
@@ -848,7 +848,7 @@ class DatabentoInstrumentProvider(InstrumentProvider)
 async def load_all_async(self, filters: dict | None = None) -> None:
     """
     Load the latest instruments into the provider asynchronously, optionally applying the given filters.
-    # 异步加载最新的工具到提供程序中，可选地应用给定的过滤器。
+    # 异步加载最新的Instrument到提供程序中，可选地应用给定的过滤器。
 
     """
     ...
@@ -865,10 +865,10 @@ async def load_ids_async(self, instrument_ids: list[InstrumentId], filters: dict
     ----------
     instrument_ids : list[InstrumentId]
         The instrument IDs to load.
-        # 要加载的工具 ID。
+        # 要加载的Instrument ID。
     filters : dict, optional
         The optional filters for the instrument definition request.
-        # 工具定义请求的可选过滤器。
+        # Instrument定义请求的可选过滤器。
 
     Raises
     ------
@@ -894,10 +894,10 @@ async def load_async(self, instrument_id: InstrumentId, filters: dict | None = N
     ----------
     instrument_id : InstrumentId
         The instrument ID to load.
-        # 要加载的工具 ID。
+        # 要加载的Instrument ID。
     filters : dict, optional
         The optional filters for the instrument definition request.
-        # 工具定义请求的可选过滤器。
+        # Instrument定义请求的可选过滤器。
 
     Warnings
     --------
@@ -916,7 +916,7 @@ async def get_range(self, instrument_ids: list[InstrumentId], start: Timestamp |
     ----------
     instrument_ids : list[InstrumentId]
         The instrument IDs for the request.
-        # 请求的工具 ID。
+        # 请求的Instrument ID。
     start : pd.Timestamp or date or str or int
         The start datetime of the request time range (inclusive). Assumes UTC as timezone
         unless passed a tz-aware object. If an integer is passed, then this represents
@@ -933,7 +933,7 @@ async def get_range(self, instrument_ids: list[InstrumentId], start: Timestamp |
         # 默认为与开始相同的值。
     filters : dict, optional
         The optional filters for the instrument definition request.
-        # 工具定义请求的可选过滤器。
+        # Instrument定义请求的可选过滤器。
 
     Warnings
     --------
@@ -951,7 +951,7 @@ def add(self, instrument: Instrument) -> None:
     ----------
     instrument : Instrument
         The instrument to add.
-        # 要添加的工具。
+        # 要添加的Instrument。
 
     """
     ...
@@ -964,7 +964,7 @@ def add_bulk(self, instruments: list[Instrument]) -> None:
     ----------
     instruments : list[Instrument]
         The instruments to add.
-        # 要添加的工具。
+        # 要添加的Instrument。
 
     """
     ...
@@ -1035,7 +1035,7 @@ def find(self, instrument_id: InstrumentId) -> Instrument | None:
     ----------
     instrument_id : InstrumentId
         The ID for the instrument
-        # 工具的 ID
+        # Instrument的 ID
 
     Returns
     -------
@@ -1086,10 +1086,10 @@ def load(self, instrument_id: InstrumentId, filters: dict | None = None) -> None
     ----------
     instrument_id : InstrumentId
         The instrument ID to load.
-        # 要加载的工具 ID。
+        # 要加载的Instrument ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易平台的工具加载过滤器。
+        # 要应用的特定于交易平台的Instrument加载过滤器。
 
     """
     ...
@@ -1102,7 +1102,7 @@ def load_all(self, filters: dict | None = None) -> None:
     ----------
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易平台的工具加载过滤器。
+        # 要应用的特定于交易平台的Instrument加载过滤器。
 
     """
     ...
@@ -1115,10 +1115,10 @@ def load_ids(self, instrument_ids: list[InstrumentId], filters: dict | None = No
     ----------
     instrument_ids : list[InstrumentId]
         The instrument IDs to load.
-        # 要加载的工具 ID。
+        # 要加载的Instrument ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易平台的工具加载过滤器。
+        # 要应用的特定于交易平台的Instrument加载过滤器。
 
     """
     ...
@@ -1147,7 +1147,7 @@ class DatabentoDataClient(LiveMarketDataClient)
 > *   `msgbus` (`MessageBus`): The message bus for the client.  `msgbus` (`MessageBus`)：客户端的消息总线。
 > *   `cache` (`Cache`): The cache for the client.  `cache` (`Cache`)：客户端的缓存。
 > *   `clock` (`LiveClock`): The clock for the client.  `clock` (`LiveClock`)：客户端的时钟。
-> *   `instrument_provder` (`DatabentoInstrumentProvider`): The instrument provider for the client.  `instrument_provder` (`DatabentoInstrumentProvider`)：客户端的工具提供程序。
+> *   `instrument_provder` (`DatabentoInstrumentProvider`): The instrument provider for the client.  `instrument_provder` (`DatabentoInstrumentProvider`)：客户端的Instrument提供程序。
 > *   `loader` (`DatabentoDataLoader`, optional): The loader for the client.  `loader` (`DatabentoDataLoader`，可选）：客户端的加载器。
 > *   `config` (`DatabentoDataClientConfig`, optional): The configuration for the client.  `config` (`DatabentoDataClientConfig`，可选）：客户端的配置。
 > *   `name` (`str`, optional): The custom client ID.  `name` (`str`，可选）：自定义客户端 ID。
@@ -1161,7 +1161,7 @@ def subscribe_order_book_deltas(self, instrument_id: InstrumentId, book_type: Bo
     ----------
     instrument_id : InstrumentId
         The order book instrument to subscribe to.
-        # 要订阅的订单簿工具。
+        # 要订阅的订单簿Instrument。
     book_type : BookType {L1_MBP, L2_MBP, L3_MBO}
         The order book type.
         # 订单簿类型。
@@ -1447,7 +1447,7 @@ def request_instrument(self, instrument_id: InstrumentId, correlation_id: UUID4,
     ----------
     instrument_id : InstrumentId
         The instrument ID for the request.
-        # 请求的工具 ID。
+        # 请求的Instrument ID。
     correlation_id : UUID4
         The correlation ID for the request.
         # 请求的相关性 ID。
@@ -1493,7 +1493,7 @@ def request_order_book_snapshot(self, instrument_id: InstrumentId, limit: int, c
     ----------
     instrument_id : InstrumentId
         The instrument ID for the order book snapshot request.
-        # 订单簿快照请求的工具 ID。
+        # 订单簿快照请求的Instrument ID。
     limit : int
         The limit on the depth of the order book snapshot.
         # 订单簿快照的深度限制。
@@ -1512,7 +1512,7 @@ def request_quote_ticks(self, instrument_id: InstrumentId, limit: int, correlati
     ----------
     instrument_id : InstrumentId
         The tick instrument ID for the request.
-        # 请求的报价工具 ID。
+        # 请求的报价Instrument ID。
     limit : int
         The limit for the number of returned ticks.
         # 返回的报价数量限制。
@@ -1538,7 +1538,7 @@ def request_trade_ticks(self, instrument_id: InstrumentId, limit: int, correlati
     ----------
     instrument_id : InstrumentId
         The tick instrument ID for the request.
-        # 请求的交易工具 ID。
+        # 请求的交易Instrument ID。
     limit : int
         The limit for the number of returned ticks.
         # 返回的交易数量限制。
@@ -1682,7 +1682,7 @@ def subscribe_bars(self, bar_type: BarType) -> void:
 def subscribe_instrument(self, instrument_id: InstrumentId) -> void:
     """
     Subscribe to the Instrument with the given instrument ID.
-    # 订阅具有给定工具 ID 的工具。
+    # 订阅具有给定Instrument ID 的Instrument。
 
     """
     ...
@@ -1695,7 +1695,7 @@ def subscribe_instrument_close(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to subscribe to.
-        # 要订阅的报价工具。
+        # 要订阅的报价Instrument。
 
     """
     ...
@@ -1708,7 +1708,7 @@ def subscribe_instrument_status(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to subscribe to.
-        # 要订阅的报价工具。
+        # 要订阅的报价Instrument。
 
     """
     ...
@@ -1716,7 +1716,7 @@ def subscribe_instrument_status(self, instrument_id: InstrumentId) -> void:
 def subscribe_instruments(self) -> void:
     """
     Subscribe to all Instrument data.
-    # 订阅所有工具数据。
+    # 订阅所有Instrument数据。
 
     """
     ...
@@ -1729,7 +1729,7 @@ def subscribe_order_book_snapshots(self, instrument_id: InstrumentId, book_type:
     ----------
     instrument_id : InstrumentId
         The order book instrument to subscribe to.
-        # 要订阅的订单簿工具。
+        # 要订阅的订单簿Instrument。
     book_type : BookType {L1_MBP, L2_MBP, L3_MBO}
         The order book level.
         # 订单簿级别。
@@ -1751,7 +1751,7 @@ def subscribe_quote_ticks(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to subscribe to.
-        # 要订阅的报价工具。
+        # 要订阅的报价Instrument。
 
     """
     ...
@@ -1764,7 +1764,7 @@ def subscribe_trade_ticks(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to subscribe to.
-        # 要订阅的交易工具。
+        # 要订阅的交易Instrument。
 
     """
     ...
@@ -1926,7 +1926,7 @@ def unsubscribe_instrument(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The instrument to unsubscribe from.
-        # 要取消订阅的工具。
+        # 要取消订阅的Instrument。
 
     """
     ...
@@ -1939,7 +1939,7 @@ def unsubscribe_instrument_close(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to unsubscribe from.
-        # 要取消订阅的报价工具。
+        # 要取消订阅的报价Instrument。
 
     """
     ...
@@ -1952,7 +1952,7 @@ def unsubscribe_instrument_status(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The instrument status updates to unsubscribe from.
-        # 要取消订阅的工具状态更新。
+        # 要取消订阅的Instrument状态更新。
 
     """
     ...
@@ -1960,7 +1960,7 @@ def unsubscribe_instrument_status(self, instrument_id: InstrumentId) -> void:
 def unsubscribe_instruments(self) -> void:
     """
     Unsubscribe from all Instrument data.
-    # 取消订阅所有工具数据。
+    # 取消订阅所有Instrument数据。
 
     """
     ...
@@ -1973,7 +1973,7 @@ def unsubscribe_order_book_deltas(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The order book instrument to unsubscribe from.
-        # 要取消订阅的订单簿工具。
+        # 要取消订阅的订单簿Instrument。
 
     """
     ...
@@ -1986,7 +1986,7 @@ def unsubscribe_order_book_snapshots(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The order book instrument to unsubscribe from.
-        # 要取消订阅的订单簿工具。
+        # 要取消订阅的订单簿Instrument。
 
     """
     ...
@@ -1999,7 +1999,7 @@ def unsubscribe_quote_ticks(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to unsubscribe from.
-        # 要取消订阅的报价工具。
+        # 要取消订阅的报价Instrument。
 
     """
     ...
@@ -2012,7 +2012,7 @@ def unsubscribe_trade_ticks(self, instrument_id: InstrumentId) -> void:
     ----------
     instrument_id : InstrumentId
         The tick instrument to unsubscribe from.
-        # 要取消订阅的交易工具。
+        # 要取消订阅的交易Instrument。
 
     """
     ...
