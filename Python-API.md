@@ -32,18 +32,3 @@
 > The language out of the box is not without its drawbacks however, especially in the context of implementing large performance-critical systems. Cython has addressed a lot of these issues, offering all the advantages of a statically typed language, embedded into Pythons rich ecosystem of software libraries and developer/user communities.
 >
 > 然而，开箱即用的语言并非没有缺点，特别是在实现大型性能关键型系统的环境中。Cython 解决了其中很多问题，它提供了静态类型语言的所有优点，并嵌入到 Python 丰富的软件库生态系统和开发人员/用户社区中。
-
-Previous
-Interactive Brokers
-Next
-Accounting
-Why Python?
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-Interactive Brokers
-下一篇
-会计
-为什么选择 Python？
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
-
