@@ -544,7 +544,7 @@ class DYDXEnumParser:
     def parse_dydx_kline(self, bar_type: BarType) -> DYDXCandlesResolution:
         """
         Convert a Nautilus bar type to a dYdX candles resolution.
-        # 将 Nautilus 柱状图类型转换为 dYdX K 线分辨率。
+        # 将 Nautilus K线类型转换为 dYdX K 线分辨率。
 
         """
         ...
