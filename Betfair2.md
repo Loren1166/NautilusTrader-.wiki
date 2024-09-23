@@ -159,7 +159,7 @@ def from_raw(instrument_id: InstrumentId, action: BookAction, side: OrderSide, p
     ----------
     instrument_id : InstrumentId
         The trade instrument ID.
-        # 交易工具 ID。
+        # 交易Instrument ID。
     action : BookAction {ADD, UPDATE, DELETE, CLEAR}
         The order book delta action.
         # 订单簿增量操作。
@@ -219,7 +219,7 @@ def instrument_id(self) -> InstrumentId:
     InstrumentId
 
     Return the deltas book instrument ID.
-    # 返回增量的订单簿工具 ID。
+    # 返回增量的订单簿Instrument ID。
 
     Returns
     -------
