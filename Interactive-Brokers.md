@@ -235,7 +235,7 @@ IBContract(secType='CRYPTO', symbol='ETH', exchange='PAXOS', currency='USD')
 
 > Here's an example of retrieving and saving instrument and bar data. A more comprehensive example is available [here](https://github.com/nautechsystems/nautilus_trader/blob/master/examples/backtest/ibkr_bars.py).
 >
-> 以下是检索和保存工具和柱状图数据的示例。[此处](https://github.com/nautechsystems/nautilus_trader/blob/master/examples/backtest/ibkr_bars.py) 提供了更全面的示例。
+> 以下是检索和保存工具和K线数据的示例。[此处](https://github.com/nautechsystems/nautilus_trader/blob/master/examples/backtest/ibkr_bars.py) 提供了更全面的示例。
 
 ```python
 import datetime
@@ -315,11 +315,11 @@ instrument_provider_config = InteractiveBrokersInstrumentProviderConfig(
 
 > `InteractiveBrokersDataClient` interfaces with IB for streaming and retrieving market data. Upon connection, it configures the market data type and loads instruments based on the settings in `InteractiveBrokersInstrumentProviderConfig`. This client can subscribe to and unsubscribe from various market data types, including quote ticks, trade ticks, and bars.
 >
-> `InteractiveBrokersDataClient` 与 IB 交互以流式传输和检索市场数据。连接后，它会配置市场数据类型并根据 `InteractiveBrokersInstrumentProviderConfig` 中的设置加载工具。此客户端可以订阅和取消订阅各种市场数据类型，包括报价、交易和柱状图。
+> `InteractiveBrokersDataClient` 与 IB 交互以流式传输和检索市场数据。连接后，它会配置市场数据类型并根据 `InteractiveBrokersInstrumentProviderConfig` 中的设置加载工具。此客户端可以订阅和取消订阅各种市场数据类型，包括报价、交易和K线。
 
 > Configurable through `InteractiveBrokersDataClientConfig`, it enables adjustments for handling revised bars, trading hours preferences, and market data types (e.g., `IBMarketDataTypeEnum.REALTIME` or `IBMarketDataTypeEnum.DELAYED_FROZEN`).
 >
-> 可以通过 `InteractiveBrokersDataClientConfig` 进行配置，它可以调整修订柱状图的处理、交易时间偏好和市场数据类型（例如 `IBMarketDataTypeEnum.REALTIME` 或 `IBMarketDataTypeEnum.DELAYED_FROZEN`）。
+> 可以通过 `InteractiveBrokersDataClientConfig` 进行配置，它可以调整修订K线的处理、交易时间偏好和市场数据类型（例如 `IBMarketDataTypeEnum.REALTIME` 或 `IBMarketDataTypeEnum.DELAYED_FROZEN`）。
 
 ```python
 from nautilus_trader.adapters.interactive_brokers.config import IBMarketDataTypeEnum
@@ -389,7 +389,7 @@ config_node = TradingNodeConfig(
     exec_clients={"IB": exec_client_config},
     data_engine=LiveDataEngineConfig(
         time_bars_timestamp_on_close=False,  # Use opening time as `ts_event`, as per IB standard 使用开始时间作为 `ts_event`，按照 IB 标准
-        validate_data_sequence=True,         # Discards bars received out of sequence 丢弃乱序接收的柱状图
+        validate_data_sequence=True,         # Discards bars received out of sequence 丢弃乱序接收的K线
     ),
 )
 
