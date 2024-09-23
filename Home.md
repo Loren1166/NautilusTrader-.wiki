@@ -1,5 +1,5 @@
 # NautilusTrader Documentation
-# NautilusTrader 文档
+# NautilusTrader 文档(中文版)
 
 Welcome to the official documentation for NautilusTrader!  
 欢迎来到 NautilusTrader 官方文档！
@@ -133,11 +133,3 @@ Docs
 文档  
 NautilusTrader Docs  
 NautilusTrader 文档
-
-## Next  
-## 下一步  
-[Getting Started](#)  
-入门指南
-
-© 2024 Nautech Systems Pty Ltd. All rights reserved.  
-版权所有 © 2024 Nautech Systems Pty Ltd。
