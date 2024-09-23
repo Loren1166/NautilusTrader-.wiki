@@ -109,12 +109,12 @@ os.mkdir(CATALOG_PATH)
 catalog = ParquetDataCatalog(CATALOG_PATH)
 
 # Write instrument and ticks to catalog
-# 将工具和数据写入目录
+# 将Instrument和数据写入目录
 catalog.write_data([BTCUSDT_BINANCE])
 catalog.write_data(deltas)
 
 # Confirm the instrument was written
-# 确认工具已写入
+# 确认Instrument已写入
 catalog.instruments()
 
 # Explore the available data in the catalog
