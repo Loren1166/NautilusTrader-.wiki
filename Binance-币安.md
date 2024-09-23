@@ -18,7 +18,7 @@ class BinanceDataClientConfig(LiveDataClientConfig)
 
 > Parameters:
 >
-> *   `venue` (`Venue`, default `BINANCE_VENUE`): The venue for the client.  `venue` (`Venue`，默认为 `BINANCE_VENUE`)：客户端的交易场所。
+> *   `venue` (`Venue`, default `BINANCE_VENUE`): The venue for the client.  `venue` (`Venue`，默认为 `BINANCE_VENUE`)：客户端的交易平台。
 > *   `api_key` (`str`, optional): The Binance API public key. If `None` then will source the `BINANCE_API_KEY` or `BINANCE_TESTNET_API_KEY` environment variables.  `api_key` (`str`，可选）：币安 API 公钥。如果为 `None`，则将获取 `BINANCE_API_KEY` 或 `BINANCE_TESTNET_API_KEY` 环境变量。
 > *   `api_secret` (`str`, optional): The Binance API public key. If `None` then will source the `BINANCE_API_SECRET` or `BINANCE_TESTNET_API_SECRET` environment variables.  `api_secret` (`str`，可选）：币安 API 公钥。如果为 `None`，则将获取 `BINANCE_API_SECRET` 或 `BINANCE_TESTNET_API_SECRET` 环境变量。
 > *   `key_type` (`BinanceKeyType`, default 'HMAC'): The private key cryptographic algorithm type.  `key_type` (`BinanceKeyType`，默认为“HMAC”）：私钥加密算法类型。
@@ -153,7 +153,7 @@ class BinanceExecClientConfig(LiveExecClientConfig)
 
 > Parameters:
 >
-> *   `venue` (`Venue`, default `BINANCE_VENUE`): The venue for the client.  `venue` (`Venue`，默认为 `BINANCE_VENUE`)：客户端的交易场所。
+> *   `venue` (`Venue`, default `BINANCE_VENUE`): The venue for the client.  `venue` (`Venue`，默认为 `BINANCE_VENUE`)：客户端的交易平台。
 > *   `api_key` (`str`, optional): The Binance API public key. If `None` then will source the `BINANCE_API_KEY` or `BINANCE_TESTNET_API_KEY` environment variables.  `api_key` (`str`，可选）：币安 API 公钥。如果为 `None`，则将获取 `BINANCE_API_KEY` 或 `BINANCE_TESTNET_API_KEY` 环境变量。
 > *   `api_secret` (`str`, optional): The Binance API public key. If `None` then will source the `BINANCE_API_KEY` or `BINANCE_TESTNET_API_KEY` environment variables.  `api_secret` (`str`，可选）：币安 API 公钥。如果为 `None`，则将获取 `BINANCE_API_KEY` 或 `BINANCE_TESTNET_API_KEY` 环境变量。
 > *   `key_type` (`BinanceKeyType`, default 'HMAC'): The private key cryptographic algorithm type.  `key_type` (`BinanceKeyType`，默认为“HMAC”）：私钥加密算法类型。
@@ -1387,8 +1387,8 @@ class BinanceTicker(Data)
 > *   `quote_volume` (`Decimal`): The quote volume.  `quote_volume` (`Decimal`)：报价交易量。
 > *   `open_time_ms` (`int`): UNIX timestamp (milliseconds) when the ticker opened.  `open_time_ms` (`int`)：行情开始时的 UNIX 时间戳（毫秒）。
 > *   `close_time_ms` (`int`): UNIX timestamp (milliseconds) when the ticker closed.  `close_time_ms` (`int`)：行情结束时的 UNIX 时间戳（毫秒）。
-> *   `first_id` (`int`): The first trade match ID (assigned by the venue) for the ticker.  `first_id` (`int`)：行情的第一个交易匹配 ID（由交易场所分配）。
-> *   `last_id` (`int`): The last trade match ID (assigned by the venue) for the ticker.  `last_id` (`int`)：行情的最后一个交易匹配 ID（由交易场所分配）。
+> *   `first_id` (`int`): The first trade match ID (assigned by the venue) for the ticker.  `first_id` (`int`)：行情的第一个交易匹配 ID（由交易平台分配）。
+> *   `last_id` (`int`): The last trade match ID (assigned by the venue) for the ticker.  `last_id` (`int`)：行情的最后一个交易匹配 ID（由交易平台分配）。
 > *   `count` (`int`): The count of trades over the tickers time range.  `count` (`int`)：行情时间范围内的交易次数。
 > *   `ts_event` (`uint64_t`): UNIX timestamp (nanoseconds) when the ticker event occurred.  `ts_event` (`uint64_t`)：行情事件发生时的 UNIX 时间戳（纳秒）。
 > *   `ts_init` (`uint64_t`): UNIX timestamp (nanoseconds) when the object was initialized.  `ts_init` (`uint64_t`)：对象初始化时的 UNIX 时间戳（纳秒）。
@@ -1812,7 +1812,7 @@ def request_instruments(self, venue: Venue, correlation_id: UUID4, start: dateti
     ----------
     venue : Venue
         The venue for the request.
-        # 请求的交易场所。
+        # 请求的交易平台。
     correlation_id : UUID4
         The correlation ID for the request.
         # 请求的相关性 ID。
@@ -2795,7 +2795,7 @@ async def generate_fill_reports(self, instrument_id: InstrumentId | None = None,
         # 工具 ID 查询过滤器。
     venue_order_id : VenueOrderId, optional
         The venue order ID (assigned by the venue) query filter.
-        # 交易场所订单 ID（由交易场所分配）查询过滤器。
+        # 交易平台订单 ID（由交易平台分配）查询过滤器。
     start : pd.Timestamp, optional
         The start datetime (UTC) query filter.
         # 开始日期时间（UTC）查询过滤器。
@@ -2844,7 +2844,7 @@ def generate_order_accepted(self, strategy_id: StrategyId, instrument_id: Instru
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     ts_event : uint64_t
         UNIX timestamp (nanoseconds) when the order accepted event occurred.
         # 订单接受事件发生时的 UNIX 时间戳（纳秒）。
@@ -2869,7 +2869,7 @@ def generate_order_cancel_rejected(self, strategy_id: StrategyId, instrument_id:
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     reason : str
         The order cancel rejected reason.
         # 订单取消被拒绝的原因。
@@ -2897,7 +2897,7 @@ def generate_order_canceled(self, strategy_id: StrategyId, instrument_id: Instru
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     ts_event : uint64_t
         UNIX timestamp (nanoseconds) when order canceled event occurred.
         # 订单取消事件发生时的 UNIX 时间戳（纳秒）。
@@ -2922,7 +2922,7 @@ def generate_order_expired(self, strategy_id: StrategyId, instrument_id: Instrum
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     ts_event : uint64_t
         UNIX timestamp (nanoseconds) when the order expired event occurred.
         # 订单过期事件发生时的 UNIX 时间戳（纳秒）。
@@ -2947,14 +2947,14 @@ def generate_order_filled(self, strategy_id: StrategyId, instrument_id: Instrume
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     trade_id : TradeId
         The trade ID.
         # 交易 ID。
     venue_position_id : PositionId, optional with no default so None must be passed explicitly
         The venue position ID associated with the order. If the trading venue has assigned a position ID / ticket
         then pass that here, otherwise pass None and the execution engine OMS will handle position ID resolution.
-        # 与订单关联的交易场所头寸 ID。如果交易场所已分配头寸 ID/票证，则在此处传递，
+        # 与订单关联的交易平台头寸 ID。如果交易平台已分配头寸 ID/票证，则在此处传递，
         # 否则传递 None，执行引擎 OMS 将处理头寸 ID 解析。
     order_side : OrderSide {BUY, SELL}
         The execution order side.
@@ -3001,7 +3001,7 @@ def generate_order_modify_rejected(self, strategy_id: StrategyId, instrument_id:
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     reason : str
         The order update rejected reason.
         # 订单更新被拒绝的原因。
@@ -3053,7 +3053,7 @@ async def generate_order_status_report(self, instrument_id: InstrumentId, client
         # 报告的客户端订单 ID。
     venue_order_id : VenueOrderId, optional
         The venue order ID for the report.
-        # 报告的交易场所订单 ID。
+        # 报告的交易平台订单 ID。
 
     Returns
     -------
@@ -3134,7 +3134,7 @@ def generate_order_triggered(self, strategy_id: StrategyId, instrument_id: Instr
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     ts_event : uint64_t
         UNIX timestamp (nanoseconds) when the order triggered event occurred.
         # 订单触发事件发生时的 UNIX 时间戳（纳秒）。
@@ -3159,7 +3159,7 @@ def generate_order_updated(self, strategy_id: StrategyId, instrument_id: Instrum
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     quantity : Quantity
         The orders current quantity.
         # 订单的当前数量。
@@ -3590,7 +3590,7 @@ async def load_ids_async(self, instrument_ids: list[InstrumentId], filters: dict
         # 要加载的工具 ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易场所的工具加载过滤器。
+        # 要应用的特定于交易平台的工具加载过滤器。
 
     Raises
     ------
@@ -3611,7 +3611,7 @@ async def load_async(self, instrument_id: InstrumentId, filters: dict | None = N
         # 要加载的工具 ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易场所的工具加载过滤器。
+        # 要应用的特定于交易平台的工具加载过滤器。
 
     Raises
     ------
@@ -3767,7 +3767,7 @@ def load(self, instrument_id: InstrumentId, filters: dict | None = None) -> None
         # 要加载的工具 ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易场所的工具加载过滤器。
+        # 要应用的特定于交易平台的工具加载过滤器。
 
     """
     ...
@@ -3780,7 +3780,7 @@ def load_all(self, filters: dict | None = None) -> None:
     ----------
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易场所的工具加载过滤器。
+        # 要应用的特定于交易平台的工具加载过滤器。
 
     """
     ...
@@ -3796,7 +3796,7 @@ def load_ids(self, instrument_ids: list[InstrumentId], filters: dict | None = No
         # 要加载的工具 ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易场所的工具加载过滤器。
+        # 要应用的特定于交易平台的工具加载过滤器。
 
     """
     ...
@@ -4241,7 +4241,7 @@ def request_instruments(self, venue: Venue, correlation_id: UUID4, start: dateti
     ----------
     venue : Venue
         The venue for the request.
-        # 请求的交易场所。
+        # 请求的交易平台。
     correlation_id : UUID4
         The correlation ID for the request.
         # 请求的相关性 ID。
@@ -5197,7 +5197,7 @@ async def generate_fill_reports(self, instrument_id: InstrumentId | None = None,
         # 工具 ID 查询过滤器。
     venue_order_id : VenueOrderId, optional
         The venue order ID (assigned by the venue) query filter.
-        # 交易场所订单 ID（由交易场所分配）查询过滤器。
+        # 交易平台订单 ID（由交易平台分配）查询过滤器。
     start : pd.Timestamp, optional
         The start datetime (UTC) query filter.
         # 开始日期时间（UTC）查询过滤器。
@@ -5246,7 +5246,7 @@ def generate_order_accepted(self, strategy_id: StrategyId, instrument_id: Instru
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     ts_event : uint64_t
         UNIX timestamp (nanoseconds) when the order accepted event occurred.
         # 订单接受事件发生时的 UNIX 时间戳（纳秒）。
@@ -5271,7 +5271,7 @@ def generate_order_cancel_rejected(self, strategy_id: StrategyId, instrument_id:
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     reason : str
         The order cancel rejected reason.
         # 订单取消被拒绝的原因。
@@ -5299,7 +5299,7 @@ def generate_order_canceled(self, strategy_id: StrategyId, instrument_id: Instru
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     ts_event : uint64_t
         UNIX timestamp (nanoseconds) when order canceled event occurred.
         # 订单取消事件发生时的 UNIX 时间戳（纳秒）。
@@ -5324,7 +5324,7 @@ def generate_order_expired(self, strategy_id: StrategyId, instrument_id: Instrum
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     ts_event : uint64_t
         UNIX timestamp (nanoseconds) when the order expired event occurred.
         # 订单过期事件发生时的 UNIX 时间戳（纳秒）。
@@ -5349,14 +5349,14 @@ def generate_order_filled(self, strategy_id: StrategyId, instrument_id: Instrume
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     trade_id : TradeId
         The trade ID.
         # 交易 ID。
     venue_position_id : PositionId, optional with no default so None must be passed explicitly
         The venue position ID associated with the order. If the trading venue has assigned a position ID / ticket
         then pass that here, otherwise pass None and the execution engine OMS will handle position ID resolution.
-        # 与订单关联的交易场所头寸 ID。如果交易场所已分配头寸 ID/票证，则在此处传递，
+        # 与订单关联的交易平台头寸 ID。如果交易平台已分配头寸 ID/票证，则在此处传递，
         # 否则传递 None，执行引擎 OMS 将处理头寸 ID 解析。
     order_side : OrderSide {BUY, SELL}
         The execution order side.
@@ -5403,7 +5403,7 @@ def generate_order_modify_rejected(self, strategy_id: StrategyId, instrument_id:
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     reason : str
         The order update rejected reason.
         # 订单更新被拒绝的原因。
@@ -5455,7 +5455,7 @@ async def generate_order_status_report(self, instrument_id: InstrumentId, client
         # 报告的客户端订单 ID。
     venue_order_id : VenueOrderId, optional
         The venue order ID for the report.
-        # 报告的交易场所订单 ID。
+        # 报告的交易平台订单 ID。
 
     Returns
     -------
@@ -5536,7 +5536,7 @@ def generate_order_triggered(self, strategy_id: StrategyId, instrument_id: Instr
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     ts_event : uint64_t
         UNIX timestamp (nanoseconds) when the order triggered event occurred.
         # 订单触发事件发生时的 UNIX 时间戳（纳秒）。
@@ -5561,7 +5561,7 @@ def generate_order_updated(self, strategy_id: StrategyId, instrument_id: Instrum
         # 客户端订单 ID。
     venue_order_id : VenueOrderId
         The venue order ID (assigned by the venue).
-        # 交易场所订单 ID（由交易场所分配）。
+        # 交易平台订单 ID（由交易平台分配）。
     quantity : Quantity
         The orders current quantity.
         # 订单的当前数量。
@@ -5995,7 +5995,7 @@ async def load_ids_async(self, instrument_ids: list[InstrumentId], filters: dict
         # 要加载的工具 ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易场所的工具加载过滤器。
+        # 要应用的特定于交易平台的工具加载过滤器。
 
     Raises
     ------
@@ -6016,7 +6016,7 @@ async def load_async(self, instrument_id: InstrumentId, filters: dict | None = N
         # 要加载的工具 ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易场所的工具加载过滤器。
+        # 要应用的特定于交易平台的工具加载过滤器。
 
     Raises
     ------
@@ -6172,7 +6172,7 @@ def load(self, instrument_id: InstrumentId, filters: dict | None = None) -> None
         # 要加载的工具 ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易场所的工具加载过滤器。
+        # 要应用的特定于交易平台的工具加载过滤器。
 
     """
     ...
@@ -6185,7 +6185,7 @@ def load_all(self, filters: dict | None = None) -> None:
     ----------
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易场所的工具加载过滤器。
+        # 要应用的特定于交易平台的工具加载过滤器。
 
     """
     ...
@@ -6201,7 +6201,7 @@ def load_ids(self, instrument_ids: list[InstrumentId], filters: dict | None = No
         # 要加载的工具 ID。
     filters : frozendict[*str, Any] or dict[*str, Any], optional
         The venue specific instrument loading filters to apply.
-        # 要应用的特定于交易场所的工具加载过滤器。
+        # 要应用的特定于交易平台的工具加载过滤器。
 
     """
     ...
