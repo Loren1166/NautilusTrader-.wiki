@@ -585,14 +585,3 @@ def is_signal(cls, name: str = "") -> bool:
 ## Providers 提供程序
 
 ## Sockets 套接字
-
-Previous
-Adapters
-Next
-Binance
-
-上一篇
-适配器
-下一篇
-币安
-
