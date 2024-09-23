@@ -62,7 +62,7 @@
 > **设置：**
 
 > *   `filter_unclaimed_external_orders`: (default `False`) Filters out unclaimed external orders, which can help prevent irrelevant external orders from impacting the strategy.  `filter_unclaimed_external_orders`：（默认值 `False`）过滤掉未声明的外部订单，这有助于防止不相关的外部订单影响策略。
-> *   `filter_position_reports`: (default `False`) Filters out position status reports, which is useful in scenarios where multiple nodes are trading the same instruments on the same account, thus avoiding conflicting position data.  `filter_position_reports`：（默认值 `False`）过滤掉头寸状态报告，这在多个节点在同一账户上交易相同工具的情况下很有用，从而避免头寸数据冲突。
+> *   `filter_position_reports`: (default `False`) Filters out position status reports, which is useful in scenarios where multiple nodes are trading the same instruments on the same account, thus avoiding conflicting position data.  `filter_position_reports`：（默认值 `False`）过滤掉头寸状态报告，这在多个节点在同一账户上交易相同Instrument的情况下很有用，从而避免头寸数据冲突。
 
 #### In-flight order checks 进行中订单检查
 
@@ -130,13 +130,13 @@
 
 > **Purpose:** Enables the strategy to claim external orders based on specified instrument IDs, ensuring that relevant external orders are associated with the correct strategy.
 >
-> **目的：** 使策略能够根据指定的工具 ID 声明外部订单，从而确保将相关的外部订单与正确的策略相关联。
+> **目的：** 使策略能够根据指定的Instrument ID 声明外部订单，从而确保将相关的外部订单与正确的策略相关联。
 
 > **Settings:**
 >
 > **设置：**
 
-> *   `external_order_claims`: Lists instrument IDs for external orders that the strategy should claim, helping to manage and track these orders accurately.  `external_order_claims`：列出策略应声明的外部订单的工具 ID，有助于准确管理和跟踪这些订单。
+> *   `external_order_claims`: Lists instrument IDs for external orders that the strategy should claim, helping to manage and track these orders accurately.  `external_order_claims`：列出策略应声明的外部订单的Instrument ID，有助于准确管理和跟踪这些订单。
 
 #### Contingent order management 附带订单管理
 
