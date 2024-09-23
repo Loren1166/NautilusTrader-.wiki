@@ -137,13 +137,13 @@ query_order(...)
 
 > When configuring a backtest, you can specify the `oms_type` for the venue. To enhance backtest accuracy, it is recommended to match this with the actual OMS type used by the venue in practice.
 >
-> 配置回溯测试时，您可以为交易场所指定 `oms_type`。为了提高回溯测试的准确性，建议将其与交易场所实际使用的 OMS 类型相匹配。
+> 配置回测时，您可以为交易场所指定 `oms_type`。为了提高回测的准确性，建议将其与交易场所实际使用的 OMS 类型相匹配。
 
 ## Risk engine 风险引擎
 
 > The RiskEngine is a core component of every Nautilus system, including backtest, sandbox, and live environments. Every order command and event passes through the RiskEngine unless specifically bypassed in the `RiskEngineConfig`.
 >
-> RiskEngine 是每个 Nautilus 系统的核心组件，包括回溯测试、沙盒和实时环境。除非在 `RiskEngineConfig` 中明确绕过，否则每个订单命令和事件都会经过 RiskEngine。
+> RiskEngine 是每个 Nautilus 系统的核心组件，包括回测、沙盒和实时环境。除非在 `RiskEngineConfig` 中明确绕过，否则每个订单命令和事件都会经过 RiskEngine。
 
 > The RiskEngine includes several built-in pre-trade risk checks, including:
 >
@@ -452,43 +452,3 @@ def orders_for_exec_spawn(self, exec_spawn_id: ClientOrderId) -> list[Order]:
 > If you encounter reconciliation issues, drop any cached state or ensure the account is flat at system shutdown and startup.
 >
 > 如果您遇到对账问题，请删除任何缓存状态，或确保在系统关闭和启动时账户为平仓状态。
-
-Previous
-Orders
-Next
-Data
-Execution flow
-Order Management System (OMS)
-OMS configuration
-Risk engine
-Trading state
-Execution algorithms
-TWAP (Time-Weighted Average Price)
-Writing execution algorithms
-Spawned orders
-Managing execution algorithm orders
-Execution reconciliation
-Reconciliation configuration
-Reconciliation procedure
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-订单
-下一篇
-数据
-执行流程
-订单管理系统 (OMS)
-OMS 配置
-风险引擎
-交易状态
-执行算法
-TWAP（时间加权平均价格）
-编写执行算法
-生成的订单
-管理执行算法订单
-执行对账
-对账配置
-对账程序
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
-
-
