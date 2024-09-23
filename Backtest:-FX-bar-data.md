@@ -121,15 +121,15 @@ engine.add_venue(
 )
 ```
 
-## Add instruments and data 添加工具和数据
+## Add instruments and data 添加Instrument和数据
 
 > Now we can add instruments and data. For this backtest we'll pre-process bid and ask side bar data into quote ticks using a `QuoteTickDataWrangler`.
 >
-> 现在我们可以添加工具和数据了。对于此回测，我们将使用 `QuoteTickDataWrangler` 将买卖双方K线数据预处理为报价。
+> 现在我们可以添加Instrument和数据了。对于此回测，我们将使用 `QuoteTickDataWrangler` 将买卖双方K线数据预处理为报价。
 
 ```python
 # Add instruments
-# 添加工具
+# 添加Instrument
 USDJPY_SIM = TestInstrumentProvider.default_fx_ccy("USD/JPY", SIM)
 engine.add_instrument(USDJPY_SIM)
 
