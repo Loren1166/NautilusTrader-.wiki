@@ -91,7 +91,7 @@ class Cache(CacheFacade):
         返回与给定客户端 ID 匹配的账户（如果找到）。
 
         Parameters: venue (Venue) – The venue for the account.
-        参数：venue (Venue) - 账户的场所。
+        参数：venue (Venue) - 账户的平台。
 
         Return type: Account or None
         """
@@ -101,10 +101,10 @@ class Cache(CacheFacade):
         """
         Return the account ID for the given venue (if found).
 
-        返回给定场所的账户 ID（如果找到）。
+        返回给定平台的账户 ID（如果找到）。
 
         Parameters: venue (Venue) – The venue for the account ID.
-        参数：venue (Venue) - 账户 ID 的场所。
+        参数：venue (Venue) - 账户 ID 的平台。
 
         Return type: AccountId or None
         """
@@ -279,7 +279,7 @@ class Cache(CacheFacade):
             position_id (PositionId) – The position ID to index.
             position_id (PositionId) - 要建立索引的持仓 ID。
             venue (Venue) – The venue ID to index with the position ID.
-            venue (Venue) - 用于与持仓 ID 建立索引的场所 ID。
+            venue (Venue) - 用于与持仓 ID 建立索引的平台 ID。
             client_order_id (ClientOrderId) – The client order ID to index with the position ID.
             client_order_id (ClientOrderId) - 用于与持仓 ID 建立索引的客户端订单 ID。
             strategy_id (StrategyId) – The strategy ID to index with the position ID.
@@ -346,16 +346,16 @@ class Cache(CacheFacade):
         """
         Index the given client order ID with the given venue order ID.
 
-        使用给定的场所订单 ID 为给定的客户端订单 ID 建立索引。
+        使用给定的平台订单 ID 为给定的客户端订单 ID 建立索引。
 
         Parameters:
         参数：
             client_order_id (ClientOrderId) – The client order ID to index.
             client_order_id (ClientOrderId) - 要建立索引的客户端订单 ID。
             venue_order_id (VenueOrderId) – The venue order ID to index.
-            venue_order_id (VenueOrderId) - 要建立索引的场所订单 ID。
+            venue_order_id (VenueOrderId) - 要建立索引的平台订单 ID。
             overwrite (bool , default False) – If the venue order ID will ‘overwrite’ any existing indexing and replace it in the cache. This is currently used for updated orders where the venue order ID may change.
-            overwrite (bool，默认 False) - 场所订单 ID 是否将“覆盖”任何现有索引并替换缓存中的索引。这当前用于更新的订单，其中场所订单 ID 可能会更改。
+            overwrite (bool，默认 False) - 平台订单 ID 是否将“覆盖”任何现有索引并替换缓存中的索引。这当前用于更新的订单，其中平台订单 ID 可能会更改。
         Raises: ValueError – If overwrite is False and the client_order_id is already indexed with a different venue_order_id.
         引发：ValueError - 如果 overwrite 为 False 并且 client_order_id 已使用不同的 venue_order_id 建立索引。
         """
@@ -569,10 +569,10 @@ class Cache(CacheFacade):
         """
         Return the client order ID matching the given venue order ID (if found).
 
-        返回与给定场所订单 ID 匹配的客户端订单 ID（如果找到）。
+        返回与给定平台订单 ID 匹配的客户端订单 ID（如果找到）。
 
         Parameters: venue_order_id (VenueOrderId) – The venue assigned order ID.
-        参数：venue_order_id (VenueOrderId) - 场所分配的订单 ID。
+        参数：venue_order_id (VenueOrderId) - 平台分配的订单 ID。
         Return type: ClientOrderId or None
         """
         ...
@@ -586,7 +586,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -604,7 +604,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -622,7 +622,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -640,7 +640,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -658,7 +658,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -807,7 +807,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue) – The venue for the exchange rate.
-            venue (Venue) - 汇率的场所。
+            venue (Venue) - 汇率的平台。
             from_currency (Currency) – The currency to convert from.
             from_currency (Currency) - 要转换的货币。
             to_currency (Currency) – The currency to convert to.
@@ -899,7 +899,7 @@ class Cache(CacheFacade):
         返回缓存持有的所有金融工具 ID。
 
         Parameters: venue (Venue , optional) – The venue filter for the query.
-        参数：venue (Venue，可选) - 查询的场所过滤器。
+        参数：venue (Venue，可选) - 查询的平台过滤器。
         Return type: list[InstrumentId]
         """
         ...
@@ -911,7 +911,7 @@ class Cache(CacheFacade):
         返回缓存持有的所有金融工具。
 
         Parameters: venue (Venue , optional) – The venue filter for the query.
-        参数：venue (Venue，可选) - 查询的场所过滤器。
+        参数：venue (Venue，可选) - 查询的平台过滤器。
         Return type: list[Instrument]
         """
         ...
@@ -1178,7 +1178,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1202,7 +1202,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1222,7 +1222,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1246,7 +1246,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1266,7 +1266,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1288,7 +1288,7 @@ class Cache(CacheFacade):
             exec_algorithm_id (ExecAlgorithmId) – The execution algorithm ID.
             exec_algorithm_id (ExecAlgorithmId) - 执行算法 ID。
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1340,7 +1340,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1360,7 +1360,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1384,7 +1384,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1404,7 +1404,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1424,7 +1424,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1456,7 +1456,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1510,7 +1510,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1528,7 +1528,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1562,7 +1562,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1586,7 +1586,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1604,7 +1604,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1626,7 +1626,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1646,7 +1646,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -1666,7 +1666,7 @@ class Cache(CacheFacade):
         Parameters:
         参数：
             venue (Venue , optional) – The venue ID query filter.
-            venue (Venue，可选) - 场所 ID 查询过滤器。
+            venue (Venue，可选) - 平台 ID 查询过滤器。
             instrument_id (InstrumentId , optional) – The instrument ID query filter.
             instrument_id (InstrumentId，可选) - 金融工具 ID 查询过滤器。
             strategy_id (StrategyId , optional) – The strategy ID query filter.
@@ -2192,7 +2192,7 @@ class CacheDatabaseAdapter(CacheDatabaseFacade):
             client_order_id (ClientOrderId) – The client order ID to index.
             client_order_id (ClientOrderId) - 要建立索引的客户端订单 ID。
             venue_order_id (VenueOrderId) – The venue order ID to index.
-            venue_order_id (VenueOrderId) - 要建立索引的场所订单 ID。
+            venue_order_id (VenueOrderId) - 要建立索引的平台订单 ID。
         """
         ...
 
