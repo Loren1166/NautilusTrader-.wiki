@@ -27,11 +27,11 @@ The platform is also universal and asset class agnostic - with any REST, WebSock
 - **Advanced**: Time in force IOC, FOK, GTD, AT_THE_OPEN, AT_THE_CLOSE, advanced order types and conditional triggers. Execution instructions post-only, reduce-only, and icebergs. Contingency order lists including OCO, OTO
 - **高级**：时间有效性 IOC、FOK、GTD、开盘价、收盘价，先进的订单类型和条件触发器。执行指令为仅发布、仅减少和冰山单。应急订单列表，包括 OCO、OTO
 - **Backtesting**: Run with multiple venues, instruments and strategies simultaneously using historical quote tick, trade tick, bar, order book and custom data with nanosecond resolution
-- **回测**：使用历史报价 tick、交易 tick、K线、订单簿和自定义数据以纳秒级分辨率同时运行多个场所、工具和策略
+- **回测**：使用历史报价 tick、交易 tick、K线、订单簿和自定义数据以纳秒级分辨率同时运行多个平台、工具和策略
 - **Live**: Use identical strategy implementations between backtesting and live deployments
 - **实盘**：在回测和实时部署之间使用相同的策略实现
 - **Multi-venue**: Multiple venue capabilities facilitate market making and statistical arbitrage strategies
-- **多场所**：多场所能力有助于市场制作和统计套利策略
+- **多平台**：多平台能力有助于市场制作和统计套利策略
 - **AI Training**: Backtest engine fast enough to be used to train AI trading agents (RL/ES)
 - **AI 训练**：回测引擎足够快速，可以用于训练 AI 交易代理（强化学习/演示学习）
 
@@ -75,7 +75,7 @@ There are three main use cases for this software package:
 2. **Testing trading systems with real-time data and simulated execution (sandbox)**
    2. 使用实时数据和模拟执行测试交易系统（沙盒）
 3. **Deploying trading systems with real-time data and executing on venues with real (or paper) accounts (live)**
-   3. 使用实时数据和在场所上用真实（或模拟）账户执行的交易系统部署（实盘）
+   3. 使用实时数据和在平台上用真实（或模拟）账户执行的交易系统部署（实盘）
 
 The project’s codebase provides a framework for implementing the software layer of systems that achieve the above. You will find the default backtest and live system implementations in their respectively named subpackages. A sandbox environment can be built using the sandbox adapter.
 该项目的代码库提供了一个框架，用于实现达到上述目标的系统软件层。您将在其各自命名的子包中找到默认的回测和实时系统实现。可以使用沙盒适配器构建沙盒环境。
@@ -193,7 +193,7 @@ The following account types are available for both live and backtest environment
 ## 订单类型
 
 The following order types are available (when possible on a venue):
-以下订单类型可用（在场所可行时）：
+以下订单类型可用（在平台可行时）：
 
 - **MARKET**
 - **限价单**
