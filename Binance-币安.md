@@ -4950,3 +4950,1271 @@ class BinanceSpotEnumParser(BinanceEnumParser):
         ...
 ```
 
+## Execution 执行
+
+### class BinanceSpotExecutionClient 币安现货执行客户端
+
+```python
+class BinanceSpotExecutionClient(BinanceCommonExecutionClient)
+```
+
+> Provides an execution client for the Binance Spot/Margin exchange.
+>
+> 为币安现货/保证金交易所提供执行客户端。
+
+> Parameters:
+>
+> *   `loop` (`asyncio.AbstractEventLoop`): The event loop for the client.  `loop` (`asyncio.AbstractEventLoop`)：客户端的事件循环。
+> *   `client` (`BinanceHttpClient`): The binance HTTP client.  `client` (`BinanceHttpClient`)：币安 HTTP 客户端。
+> *   `msgbus` (`MessageBus`): The message bus for the client.  `msgbus` (`MessageBus`)：客户端的消息总线。
+> *   `cache` (`Cache`): The cache for the client.  `cache` (`Cache`)：客户端的缓存。
+> *   `clock` (`LiveClock`): The clock for the client.  `clock` (`LiveClock`)：客户端的时钟。
+> *   `instrument_provider` (`BinanceSpotInstrumentProvider`): The instrument provider.  `instrument_provider` (`BinanceSpotInstrumentProvider`)：工具提供程序。
+> *   `base_url_ws` (`str`): The base URL for the WebSocket client.  `base_url_ws` (`str`)：WebSocket 客户端的基本 URL。
+> *   `config` (`BinanceExecClientConfig`): The configuration for the client.  `config` (`BinanceExecClientConfig`)：客户端的配置。
+> *   `account_type` (`BinanceAccountType`, default `'SPOT'`): The account type for the client.  `account_type` (`BinanceAccountType`，默认值 `'SPOT'`)：客户端的账户类型。
+> *   `name` (`str`, optional): The custom client ID.  `name` (`str`，可选）：自定义客户端 ID。
+
+```python
+@property
+def account_id(self) -> AccountId | None:
+    """
+    The clients account ID.
+
+    Returns
+    -------
+    AccountId or None
+
+    """
+    ...
+
+@property
+def account_type(self) -> AccountType:
+    """
+    The clients account type.
+
+    Returns
+    -------
+    AccountType
+
+    """
+    ...
+
+@property
+def base_currency(self) -> Currency | None:
+    """
+    The clients account base currency (None for multi-currency accounts).
+
+    Returns
+    -------
+    Currency or None
+
+    """
+    ...
+
+def batch_cancel_orders(self, command: BatchCancelOrders) -> void:
+    """
+    Batch cancel orders for the instrument ID contained in the given command.
+
+    Parameters
+    ----------
+    command : BatchCancelOrders
+        The command to execute.
+        # 要执行的命令。
+
+    """
+    ...
+
+def cancel_all_orders(self, command: CancelAllOrders) -> void:
+    """
+    Cancel all orders for the instrument ID contained in the given command.
+
+    Parameters
+    ----------
+    command : CancelAllOrders
+        The command to execute.
+        # 要执行的命令。
+
+    """
+    ...
+
+def cancel_order(self, command: CancelOrder) -> void:
+    """
+    Cancel the order with the client order ID contained in the given command.
+
+    Parameters
+    ----------
+    command : CancelOrder
+        The command to execute.
+        # 要执行的命令。
+
+    """
+    ...
+
+def connect(self) -> None:
+    """
+    Connect the client.
+    # 连接客户端。
+
+    """
+    ...
+
+def create_task(self, coro: Coroutine, log_msg: str | None = None, actions: Callable | None = None, success_msg: str | None = None, success_color: LogColor = LogColor.NORMAL) -> Task:
+    """
+    Run the given coroutine with error handling and optional callback actions when done.
+
+    Parameters
+    ----------
+    coro : Coroutine
+        The coroutine to run.
+        # 要运行的协程。
+    log_msg : str, optional
+        The log message for the task.
+        # 任务的日志消息。
+    actions : Callable, optional
+        The actions callback to run when the coroutine is done.
+        # 协程完成后要运行的操作回调。
+    success_msg : str, optional
+        The log message to write on actions success.
+        # 操作成功时要写入的日志消息。
+    success_color : str, default NORMAL
+        The log message color for actions success.
+        # 操作成功的日志消息颜色。
+
+    Returns
+    -------
+    asyncio.Task
+
+    """
+    ...
+
+def degrade(self) -> void:
+    """
+    Degrade the component.
+
+    While executing on_degrade() any exception will be logged and reraised, then the component will remain in a DEGRADING state.
+
+    Warnings
+    --------
+    Do not override.
+
+    If the component is not in a valid state from which to execute this method, then the component state will not change,
+    and an error will be logged.
+
+    """
+    ...
+
+def disconnect(self) -> None:
+    """
+    Disconnect the client.
+    # 断开客户端连接。
+
+    """
+    ...
+
+def dispose(self) -> void:
+    """
+    Dispose of the component.
+
+    While executing on_dispose() any exception will be logged and reraised, then the component will remain in a DISPOSING state.
+
+    Warnings
+    --------
+    Do not override.
+
+    If the component is not in a valid state from which to execute this method, then the component state will not change,
+    and an error will be logged.
+
+    """
+    ...
+
+def fault(self) -> void:
+    """
+    Fault the component.
+
+    Calling this method multiple times has the same effect as calling it once (it is idempotent). Once called,
+    it cannot be reversed, and no other methods should be called on this instance.
+
+    While executing on_fault() any exception will be logged and reraised, then the component will remain in a FAULTING state.
+
+    Warnings
+    --------
+    Do not override.
+
+    If the component is not in a valid state from which to execute this method, then the component state will not change,
+    and an error will be logged.
+
+    """
+    ...
+
+@classmethod
+def fully_qualified_name(cls) -> str:
+    """
+    Return the fully qualified name for the components class.
+
+    Returns
+    -------
+    str
+
+    """
+    ...
+
+def generate_account_state(self, balances: list, margins: list, reported: bool, ts_event: int, info: dict = None) -> void:
+    """
+    Generate an AccountState event and publish on the message bus.
+
+    Parameters
+    ----------
+    balances : list[AccountBalance]
+        The account balances.
+        # 账户余额。
+    margins : list[MarginBalance]
+        The margin balances.
+        # 保证金余额。
+    reported : bool
+        If the balances are reported directly from the exchange.
+        # 如果余额是直接从交易所报告的。
+    ts_event : uint64_t
+        UNIX timestamp (nanoseconds) when the account state event occurred.
+        # 账户状态事件发生时的 UNIX 时间戳（纳秒）。
+    info : dict[*str, object]
+        The additional implementation specific account information.
+        # 附加的特定于实现的账户信息。
+
+    """
+    ...
+
+async def generate_fill_reports(self, instrument_id: InstrumentId | None = None, venue_order_id: VenueOrderId | None = None, start: Timestamp | None = None, end: Timestamp | None = None) -> list[FillReport]:
+    """
+    Generate a list of `FillReport`s with optional query filters.
+
+    The returned list may be empty if no trades match the given parameters.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId, optional
+        The instrument ID query filter.
+        # 工具 ID 查询过滤器。
+    venue_order_id : VenueOrderId, optional
+        The venue order ID (assigned by the venue) query filter.
+        # 交易场所订单 ID（由交易场所分配）查询过滤器。
+    start : pd.Timestamp, optional
+        The start datetime (UTC) query filter.
+        # 开始日期时间（UTC）查询过滤器。
+    end : pd.Timestamp, optional
+        The end datetime (UTC) query filter.
+        # 结束日期时间（UTC）查询过滤器。
+
+    Returns
+    -------
+    list[FillReport]
+
+    """
+    ...
+
+async def generate_mass_status(self, lookback_mins: int | None = None) -> ExecutionMassStatus | None:
+    """
+    Generate an ExecutionMassStatus report.
+
+    Parameters
+    ----------
+    lookback_mins : int, optional
+        The maximum lookback for querying closed orders, trades and positions.
+        # 查询已平仓订单、交易和头寸的最大回溯时间。
+
+    Returns
+    -------
+    ExecutionMassStatus or None
+
+    """
+    ...
+
+def generate_order_accepted(self, strategy_id: StrategyId, instrument_id: InstrumentId, client_order_id: ClientOrderId, venue_order_id: VenueOrderId, ts_event: int) -> void:
+    """
+    Generate an OrderAccepted event and send it to the ExecutionEngine.
+
+    Parameters
+    ----------
+    strategy_id : StrategyId
+        The strategy ID associated with the event.
+        # 与事件关联的策略 ID。
+    instrument_id : InstrumentId
+        The instrument ID.
+        # 工具 ID。
+    client_order_id : ClientOrderId
+        The client order ID.
+        # 客户端订单 ID。
+    venue_order_id : VenueOrderId
+        The venue order ID (assigned by the venue).
+        # 交易场所订单 ID（由交易场所分配）。
+    ts_event : uint64_t
+        UNIX timestamp (nanoseconds) when the order accepted event occurred.
+        # 订单接受事件发生时的 UNIX 时间戳（纳秒）。
+
+    """
+    ...
+
+def generate_order_cancel_rejected(self, strategy_id: StrategyId, instrument_id: InstrumentId, client_order_id: ClientOrderId, venue_order_id: VenueOrderId, reason: str, ts_event: int) -> void:
+    """
+    Generate an OrderCancelRejected event and send it to the ExecutionEngine.
+
+    Parameters
+    ----------
+    strategy_id : StrategyId
+        The strategy ID associated with the event.
+        # 与事件关联的策略 ID。
+    instrument_id : InstrumentId
+        The instrument ID.
+        # 工具 ID。
+    client_order_id : ClientOrderId
+        The client order ID.
+        # 客户端订单 ID。
+    venue_order_id : VenueOrderId
+        The venue order ID (assigned by the venue).
+        # 交易场所订单 ID（由交易场所分配）。
+    reason : str
+        The order cancel rejected reason.
+        # 订单取消被拒绝的原因。
+    ts_event : uint64_t
+        UNIX timestamp (nanoseconds) when the order cancel rejected event occurred.
+        # 订单取消被拒绝事件发生时的 UNIX 时间戳（纳秒）。
+
+    """
+    ...
+
+def generate_order_canceled(self, strategy_id: StrategyId, instrument_id: InstrumentId, client_order_id: ClientOrderId, venue_order_id: VenueOrderId, ts_event: int) -> void:
+    """
+    Generate an OrderCanceled event and send it to the ExecutionEngine.
+
+    Parameters
+    ----------
+    strategy_id : StrategyId
+        The strategy ID associated with the event.
+        # 与事件关联的策略 ID。
+    instrument_id : InstrumentId
+        The instrument ID.
+        # 工具 ID。
+    client_order_id : ClientOrderId
+        The client order ID.
+        # 客户端订单 ID。
+    venue_order_id : VenueOrderId
+        The venue order ID (assigned by the venue).
+        # 交易场所订单 ID（由交易场所分配）。
+    ts_event : uint64_t
+        UNIX timestamp (nanoseconds) when order canceled event occurred.
+        # 订单取消事件发生时的 UNIX 时间戳（纳秒）。
+
+    """
+    ...
+
+def generate_order_expired(self, strategy_id: StrategyId, instrument_id: InstrumentId, client_order_id: ClientOrderId, venue_order_id: VenueOrderId, ts_event: int) -> void:
+    """
+    Generate an OrderExpired event and send it to the ExecutionEngine.
+
+    Parameters
+    ----------
+    strategy_id : StrategyId
+        The strategy ID associated with the event.
+        # 与事件关联的策略 ID。
+    instrument_id : InstrumentId
+        The instrument ID.
+        # 工具 ID。
+    client_order_id : ClientOrderId
+        The client order ID.
+        # 客户端订单 ID。
+    venue_order_id : VenueOrderId
+        The venue order ID (assigned by the venue).
+        # 交易场所订单 ID（由交易场所分配）。
+    ts_event : uint64_t
+        UNIX timestamp (nanoseconds) when the order expired event occurred.
+        # 订单过期事件发生时的 UNIX 时间戳（纳秒）。
+
+    """
+    ...
+
+def generate_order_filled(self, strategy_id: StrategyId, instrument_id: InstrumentId, client_order_id: ClientOrderId, venue_order_id: VenueOrderId, venue_position_id: PositionId | None, trade_id: TradeId, order_side: OrderSide, order_type: OrderType, last_qty: Quantity, last_px: Price, quote_currency: Currency, commission: Money, liquidity_side: LiquiditySide, ts_event: int) -> void:
+    """
+    Generate an OrderFilled event and send it to the ExecutionEngine.
+
+    Parameters
+    ----------
+    strategy_id : StrategyId
+        The strategy ID associated with the event.
+        # 与事件关联的策略 ID。
+    instrument_id : InstrumentId
+        The instrument ID.
+        # 工具 ID。
+    client_order_id : ClientOrderId
+        The client order ID.
+        # 客户端订单 ID。
+    venue_order_id : VenueOrderId
+        The venue order ID (assigned by the venue).
+        # 交易场所订单 ID（由交易场所分配）。
+    trade_id : TradeId
+        The trade ID.
+        # 交易 ID。
+    venue_position_id : PositionId, optional with no default so None must be passed explicitly
+        The venue position ID associated with the order. If the trading venue has assigned a position ID / ticket
+        then pass that here, otherwise pass None and the execution engine OMS will handle position ID resolution.
+        # 与订单关联的交易场所头寸 ID。如果交易场所已分配头寸 ID/票证，则在此处传递，
+        # 否则传递 None，执行引擎 OMS 将处理头寸 ID 解析。
+    order_side : OrderSide {BUY, SELL}
+        The execution order side.
+        # 执行订单方向。
+    order_type : OrderType
+        The execution order type.
+        # 执行订单类型。
+    last_qty : Quantity
+        The fill quantity for this execution.
+        # 此执行的成交数量。
+    last_px : Price
+        The fill price for this execution (not average price).
+        # 此执行的成交价格（非平均价格）。
+    quote_currency : Currency
+        The currency of the price.
+        # 价格的货币。
+    commission : Money
+        The fill commission.
+        # 成交佣金。
+    liquidity_side : LiquiditySide {NO_LIQUIDITY_SIDE, MAKER, TAKER}
+        The execution liquidity side.
+        # 执行流动性方向。
+    ts_event : uint64_t
+        UNIX timestamp (nanoseconds) when the order filled event occurred.
+        # 订单成交事件发生时的 UNIX 时间戳（纳秒）。
+
+    """
+    ...
+
+def generate_order_modify_rejected(self, strategy_id: StrategyId, instrument_id: InstrumentId, client_order_id: ClientOrderId, venue_order_id: VenueOrderId, reason: str, ts_event: int) -> void:
+    """
+    Generate an OrderModifyRejected event and send it to the ExecutionEngine.
+
+    Parameters
+    ----------
+    strategy_id : StrategyId
+        The strategy ID associated with the event.
+        # 与事件关联的策略 ID。
+    instrument_id : InstrumentId
+        The instrument ID.
+        # 工具 ID。
+    client_order_id : ClientOrderId
+        The client order ID.
+        # 客户端订单 ID。
+    venue_order_id : VenueOrderId
+        The venue order ID (assigned by the venue).
+        # 交易场所订单 ID（由交易场所分配）。
+    reason : str
+        The order update rejected reason.
+        # 订单更新被拒绝的原因。
+    ts_event : uint64_t
+        UNIX timestamp (nanoseconds) when the order update rejection event occurred.
+        # 订单更新拒绝事件发生时的 UNIX 时间戳（纳秒）。
+
+    """
+    ...
+
+def generate_order_rejected(self, strategy_id: StrategyId, instrument_id: InstrumentId, client_order_id: ClientOrderId, reason: str, ts_event: int) -> void:
+    """
+    Generate an OrderRejected event and send it to the ExecutionEngine.
+
+    Parameters
+    ----------
+    strategy_id : StrategyId
+        The strategy ID associated with the event.
+        # 与事件关联的策略 ID。
+    instrument_id : InstrumentId
+        The instrument ID.
+        # 工具 ID。
+    client_order_id : ClientOrderId
+        The client order ID.
+        # 客户端订单 ID。
+    reason : datetime
+        The order rejected reason.
+        # 订单被拒绝的原因。
+    ts_event : uint64_t
+        UNIX timestamp (nanoseconds) when the order rejected event occurred.
+        # 订单拒绝事件发生时的 UNIX 时间戳（纳秒）。
+
+    """
+    ...
+
+async def generate_order_status_report(self, instrument_id: InstrumentId, client_order_id: ClientOrderId | None = None, venue_order_id: VenueOrderId | None = None) -> OrderStatusReport | None:
+    """
+    Generate an OrderStatusReport for the given order identifier parameter(s).
+
+    If the order is not found, or an error occurs, then logs and returns None.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The instrument ID for the report.
+        # 报告的工具 ID。
+    client_order_id : ClientOrderId, optional
+        The client order ID for the report.
+        # 报告的客户端订单 ID。
+    venue_order_id : VenueOrderId, optional
+        The venue order ID for the report.
+        # 报告的交易场所订单 ID。
+
+    Returns
+    -------
+    OrderStatusReport or None
+
+    Raises
+    ------
+    ValueError
+        If both the client_order_id and venue_order_id are None.
+
+    """
+    ...
+
+async def generate_order_status_reports(self, instrument_id: InstrumentId | None = None, start: Timestamp | None = None, end: Timestamp | None = None, open_only: bool = False) -> list[OrderStatusReport]:
+    """
+    Generate a list of `OrderStatusReport`s with optional query filters.
+
+    The returned list may be empty if no orders match the given parameters.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId, optional
+        The instrument ID query filter.
+        # 工具 ID 查询过滤器。
+    start : pd.Timestamp, optional
+        The start datetime (UTC) query filter.
+        # 开始日期时间（UTC）查询过滤器。
+    end : pd.Timestamp, optional
+        The end datetime (UTC) query filter.
+        # 结束日期时间（UTC）查询过滤器。
+    open_only : bool, default False
+        If the query is for open orders only.
+        # 如果查询仅针对未平仓订单。
+
+    Returns
+    -------
+    list[OrderStatusReport]
+
+    """
+    ...
+
+def generate_order_submitted(self, strategy_id: StrategyId, instrument_id: InstrumentId, client_order_id: ClientOrderId, ts_event: int) -> void:
+    """
+    Generate an OrderSubmitted event and send it to the ExecutionEngine.
+
+    Parameters
+    ----------
+    strategy_id : StrategyId
+        The strategy ID associated with the event.
+        # 与事件关联的策略 ID。
+    instrument_id : InstrumentId
+        The instrument ID.
+        # 工具 ID。
+    client_order_id : ClientOrderId
+        The client order ID.
+        # 客户端订单 ID。
+    ts_event : uint64_t
+        UNIX timestamp (nanoseconds) when the order submitted event occurred.
+        # 订单提交事件发生时的 UNIX 时间戳（纳秒）。
+
+    """
+    ...
+
+def generate_order_triggered(self, strategy_id: StrategyId, instrument_id: InstrumentId, client_order_id: ClientOrderId, venue_order_id: VenueOrderId, ts_event: int) -> void:
+    """
+    Generate an OrderTriggered event and send it to the ExecutionEngine.
+
+    Parameters
+    ----------
+    strategy_id : StrategyId
+        The strategy ID associated with the event.
+        # 与事件关联的策略 ID。
+    instrument_id : InstrumentId
+        The instrument ID.
+        # 工具 ID。
+    client_order_id : ClientOrderId
+        The client order ID.
+        # 客户端订单 ID。
+    venue_order_id : VenueOrderId
+        The venue order ID (assigned by the venue).
+        # 交易场所订单 ID（由交易场所分配）。
+    ts_event : uint64_t
+        UNIX timestamp (nanoseconds) when the order triggered event occurred.
+        # 订单触发事件发生时的 UNIX 时间戳（纳秒）。
+
+    """
+    ...
+
+def generate_order_updated(self, strategy_id: StrategyId, instrument_id: InstrumentId, client_order_id: ClientOrderId, venue_order_id: VenueOrderId, quantity: Quantity, price: Price, trigger_price: Price, ts_event: int, venue_order_id_modified: bool = False) -> void:
+    """
+    Generate an OrderUpdated event and send it to the ExecutionEngine.
+
+    Parameters
+    ----------
+    strategy_id : StrategyId
+        The strategy ID associated with the event.
+        # 与事件关联的策略 ID。
+    instrument_id : InstrumentId
+        The instrument ID.
+        # 工具 ID。
+    client_order_id : ClientOrderId
+        The client order ID.
+        # 客户端订单 ID。
+    venue_order_id : VenueOrderId
+        The venue order ID (assigned by the venue).
+        # 交易场所订单 ID（由交易场所分配）。
+    quantity : Quantity
+        The orders current quantity.
+        # 订单的当前数量。
+    price : Price
+        The orders current price.
+        # 订单的当前价格。
+    trigger_price : Price, optional with no default so None must be passed explicitly
+        The orders current trigger price.
+        # 订单的当前触发价格。
+    ts_event : uint64_t
+        UNIX timestamp (nanoseconds) when the order update event occurred.
+        # 订单更新事件发生时的 UNIX 时间戳（纳秒）。
+    venue_order_id_modified : bool
+        If the ID was modified for this event.
+        # 如果此事件的 ID 已被修改。
+
+    """
+    ...
+
+async def generate_position_status_reports(self, instrument_id: InstrumentId | None = None, start: Timestamp | None = None, end: Timestamp | None = None) -> list[PositionStatusReport]:
+    """
+    Generate a list of `PositionStatusReport`s with optional query filters.
+
+    The returned list may be empty if no positions match the given parameters.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId, optional
+        The instrument ID query filter.
+        # 工具 ID 查询过滤器。
+    start : pd.Timestamp, optional
+        The start datetime (UTC) query filter.
+        # 开始日期时间（UTC）查询过滤器。
+    end : pd.Timestamp, optional
+        The end datetime (UTC) query filter.
+        # 结束日期时间（UTC）查询过滤器。
+
+    Returns
+    -------
+    list[PositionStatusReport]
+
+    """
+    ...
+
+def get_account(self) -> Account | None:
+    """
+    Return the account for the client (if registered).
+
+    Returns
+    -------
+    Account or None
+
+    """
+    ...
+
+@property
+def id(self) -> ComponentId:
+    """
+    The components ID.
+
+    Returns
+    -------
+    ComponentId
+
+    """
+    ...
+
+@property
+def is_connected(self) -> bool:
+    """
+    If the client is connected.
+
+    Returns
+    -------
+    bool
+
+    """
+    ...
+
+@property
+def is_degraded(self) -> bool:
+    """
+    bool
+
+    Return whether the current component state is DEGRADED.
+    # 返回当前组件状态是否为 DEGRADED。
+
+    Returns
+    -------
+    bool
+
+    """
+    ...
+
+@property
+def is_disposed(self) -> bool:
+    """
+    bool
+
+    Return whether the current component state is DISPOSED.
+    # 返回当前组件状态是否为 DISPOSED。
+
+    Returns
+    -------
+    bool
+
+    """
+    ...
+
+@property
+def is_faulted(self) -> bool:
+    """
+    bool
+
+    Return whether the current component state is FAULTED.
+    # 返回当前组件状态是否为 FAULTED。
+
+    Returns
+    -------
+    bool
+
+    """
+    ...
+
+@property
+def is_initialized(self) -> bool:
+    """
+    bool
+
+    Return whether the component has been initialized (component.state >= INITIALIZED).
+    # 返回组件是否已初始化 (component.state >= INITIALIZED)。
+
+    Returns
+    -------
+    bool
+
+    """
+    ...
+
+@property
+def is_running(self) -> bool:
+    """
+    bool
+
+    Return whether the current component state is RUNNING.
+    # 返回当前组件状态是否为 RUNNING。
+
+    Returns
+    -------
+    bool
+
+    """
+    ...
+
+@property
+def is_stopped(self) -> bool:
+    """
+    bool
+
+    Return whether the current component state is STOPPED.
+    # 返回当前组件状态是否为 STOPPED。
+
+    Returns
+    -------
+    bool
+
+    """
+    ...
+
+def modify_order(self, command: ModifyOrder) -> void:
+    """
+    Modify the order with parameters contained in the command.
+
+    Parameters
+    ----------
+    command : ModifyOrder
+        The command to execute.
+        # 要执行的命令。
+
+    """
+    ...
+
+@property
+def oms_type(self) -> OmsType:
+    """
+    The venues order management system type.
+
+    Returns
+    -------
+    OmsType
+
+    """
+    ...
+
+def query_order(self, command: QueryOrder) -> void:
+    """
+    Initiate a reconciliation for the queried order which will generate an OrderStatusReport.
+
+    Parameters
+    ----------
+    command : QueryOrder
+        The command to execute.
+        # 要执行的命令。
+
+    """
+    ...
+
+def reset(self) -> void:
+    """
+    Reset the component.
+
+    All stateful fields are reset to their initial value.
+
+    While executing on_reset() any exception will be logged and reraised, then the component will remain in a RESETTING state.
+
+    Warnings
+    --------
+    Do not override.
+
+    If the component is not in a valid state from which to execute this method, then the component state will not change,
+    and an error will be logged.
+
+    """
+    ...
+
+def resume(self) -> void:
+    """
+    Resume the component.
+
+    While executing on_resume() any exception will be logged and reraised, then the component will remain in a RESUMING state.
+
+    Warnings
+    --------
+    Do not override.
+
+    If the component is not in a valid state from which to execute this method, then the component state will not change,
+    and an error will be logged.
+
+    """
+    ...
+
+async def run_after_delay(delay: float, coro: Coroutine) -> None:
+    """
+    Run the given coroutine after a delay.
+
+    Parameters
+    ----------
+    delay : float
+        The delay (seconds) before running the coroutine.
+        # 运行协程之前的延迟（以秒为单位）。
+    coro : Coroutine
+        The coroutine to run after the initial delay.
+        # 初始延迟后要运行的协程。
+
+    """
+    ...
+
+def start(self) -> void:
+    """
+    Start the component.
+
+    While executing on_start() any exception will be logged and reraised, then the component will remain in a STARTING state.
+
+    Warnings
+    --------
+    Do not override.
+
+    If the component is not in a valid state from which to execute this method, then the component state will not change,
+    and an error will be logged.
+
+    """
+    ...
+
+@property
+def state(self) -> ComponentState:
+    """
+    ComponentState
+
+    Return the components current state.
+    # 返回组件的当前状态。
+
+    Returns
+    -------
+    ComponentState
+
+    """
+    ...
+
+def stop(self) -> void:
+    """
+    Stop the component.
+
+    While executing on_stop() any exception will be logged and reraised, then the component will remain in a STOPPING state.
+
+    Warnings
+    --------
+    Do not override.
+
+    If the component is not in a valid state from which to execute this method, then the component state will not change,
+    and an error will be logged.
+
+    """
+    ...
+
+def submit_order(self, command: SubmitOrder) -> void:
+    """
+    Submit the order contained in the given command for execution.
+
+    Parameters
+    ----------
+    command : SubmitOrder
+        The command to execute.
+        # 要执行的命令。
+
+    """
+    ...
+
+def submit_order_list(self, command: SubmitOrderList) -> void:
+    """
+    Submit the order list contained in the given command for execution.
+
+    Parameters
+    ----------
+    command : SubmitOrderList
+        The command to execute.
+        # 要执行的命令。
+
+    """
+    ...
+
+@property
+def trader_id(self) -> TraderId:
+    """
+    The trader ID associated with the component.
+
+    Returns
+    -------
+    TraderId
+
+    """
+    ...
+
+@property
+def treat_expired_as_canceled(self) -> bool:
+    """
+    Whether the EXPIRED execution type is treated as a CANCEL.
+    # EXPIRED 执行类型是否被视为 CANCEL。
+
+    Returns
+    -------
+    bool
+
+    """
+    ...
+
+@property
+def type(self) -> type:
+    """
+    The components type.
+
+    Returns
+    -------
+    type
+
+    """
+    ...
+
+@property
+def use_position_ids(self) -> bool:
+    """
+    Whether a position_id will be assigned to order events generated by the client.
+    # 是否将为客户端生成的订单事件分配 position_id。
+
+    Returns
+    -------
+    bool
+
+    """
+    ...
+
+@property
+def venue(self) -> Venue | None:
+    """
+    The clients venue ID (if not a routing client).
+
+    Returns
+    -------
+    Venue or None
+
+    """
+    ...
+```
+
+## Providers 提供程序
+
+### class BinanceSpotInstrumentProvider 币安现货工具提供程序
+
+```python
+class BinanceSpotInstrumentProvider(InstrumentProvider)
+```
+
+> Provides a means of loading instruments from the Binance Spot/Margin exchange.
+>
+> 提供从币安现货/保证金交易所加载工具的方法。
+
+> Parameters:
+>
+> *   `client` (`APIClient`): The client for the provider.  `client` (`APIClient`)：提供程序的客户端。
+> *   `clock` (`LiveClock`): The clock for the provider.  `clock` (`LiveClock`)：提供程序的时钟。
+> *   `account_type` (`BinanceAccountType`, default `SPOT`): The Binance account type for the provider.  `account_type` (`BinanceAccountType`，默认值 `SPOT`)：提供程序的币安账户类型。
+> *   `is_testnet` (`bool`, default `False`): If the provider is for the Spot testnet.  `is_testnet` (`bool`，默认值 `False`)：如果提供程序用于现货测试网。
+> *   `config` (`InstrumentProviderConfig`, optional): The configuration for the provider.  `config` (`InstrumentProviderConfig`，可选）：提供程序的配置。
+
+```python
+async def load_all_async(self, filters: dict | None = None) -> None:
+    """
+    Load the latest instruments into the provider asynchronously, optionally applying the given filters.
+    # 异步加载最新的工具到提供程序中，可选地应用给定的过滤器。
+
+    """
+    ...
+
+async def load_ids_async(self, instrument_ids: list[InstrumentId], filters: dict | None = None) -> None:
+    """
+    Load the instruments for the given IDs into the provider, optionally applying the given filters.
+
+    Parameters
+    ----------
+    instrument_ids : list[InstrumentId]
+        The instrument IDs to load.
+        # 要加载的工具 ID。
+    filters : frozendict[*str, Any] or dict[*str, Any], optional
+        The venue specific instrument loading filters to apply.
+        # 要应用的特定于交易场所的工具加载过滤器。
+
+    Raises
+    ------
+    ValueError
+        If any instrument_id.venue is not equal to self.venue.
+
+    """
+    ...
+
+async def load_async(self, instrument_id: InstrumentId, filters: dict | None = None) -> None:
+    """
+    Load the instrument for the given ID into the provider asynchronously, optionally applying the given filters.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The instrument ID to load.
+        # 要加载的工具 ID。
+    filters : frozendict[*str, Any] or dict[*str, Any], optional
+        The venue specific instrument loading filters to apply.
+        # 要应用的特定于交易场所的工具加载过滤器。
+
+    Raises
+    ------
+    ValueError
+        If instrument_id.venue is not equal to self.venue.
+
+    """
+    ...
+
+def add(self, instrument: Instrument) -> None:
+    """
+    Add the given instrument to the provider.
+
+    Parameters
+    ----------
+    instrument : Instrument
+        The instrument to add.
+        # 要添加的工具。
+
+    """
+    ...
+
+def add_bulk(self, instruments: list[Instrument]) -> None:
+    """
+    Add the given instruments bulk to the provider.
+
+    Parameters
+    ----------
+    instruments : list[Instrument]
+        The instruments to add.
+        # 要添加的工具。
+
+    """
+    ...
+
+def add_currency(self, currency: Currency) -> None:
+    """
+    Add the given currency to the provider.
+
+    Parameters
+    ----------
+    currency : Currency
+        The currency to add.
+        # 要添加的货币。
+
+    """
+    ...
+
+@property
+def count(self) -> int:
+    """
+    Return the count of instruments held by the provider.
+
+    Returns
+    -------
+    int
+
+    """
+    ...
+
+def currencies(self) -> dict[str, Currency]:
+    """
+    Return all currencies held by the instrument provider.
+
+    Returns
+    -------
+    dict[str, Currency]
+
+    """
+    ...
+
+def currency(self, code: str) -> Currency | None:
+    """
+    Return the currency with the given code (if found).
+
+    Parameters
+    ----------
+    code : str
+        The currency code.
+        # 货币代码。
+
+    Returns
+    -------
+    Currency or None
+
+    Raises
+    ------
+    ValueError
+        If code is not a valid string.
+
+    """
+    ...
+
+def find(self, instrument_id: InstrumentId) -> Instrument | None:
+    """
+    Return the instrument for the given instrument ID (if found).
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The ID for the instrument
+        # 工具的 ID
+
+    Returns
+    -------
+    Instrument or None
+
+    """
+    ...
+
+def get_all(self) -> dict[InstrumentId, Instrument]:
+    """
+    Return all loaded instruments as a map keyed by instrument ID.
+
+    If no instruments loaded, will return an empty dict.
+
+    Returns
+    -------
+    dict[InstrumentId, Instrument]
+
+    """
+    ...
+
+async def initialize(self) -> None:
+    """
+    Initialize the instrument provider.
+
+    If initialize() then will immediately return.
+    # 如果 initialize() 则将立即返回。
+
+    """
+    ...
+
+def list_all(self) -> list[Instrument]:
+    """
+    Return all loaded instruments.
+
+    Returns
+    -------
+    list[Instrument]
+
+    """
+    ...
+
+def load(self, instrument_id: InstrumentId, filters: dict | None = None) -> None:
+    """
+    Load the instrument for the given ID into the provider, optionally applying the given filters.
+
+    Parameters
+    ----------
+    instrument_id : InstrumentId
+        The instrument ID to load.
+        # 要加载的工具 ID。
+    filters : frozendict[*str, Any] or dict[*str, Any], optional
+        The venue specific instrument loading filters to apply.
+        # 要应用的特定于交易场所的工具加载过滤器。
+
+    """
+    ...
+
+def load_all(self, filters: dict | None = None) -> None:
+    """
+    Load the latest instruments into the provider, optionally applying the given filters.
+
+    Parameters
+    ----------
+    filters : frozendict[*str, Any] or dict[*str, Any], optional
+        The venue specific instrument loading filters to apply.
+        # 要应用的特定于交易场所的工具加载过滤器。
+
+    """
+    ...
+
+def load_ids(self, instrument_ids: list[InstrumentId], filters: dict | None = None) -> None:
+    """
+    Load the instruments for the given IDs into the provider, optionally applying the given filters.
+
+    Parameters
+    ----------
+    instrument_ids : list[InstrumentId]
+        The instrument IDs to load.
+        # 要加载的工具 ID。
+    filters : frozendict[*str, Any] or dict[*str, Any], optional
+        The venue specific instrument loading filters to apply.
+        # 要应用的特定于交易场所的工具加载过滤器。
+
+    """
+    ...
+```
+
+Previous
+Betfair
+Next
+Databento
+
+上一篇
+Betfair
+下一篇
+Databento
+
+
