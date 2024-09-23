@@ -10,7 +10,7 @@
 >
 > 以下适配器类可用：
 
-> *   `BetfairInstrumentProvider` which enables querying the Betfair market catalogue for betting markets, which are then converted into Nautilus "instruments".  `BetfairInstrumentProvider` 支持查询 Betfair 市场目录以获取博彩市场，然后将其转换为 Nautilus“工具”。
+> *   `BetfairInstrumentProvider` which enables querying the Betfair market catalogue for betting markets, which are then converted into Nautilus "instruments".  `BetfairInstrumentProvider` 支持查询 Betfair 市场目录以获取博彩市场，然后将其转换为 Nautilus “Instrument”。
 > *   `BetfairDataClient` which connects to the Exchange Stream API and streams market data.  `BetfairDataClient` 连接到交易所流 API 并流式传输市场数据。
 > *   `BetfairExecutionClient` which enables the retrieval of account information and execution and updates for orders (or bets).  `BetfairExecutionClient` 支持检索账户信息以及订单（或投注）的执行和更新。
 
