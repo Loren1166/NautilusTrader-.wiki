@@ -74,7 +74,7 @@ The purpose of having multiple handlers for similar types of events is to provid
 These handlers are triggered by lifecycle state changes of the Strategy. It's recommended to:
 这些处理程序是由策略的生命周期状态变化触发的。建议使用：
 - Use the on_start method to initialize your strategy (e.g., fetch instruments, subscribe to data)
-- 使用 `on_start` 方法初始化策略（例如，获取工具、订阅数据）
+- 使用 `on_start` 方法初始化策略（例如，获取Instrument、订阅数据）
 - Use the on_stop method for cleanup tasks (e.g., cancel open orders, close open positions, unsubscribe from data)
 - 使用 `on_stop` 方法进行清理任务（例如，取消未完成的订单，关闭未平仓位，退订数据）
 
