@@ -101,7 +101,7 @@ print(gateway.container.logs())
 > 适配器包括几个主要组件：
 
 > *   `InteractiveBrokersClient`: Executes TWS API requests using ibapi.  `InteractiveBrokersClient`：使用 ibapi 执行 TWS API 请求。
-> *   `HistoricInteractiveBrokersClient`: Provides methods for retrieving instruments and historical data, useful for backtesting.  `HistoricInteractiveBrokersClient`：提供检索工具和历史数据的方法，对回溯测试很有用。
+> *   `HistoricInteractiveBrokersClient`: Provides methods for retrieving instruments and historical data, useful for backtesting.  `HistoricInteractiveBrokersClient`：提供检索工具和历史数据的方法，对回测很有用。
 > *   `InteractiveBrokersInstrumentProvider`: Retrieves or queries instruments for trading.  `InteractiveBrokersInstrumentProvider`：检索或查询交易工具。
 > *   `InteractiveBrokersDataClient`: Connects to the Gateway for streaming market data.  `InteractiveBrokersDataClient`：连接到网关以流式传输市场数据。
 > *   `InteractiveBrokersExecutionClient`: Handles account information and executes trades.  `InteractiveBrokersExecutionClient`：处理账户信息并执行交易。
@@ -227,11 +227,11 @@ IBContract(secType='CASH', exchange='IDEALPRO', symbol='EUR', currency='GBP')
 IBContract(secType='CRYPTO', symbol='ETH', exchange='PAXOS', currency='USD')
 ```
 
-## Historical Data & Backtesting 历史数据和回溯测试
+## Historical Data & Backtesting 历史数据和回测
 
 > When developing strategies with the IB adapter, the first step usually involves acquiring historical data for backtesting. The `HistoricInteractiveBrokersClient` offers methods to request and save this data.
 >
-> 使用 IB 适配器开发策略时，第一步通常涉及获取历史数据以进行回溯测试。`HistoricInteractiveBrokersClient` 提供了请求和保存此数据的方法。
+> 使用 IB 适配器开发策略时，第一步通常涉及获取历史数据以进行回测。`HistoricInteractiveBrokersClient` 提供了请求和保存此数据的方法。
 
 > Here's an example of retrieving and saving instrument and bar data. A more comprehensive example is available [here](https://github.com/nautechsystems/nautilus_trader/blob/master/examples/backtest/ibkr_bars.py).
 >
@@ -407,48 +407,3 @@ if __name__ == "__main__":
         # 使用 SIGINT/CTRL+C 停止和处理节点
         node.dispose()
 ```
-
-Previous
-dYdX
-Next
-Python API
-Installation
-Getting Started
-Establish Connection to an Existing Gateway or TWS:
-Establish Connection to DockerizedIBGateway:
-Overview
-The Interactive Brokers Client
-Symbology
-Simplified Symbology
-Strict Symbology
-Instruments & Contracts
-Historical Data & Backtesting
-Live Trading
-InstrumentProvider
-Data Client
-Execution Client
-Full Configuration
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-dYdX
-下一篇
-Python API
-安装
-入门
-建立与现有网关或 TWS 的连接：
-建立与 DockerizedIBGateway 的连接：
-概述
-Interactive Brokers 客户端
-符号
-简化符号
-严格符号
-工具和合约
-历史数据和回溯测试
-实时交易
-工具提供程序
-数据客户端
-执行客户端
-完整配置
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
-
