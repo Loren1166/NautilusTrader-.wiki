@@ -1039,7 +1039,7 @@ def parse_position_id_to_binance_futures_position_side(
 
 ## Types 类型
 
-### class BinanceBar 币安柱状图
+### class BinanceBar 币安K线
 
 ```python
 class BinanceBar(Bar)
@@ -1047,7 +1047,7 @@ class BinanceBar(Bar)
 
 > Represents an aggregated Binance bar.
 >
-> 表示聚合的币安柱状图。
+> 表示聚合的币安K线。
 
 > This data type includes the raw data provided by Binance.
 >
@@ -1055,14 +1055,14 @@ class BinanceBar(Bar)
 
 > Parameters:
 >
-> *   `bar_type` (`BarType`): The bar type for this bar.  `bar_type` (`BarType`)：此柱状图的柱状图类型。
-> *   `open` (`Price`): The bars open price.  `open` (`Price`)：柱状图的开盘价。
-> *   `high` (`Price`): The bars high price.  `high` (`Price`)：柱状图的最高价。
-> *   `low` (`Price`): The bars low price.  `low` (`Price`)：柱状图的最低价。
-> *   `close` (`Price`): The bars close price.  `close` (`Price`)：柱状图的收盘价。
-> *   `volume` (`Quantity`): The bars volume.  `volume` (`Quantity`)：柱状图的交易量。
-> *   `quote_volume` (`Decimal`): The bars quote asset volume.  `quote_volume` (`Decimal`)：柱状图的报价资产交易量。
-> *   `count` (`int`): The number of trades for the bar.  `count` (`int`)：柱状图的交易次数。
+> *   `bar_type` (`BarType`): The bar type for this bar.  `bar_type` (`BarType`)：此K线的K线类型。
+> *   `open` (`Price`): The bars open price.  `open` (`Price`)：K线的开盘价。
+> *   `high` (`Price`): The bars high price.  `high` (`Price`)：K线的最高价。
+> *   `low` (`Price`): The bars low price.  `low` (`Price`)：K线的最低价。
+> *   `close` (`Price`): The bars close price.  `close` (`Price`)：K线的收盘价。
+> *   `volume` (`Quantity`): The bars volume.  `volume` (`Quantity`)：K线的交易量。
+> *   `quote_volume` (`Decimal`): The bars quote asset volume.  `quote_volume` (`Decimal`)：K线的报价资产交易量。
+> *   `count` (`int`): The number of trades for the bar.  `count` (`int`)：K线的交易次数。
 > *   `taker_buy_base_volume` (`Decimal`): The liquidity taker volume on the buy side for the base asset.  `taker_buy_base_volume` (`Decimal`)：买方基准资产的流动性接受者交易量。
 > *   `taker_buy_quote_volume` (`Decimal`): The liquidity taker volume on the buy side for the quote asset.  `taker_buy_quote_volume` (`Decimal`)：买方报价资产的流动性接受者交易量。
 > *   `ts_event` (`uint64_t`): UNIX timestamp (nanoseconds) when the data event occurred.  `ts_event` (`uint64_t`)：数据事件发生时的 UNIX 时间戳（纳秒）。
@@ -1105,7 +1105,7 @@ def bar_type(self) -> BarType:
     BarType
 
     Return the bar type of bar.
-    # 返回柱状图的柱状图类型。
+    # 返回K线的K线类型。
 
     Returns
     -------
@@ -1120,7 +1120,7 @@ def close(self) -> Price:
     Price
 
     Return the close price of the bar.
-    # 返回柱状图的收盘价。
+    # 返回K线的收盘价。
 
     Returns
     -------
@@ -1138,7 +1138,7 @@ def from_pyo3(pyo3_bar) -> Bar:
     ----------
     pyo3_bar : nautilus_pyo3.Bar
         The pyo3 Rust bar to convert from.
-        # 要转换的 pyo3 Rust 柱状图。
+        # 要转换的 pyo3 Rust K线。
 
     Returns
     -------
@@ -1156,7 +1156,7 @@ def from_pyo3_list(pyo3_bars: list) -> list[Bar]:
     ----------
     pyo3_bars : list[*nautilus_pyo3.Bar]
         The pyo3 Rust bars to convert from.
-        # 要转换的 pyo3 Rust 柱状图。
+        # 要转换的 pyo3 Rust K线。
 
     Returns
     -------
@@ -1191,7 +1191,7 @@ def high(self) -> Price:
     Price
 
     Return the high price of the bar.
-    # 返回柱状图的最高价。
+    # 返回K线的最高价。
 
     Returns
     -------
@@ -1204,7 +1204,7 @@ def high(self) -> Price:
 def is_revision(self) -> bool:
     """
     If this bar is a revision for a previous bar with the same ts_event.
-    # 如果此柱状图是对具有相同 ts_event 的先前柱状图的修订。
+    # 如果此K线是对具有相同 ts_event 的先前K线的修订。
 
     Returns
     -------
@@ -1254,7 +1254,7 @@ def low(self) -> Price:
     Price
 
     Return the low price of the bar.
-    # 返回柱状图的最低价。
+    # 返回K线的最低价。
 
     Returns
     -------
@@ -1269,7 +1269,7 @@ def open(self) -> Price:
     Price
 
     Return the open price of the bar.
-    # 返回柱状图的开盘价。
+    # 返回K线的开盘价。
 
     Returns
     -------
@@ -1298,7 +1298,7 @@ def to_pyo3_list(bars: list) -> list:
     ----------
     bars : list[Bar]
         The legacy Cython bars to convert from.
-        # 要转换的旧 Cython 柱状图。
+        # 要转换的旧 Cython K线。
 
     Returns
     -------
@@ -1343,7 +1343,7 @@ def volume(self) -> Quantity:
     Quantity
 
     Return the volume of the bar.
-    # 返回柱状图的交易量。
+    # 返回K线的交易量。
 
     Returns
     -------
@@ -1763,10 +1763,10 @@ def request_bars(self, bar_type: BarType, limit: int, correlation_id: UUID4, sta
     ----------
     bar_type : BarType
         The bar type for the request.
-        # 请求的柱状图类型。
+        # 请求的K线类型。
     limit : int
         The limit for the number of returned bars.
-        # 返回的柱状图数量限制。
+        # 返回的K线数量限制。
     correlation_id : UUID4
         The correlation ID for the request.
         # 请求的相关性 ID。
@@ -2016,7 +2016,7 @@ def subscribe_bars(self, bar_type: BarType) -> void:
     ----------
     bar_type : BarType
         The bar type to subscribe to.
-        # 要订阅的柱状图类型。
+        # 要订阅的K线类型。
 
     """
     ...
@@ -2277,7 +2277,7 @@ def unsubscribe_bars(self, bar_type: BarType) -> void:
     ----------
     bar_type : BarType
         The bar type to unsubscribe from.
-        # 要取消订阅的柱状图类型。
+        # 要取消订阅的K线类型。
 
     """
     ...
@@ -4192,10 +4192,10 @@ def request_bars(self, bar_type: BarType, limit: int, correlation_id: UUID4, sta
     ----------
     bar_type : BarType
         The bar type for the request.
-        # 请求的柱状图类型。
+        # 请求的K线类型。
     limit : int
         The limit for the number of returned bars.
-        # 返回的柱状图数量限制。
+        # 返回的K线数量限制。
     correlation_id : UUID4
         The correlation ID for the request.
         # 请求的相关性 ID。
@@ -4445,7 +4445,7 @@ def subscribe_bars(self, bar_type: BarType) -> void:
     ----------
     bar_type : BarType
         The bar type to subscribe to.
-        # 要订阅的柱状图类型。
+        # 要订阅的K线类型。
 
     """
     ...
@@ -4706,7 +4706,7 @@ def unsubscribe_bars(self, bar_type: BarType) -> void:
     ----------
     bar_type : BarType
         The bar type to unsubscribe from.
-        # 要取消订阅的柱状图类型。
+        # 要取消订阅的K线类型。
 
     """
     ...
