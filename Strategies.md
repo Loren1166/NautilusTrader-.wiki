@@ -205,7 +205,7 @@ The following example shows a typical on_start handler method implementation (ta
 以下示例展示了典型的 `on_start` 处理程序方法的实现（取自示例 EMA 交叉策略）。我们可以看到以下内容：
 
 - Indicators being registered to receive bar updates
-- 注册指标以接收柱状图更新
+- 注册指标以接收K线更新
 - Historical data being requested (to hydrate the indicators)
 - 请求历史数据（以便填充指标）
 - Live data being subscribed to
