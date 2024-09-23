@@ -101,7 +101,7 @@
 
 > The following limitations apply to SPOT products, as positions are not tracked on the venue side:
 >
-> 以下限制适用于现货产品，因为交易场所端不跟踪头寸：
+> 以下限制适用于现货产品，因为交易平台端不跟踪头寸：
 
 > *   `reduce_only` orders are not supported.  不支持 `reduce_only` 订单。
 > *   Trailing stop orders are not supported.  不支持追踪止损订单。
@@ -110,10 +110,10 @@
 
 > Trailing stops on Bybit do not have a client order ID on the venue side (though there is a `venue_order_id`). This is because trailing stops are associated with a netted position for an instrument. Consider the following points when using trailing stops on Bybit:
 >
-> Bybit 上的追踪止损在交易场所端没有客户端订单 ID（尽管有一个 `venue_order_id`）。这是因为追踪止损与工具的净头寸相关联。在 Bybit 上使用追踪止损时，请考虑以下几点：
+> Bybit 上的追踪止损在交易平台端没有客户端订单 ID（尽管有一个 `venue_order_id`）。这是因为追踪止损与工具的净头寸相关联。在 Bybit 上使用追踪止损时，请考虑以下几点：
 
 > *   `reduce_only` instruction is available.  可以使用 `reduce_only` 指令。
-> *   When the position associated with a trailing stop is closed, the trailing stop is automatically "deactivated" (closed) on the venue side.  当与追踪止损相关联的头寸平仓时，追踪止损会在交易场所端自动“停用”（关闭）。
+> *   When the position associated with a trailing stop is closed, the trailing stop is automatically "deactivated" (closed) on the venue side.  当与追踪止损相关联的头寸平仓时，追踪止损会在交易平台端自动“停用”（关闭）。
 > *   You cannot query trailing stop orders that are not already open (the `venue_order_id` is unknown until then).  您无法查询尚未打开的追踪止损订单（在此之前 `venue_order_id` 未知）。
 > *   You can manually adjust the trigger price in the GUI, which will update the Nautilus order.  您可以在 GUI 中手动调整触发价格，这将更新 Nautilus 订单。
 
