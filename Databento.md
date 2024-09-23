@@ -39,7 +39,7 @@
 > 以下适配器类可用：
 
 > *   `DatabentoDataLoader`: Loads Databento Binary Encoding (DBN) data from files.  `DatabentoDataLoader`：从文件加载 Databento 二进制编码 (DBN) 数据。
-> *   `DatabentoInstrumentProvider`: Integrates with the Databento API (HTTP) to provide latest or historical instrument definitions.  `DatabentoInstrumentProvider`：与 Databento API (HTTP) 集成以提供最新的或历史的工具定义。
+> *   `DatabentoInstrumentProvider`: Integrates with the Databento API (HTTP) to provide latest or historical instrument definitions.  `DatabentoInstrumentProvider`：与 Databento API (HTTP) 集成以提供最新的或历史的Instrument定义。
 > *   `DatabentoHistoricalClient`: Integrates with the Databento API (HTTP) for historical market data requests.  `DatabentoHistoricalClient`：与 Databento API (HTTP) 集成以获取历史市场数据请求。
 > *   `DatabentoLiveClient`: Integrates with the Databento API (raw TCP) for subscribing to real-time data feeds.  `DatabentoLiveClient`：与 Databento API（原始 TCP）集成以订阅实时数据馈送。
 > *   `DatabentoDataClient`: Provides a `LiveMarketDataClient` implementation for running a trading node in real time.  `DatabentoDataClient`：提供 `LiveMarketDataClient` 实现以实时运行交易节点。
@@ -95,7 +95,7 @@
 | STATISTICS       | `DatabentoStatistics`                             |
 | STATUS           | `InstrumentStatus`                                 |
 
-## Instrument IDs and symbology 工具 ID 和符号
+## Instrument IDs and symbology Instrument ID 和符号
 
 > Databento market data includes an `instrument_id` field which is an integer assigned by either the original source venue, or internally by Databento during normalization.
 >
@@ -107,7 +107,7 @@
 
 > The Nautilus decoder will use the Databento `raw_symbol` for the Nautilus symbol and an ISO 10383 MIC (Market Identifier Code) from the Databento instrument definition message for the Nautilus venue.
 >
-> Nautilus 解码器将使用 Databento `raw_symbol` 作为 Nautilus 符号，并使用 Databento 工具定义消息中的 ISO 10383 MIC（市场标识符代码）作为 Nautilus 交易平台。
+> Nautilus 解码器将使用 Databento `raw_symbol` 作为 Nautilus 符号，并使用 Databento Instrument定义消息中的 ISO 10383 MIC（市场标识符代码）作为 Nautilus 交易平台。
 
 > Databento datasets are identified with a dataset code which is not the same as a venue identifier. You can read more about Databento dataset naming conventions here.
 >
@@ -115,7 +115,7 @@
 
 > Of particular note is for CME Globex MDP 3.0 data (`GLBX.MDP3` dataset code), the following exchanges are all grouped under the `GLBX` venue. These mappings can be determined from the instruments `exchange` field:
 >
-> 特别要注意的是 CME Globex MDP 3.0 数据（`GLBX.MDP3` 数据集代码），以下交易所都归入 `GLBX` 交易平台。这些映射可以从工具的 `exchange` 字段确定：
+> 特别要注意的是 CME Globex MDP 3.0 数据（`GLBX.MDP3` 数据集代码），以下交易所都归入 `GLBX` 交易平台。这些映射可以从Instrument的 `exchange` 字段确定：
 
 > *   `CBCM`: XCME-XCBT inter-exchange spread.  `CBCM`：XCME-XCBT 交易所间价差。
 > *   `NYUM`: XNYM-DUMX inter-exchange spread.  `NYUM`：XNYM-DUMX 交易所间价差。
@@ -151,7 +151,7 @@
 
 > When decoding and normalizing Databento to Nautilus we generally assign the Databento `ts_recv` value to the Nautilus `ts_event` field, as this timestamp is much more reliable and consistent, and is guaranteed to be monotonically increasing per instrument. The exception to this are the `DatabentoImbalance` and `DatabentoStatistics` data types, which have fields for all timestamps
 >
-> 将 Databento 解码和规范化为 Nautilus 时，我们通常将 Databento `ts_recv` 值分配给 Nautilus `ts_event` 字段，因为此时间戳更可靠、更一致，并且保证每个工具单调递增。例外情况是 `DatabentoImbalance` 和 `DatabentoStatistics` 数据类型，它们具有所有时间戳的字段
+> 将 Databento 解码和规范化为 Nautilus 时，我们通常将 Databento `ts_recv` 值分配给 Nautilus `ts_event` 字段，因为此时间戳更可靠、更一致，并且保证每个Instrument单调递增。例外情况是 `DatabentoImbalance` 和 `DatabentoStatistics` 数据类型，它们具有所有时间戳的字段
 
 > as the types are defined specifically for the adapter.
 >
@@ -178,15 +178,15 @@
 >
 > 请参阅 [Databento 按架构列出的字段指南](https://docs.databento.com/databento/schemas.html)。
 
-### Instrument definitions 工具定义
+### Instrument definitions Instrument定义
 
 > Databento provides a single schema to cover all instrument classes, these are decoded to the appropriate Nautilus `Instrument` types.
 >
-> Databento 提供了一个架构来涵盖所有工具类别，这些架构被解码为相应的 Nautilus `Instrument` 类型。
+> Databento 提供了一个架构来涵盖所有Instrument类别，这些架构被解码为相应的 Nautilus `Instrument` 类型。
 
 > The following Databento instrument classes are supported by NautilusTrader:
 >
-> NautilusTrader 支持以下 Databento 工具类别：
+> NautilusTrader 支持以下 Databento Instrument类别：
 
 | Databento instrument class | Code | Nautilus instrument type |
 | :-------------------------- | :---- | :---------------------- |
@@ -242,7 +242,7 @@ price = Price.from_raw(pyo3_price.raw, pyo3_price.precision)
 
 > Additionally requesting for and subscribing to these data types requires the use of the lower level generic methods for custom data types. The following example subscribes to the imbalance schema for the `AAPL.XNAS` instrument (Apple Inc trading on the Nasdaq exchange):
 >
-> 此外，请求和订阅这些数据类型需要使用用于自定义数据类型的较低级别通用方法。以下示例订阅 `AAPL.XNAS` 工具（Apple Inc 在 Nasdaq 交易所交易）的不平衡架构：
+> 此外，请求和订阅这些数据类型需要使用用于自定义数据类型的较低级别通用方法。以下示例订阅 `AAPL.XNAS` Instrument（Apple Inc 在 Nasdaq 交易所交易）的不平衡架构：
 
 ```python
 from nautilus_trader.adapters.databento import DATABENTO_CLIENT_ID
@@ -312,11 +312,11 @@ self.request_data(
 
 > This code snippet demonstrates how to load DBN data and pass to a `BacktestEngine`. Since the `BacktestEngine` needs an instrument added, we'll use a test instrument provided by the `TestInstrumentProvider` (you could also pass an instrument object which was parsed from a DBN file too). The data is a month of TSLA (Tesla Inc) trades on the Nasdaq exchange:
 >
-> 此代码片段演示了如何加载 DBN 数据并将其传递给 `BacktestEngine`。由于 `BacktestEngine` 需要添加工具，因此我们将使用 `TestInstrumentProvider` 提供的测试工具（您也可以传递从 DBN 文件解析的工具对象）。数据是 Nasdaq 交易所一个月的 TSLA（特斯拉公司）交易：
+> 此代码片段演示了如何加载 DBN 数据并将其传递给 `BacktestEngine`。由于 `BacktestEngine` 需要添加Instrument，因此我们将使用 `TestInstrumentProvider` 提供的测试Instrument（您也可以传递从 DBN 文件解析的Instrument对象）。数据是 Nasdaq 交易所一个月的 TSLA（特斯拉公司）交易：
 
 ```python
 # Add instrument
-# 添加工具
+# 添加Instrument
 TSLA_NASDAQ = TestInstrumentProvider.equity(symbol="TSLA")
 engine.add_instrument(TSLA_NASDAQ)
 
@@ -389,7 +389,7 @@ catalog.write_data(trades)
 
 > A single `DatabentoHistoricalClient` instance is reused between the `DatabentoInstrumentProvider` and `DatabentoDataClient`, which makes historical instrument definitions and data requests.
 >
-> 单个 `DatabentoHistoricalClient` 实例在 `DatabentoInstrumentProvider` 和 `DatabentoDataClient` 之间重复使用，这使得历史工具定义和数据请求成为可能。
+> 单个 `DatabentoHistoricalClient` 实例在 `DatabentoInstrumentProvider` 和 `DatabentoDataClient` 之间重复使用，这使得历史Instrument定义和数据请求成为可能。
 
 ## Configuration 配置
 
@@ -443,7 +443,7 @@ node.build()
 > *   `api_key`: The Databento API secret key. If `None` then will source the `DATABENTO_API_KEY` environment variable.  `api_key`：Databento API 密钥。如果为 `None`，则将获取 `DATABENTO_API_KEY` 环境变量。
 > *   `http_gateway`: The historical HTTP client gateway override (useful for testing and typically not needed by most users).  `http_gateway`：历史 HTTP 客户端网关覆盖（对测试有用，大多数用户通常不需要）。
 > *   `live_gateway`: The raw TCP real-time client gateway override (useful for testing and typically not needed by most users).  `live_gateway`：原始 TCP 实时客户端网关覆盖（对测试有用，大多数用户通常不需要）。
-> *   `parent_symbols`: The Databento parent symbols to subscribe to instrument definitions for on start. This is a map of Databento dataset keys -> to a sequence of the parent symbols, e.g. `{'GLBX.MDP3', ['ES.FUT', 'ES.OPT']}` (for all E-mini S&P 500 futures and options products).  `parent_symbols`：启动时订阅工具定义的 Databento 父符号。这是 Databento 数据集键到父符号序列的映射，例如 `{'GLBX.MDP3', ['ES.FUT', 'ES.OPT']}`（适用于所有 E-mini S&P 500 期货和期权产品）。
-> *   `instrument_ids`: The instrument IDs to request instrument definitions for on start.  `instrument_ids`：启动时请求工具定义的工具 ID。
-> *   `timeout_initial_load`: The timeout (seconds) to wait for instruments to load (concurrently per dataset).  `timeout_initial_load`：等待工具加载的超时时间（以秒为单位）（每个数据集并发）。
+> *   `parent_symbols`: The Databento parent symbols to subscribe to instrument definitions for on start. This is a map of Databento dataset keys -> to a sequence of the parent symbols, e.g. `{'GLBX.MDP3', ['ES.FUT', 'ES.OPT']}` (for all E-mini S&P 500 futures and options products).  `parent_symbols`：启动时订阅Instrument定义的 Databento 父符号。这是 Databento 数据集键到父符号序列的映射，例如 `{'GLBX.MDP3', ['ES.FUT', 'ES.OPT']}`（适用于所有 E-mini S&P 500 期货和期权产品）。
+> *   `instrument_ids`: The instrument IDs to request instrument definitions for on start.  `instrument_ids`：启动时请求Instrument定义的Instrument ID。
+> *   `timeout_initial_load`: The timeout (seconds) to wait for instruments to load (concurrently per dataset).  `timeout_initial_load`：等待Instrument加载的超时时间（以秒为单位）（每个数据集并发）。
 > *   `mbo_subscriptions_delay`: The timeout (seconds) to wait for MBO/L3 subscriptions (concurrently per dataset). After the timeout the MBO order book feed will start and replay messages from the start of the week which encompasses the initial snapshot and then all deltas.  `mbo_subscriptions_delay`：等待 MBO/L3 订阅的超时时间（以秒为单位）（每个数据集并发）。超时后，MBO 订单簿馈送将启动并从包含初始快照和所有增量的星期一开始重放消息。
