@@ -3,7 +3,7 @@
 
 > Interactive Brokers (IB) is a trading platform providing market access across a wide range of financial instruments, including stocks, options, futures, currencies, bonds, funds, and cryptocurrencies. NautilusTrader offers an adapter to integrate with IB using their Trader Workstation (TWS) API through their Python library, ibapi.
 >
-> 盈透证券 (IB) 是一个交易平台，提供对各种金融工具的市场准入，包括股票、期权、期货、货币、债券、基金和加密货币。NautilusTrader 提供了一个适配器，可以使用其 Python 库 ibapi 通过其交易员工作站 (TWS) API 与 IB 集成。
+> 盈透证券 (IB) 是一个交易平台，提供对各种金融产品的市场准入，包括股票、期权、期货、货币、债券、基金和加密货币。NautilusTrader 提供了一个适配器，可以使用其 Python 库 ibapi 通过其交易员工作站 (TWS) API 与 IB 集成。
 
 > The TWS API serves as an interface to IB's standalone trading applications: TWS and IB Gateway. Both can be downloaded from the IB website. If you haven't installed TWS or IB Gateway yet, refer to the Initial Setup guide. In NautilusTrader, you'll establish a connection to one of these applications via the `InteractiveBrokersClient`.
 >
@@ -101,8 +101,8 @@ print(gateway.container.logs())
 > 适配器包括几个主要组件：
 
 > *   `InteractiveBrokersClient`: Executes TWS API requests using ibapi.  `InteractiveBrokersClient`：使用 ibapi 执行 TWS API 请求。
-> *   `HistoricInteractiveBrokersClient`: Provides methods for retrieving instruments and historical data, useful for backtesting.  `HistoricInteractiveBrokersClient`：提供检索工具和历史数据的方法，对回测很有用。
-> *   `InteractiveBrokersInstrumentProvider`: Retrieves or queries instruments for trading.  `InteractiveBrokersInstrumentProvider`：检索或查询交易工具。
+> *   `HistoricInteractiveBrokersClient`: Provides methods for retrieving instruments and historical data, useful for backtesting.  `HistoricInteractiveBrokersClient`：提供检索金融产品和历史数据的方法，对回测很有用。
+> *   `InteractiveBrokersInstrumentProvider`: Retrieves or queries instruments for trading.  `InteractiveBrokersInstrumentProvider`：检索或查询金融产品。
 > *   `InteractiveBrokersDataClient`: Connects to the Gateway for streaming market data.  `InteractiveBrokersDataClient`：连接到网关以流式传输市场数据。
 > *   `InteractiveBrokersExecutionClient`: Handles account information and executes trades.  `InteractiveBrokersExecutionClient`：处理账户信息并执行交易。
 
@@ -110,7 +110,7 @@ print(gateway.container.logs())
 
 > The `InteractiveBrokersClient` serves as the central component of the IB adapter, overseeing a range of critical functions. These include establishing and maintaining connections, handling API errors, executing trades, and gathering various types of data such as market data, contract/instrument data, and account details.
 >
-> `InteractiveBrokersClient` 充当 IB 适配器的中心组件，负责监督一系列关键功能。这些功能包括建立和维护连接、处理 API 错误、执行交易以及收集各种类型的数据，例如市场数据、合约/工具数据和账户详细信息。
+> `InteractiveBrokersClient` 充当 IB 适配器的中心组件，负责监督一系列关键功能。这些功能包括建立和维护连接、处理 API 错误、执行交易以及收集各种类型的数据，例如市场数据、合约/产品数据和账户详细信息。
 
 > To ensure efficient management of these diverse responsibilities, the `InteractiveBrokersClient` is divided into several specialized mixin classes. This modular approach enhances manageability and clarity. The key subcomponents are:
 >
@@ -119,7 +119,7 @@ print(gateway.container.logs())
 > *   `InteractiveBrokersClientConnectionMixin`: This class is dedicated to managing the connection with TWS/Gateway.  `InteractiveBrokersClientConnectionMixin`：此类专用于管理与 TWS/网关的连接。
 > *   `InteractiveBrokersClientErrorMixin`: It focuses on addressing all encountered errors and warnings.  `InteractiveBrokersClientErrorMixin`：它专注于处理遇到的所有错误和警告。
 > *   `InteractiveBrokersClientAccountMixin`: Responsible for handling requests related to account information and positions.  `InteractiveBrokersClientAccountMixin`：负责处理与账户信息和头寸相关的请求。
-> *   `InteractiveBrokersClientContractMixin`: Handles retrieving contracts (instruments) data.  `InteractiveBrokersClientContractMixin`：处理检索合约（工具）数据。
+> *   `InteractiveBrokersClientContractMixin`: Handles retrieving contracts (instruments) data.  `InteractiveBrokersClientContractMixin`：处理检索合约（产品）数据。
 > *   `InteractiveBrokersClientMarketDataMixin`: Handles market data requests, subscriptions and data processing.  `InteractiveBrokersClientMarketDataMixin`：处理市场数据请求、订阅和数据处理。
 > *   `InteractiveBrokersClientOrderMixin`: Oversees all aspects of order placement and management.  `InteractiveBrokersClientOrderMixin`：监督订单下达和管理的所有方面。
 
@@ -159,9 +159,9 @@ print(gateway.container.logs())
 
 > This configuration ensures that the symbology is explicitly defined and matched with the Interactive Brokers API requirements, providing clear and consistent instrument identification.
 >
-> 此配置确保符号被显式定义并与 Interactive Brokers API 要求相匹配，从而提供清晰一致的工具标识。
+> 此配置确保符号被显式定义并与 Interactive Brokers API 要求相匹配，从而提供清晰一致的产品标识。
 
-## Instruments & Contracts 工具和合约
+## Instruments & Contracts 产品和合约
 
 > In IB, a NautilusTrader `Instrument` is equivalent to a `Contract`. Contracts can be either a basic contract or a more detailed version (`ContractDetails`). The adapter models these using `IBContract` and `IBContractDetails` classes. The latter includes critical data like order types and trading hours, which are absent in the basic contract. As a result, `IBContractDetails` can be converted to an `Instrument` while `IBContract` cannot.
 >
@@ -173,7 +173,7 @@ print(gateway.container.logs())
 
 > It's typically suggested to utilize `strict_symbology=False` (which is the default setting). This provides a cleaner and more intuitive use of `InstrumentId` by employing `load_ids` in the `InteractiveBrokersInstrumentProviderConfig`, following the guidelines established in the Simplified Symbology section. In order to load multiple Instruments, such as Options Instrument without having to specify each strike explicitly, you would need to utilize `load_contracts` with provided instances of `IBContract`.
 >
-> 通常建议使用 `strict_symbology=False`（默认设置）。通过按照简化符号部分中建立的指南在 `InteractiveBrokersInstrumentProviderConfig` 中使用 `load_ids`，这可以更清晰、更直观地使用 `InstrumentId`。为了加载多个工具，例如期权工具，而无需显式指定每个行权价，您需要使用提供的 `IBContract` 实例来利用 `load_contracts`。
+> 通常建议使用 `strict_symbology=False`（默认设置）。通过按照简化符号部分中建立的指南在 `InteractiveBrokersInstrumentProviderConfig` 中使用 `load_ids`，这可以更清晰、更直观地使用 `InstrumentId`。为了加载多个Instrument，例如期权产品，而无需显式指定每个行权价，您需要使用提供的 `IBContract` 实例来利用 `load_contracts`。
 
 ```python
 for_loading_instrument_expiry = IBContract(
@@ -235,7 +235,7 @@ IBContract(secType='CRYPTO', symbol='ETH', exchange='PAXOS', currency='USD')
 
 > Here's an example of retrieving and saving instrument and bar data. A more comprehensive example is available [here](https://github.com/nautechsystems/nautilus_trader/blob/master/examples/backtest/ibkr_bars.py).
 >
-> 以下是检索和保存工具和K线数据的示例。[此处](https://github.com/nautechsystems/nautilus_trader/blob/master/examples/backtest/ibkr_bars.py) 提供了更全面的示例。
+> 以下是检索和保存产品和K线数据的示例。[此处](https://github.com/nautechsystems/nautilus_trader/blob/master/examples/backtest/ibkr_bars.py) 提供了更全面的示例。
 
 ```python
 import datetime
@@ -276,11 +276,11 @@ async def main():
 >
 > 进行实时或模拟交易需要构建和运行 `TradingNode`。此节点包含 `InteractiveBrokersDataClient` 和 `InteractiveBrokersExecutionClient`，它们依赖于 `InteractiveBrokersInstrumentProvider` 运行。
 
-### InstrumentProvider 工具提供程序
+### InstrumentProvider Instrument适配器
 
 > The `InteractiveBrokersInstrumentProvider` class functions as a bridge for accessing financial instrument data from IB. Configurable through `InteractiveBrokersInstrumentProviderConfig`, it enables the customization of various instrument type parameters. Additionally, this provider offers specialized methods to build and retrieve the entire futures and options chains.
 >
-> `InteractiveBrokersInstrumentProvider` 类充当从 IB 访问金融工具数据的桥梁。可以通过 `InteractiveBrokersInstrumentProviderConfig` 进行配置，它可以自定义各种工具类型参数。此外，此提供程序还提供专门的方法来构建和检索整个期货和期权链。
+> `InteractiveBrokersInstrumentProvider` 类充当从 IB 访问金融产品数据的桥梁。可以通过 `InteractiveBrokersInstrumentProviderConfig` 进行配置，它可以自定义各种产品类型参数。此外，此提供程序还提供专门的方法来构建和检索整个期货和期权链。
 
 ```python
 from nautilus_trader.adapters.interactive_brokers.config import InteractiveBrokersInstrumentProviderConfig
@@ -315,7 +315,7 @@ instrument_provider_config = InteractiveBrokersInstrumentProviderConfig(
 
 > `InteractiveBrokersDataClient` interfaces with IB for streaming and retrieving market data. Upon connection, it configures the market data type and loads instruments based on the settings in `InteractiveBrokersInstrumentProviderConfig`. This client can subscribe to and unsubscribe from various market data types, including quote ticks, trade ticks, and bars.
 >
-> `InteractiveBrokersDataClient` 与 IB 交互以流式传输和检索市场数据。连接后，它会配置市场数据类型并根据 `InteractiveBrokersInstrumentProviderConfig` 中的设置加载工具。此客户端可以订阅和取消订阅各种市场数据类型，包括报价、交易和K线。
+> `InteractiveBrokersDataClient` 与 IB 交互以流式传输和检索市场数据。连接后，它会配置市场数据类型并根据 `InteractiveBrokersInstrumentProviderConfig` 中的设置加载产品。此客户端可以订阅和取消订阅各种市场数据类型，包括报价、交易和K线。
 
 > Configurable through `InteractiveBrokersDataClientConfig`, it enables adjustments for handling revised bars, trading hours preferences, and market data types (e.g., `IBMarketDataTypeEnum.REALTIME` or `IBMarketDataTypeEnum.DELAYED_FROZEN`).
 >
