@@ -18,7 +18,7 @@
 
 > *   `BybitHttpClient`: Low-level HTTP API connectivity.  `BybitHttpClient`：低级 HTTP API 连接。
 > *   `BybitWebSocketClient`: Low-level WebSocket API connectivity.  `BybitWebSocketClient`：低级 WebSocket API 连接。
-> *   `BybitInstrumentProvider`: Instrument parsing and loading functionality.  `BybitInstrumentProvider`：工具解析和加载功能。
+> *   `BybitInstrumentProvider`: Instrument parsing and loading functionality.  `BybitInstrumentProvider`：Instrument解析和加载功能。
 > *   `BybitDataClient`: A market data feed manager.  `BybitDataClient`：市场数据馈送管理器。
 > *   `BybitExecutionClient`: An account management and trade execution gateway.  `BybitExecutionClient`：账户管理和交易执行网关。
 > *   `BybitLiveDataClientFactory`: Factory for Bybit data clients (used by the trading node builder).  `BybitLiveDataClientFactory`：Bybit 数据客户端的工厂（由交易节点构建器使用）。
@@ -40,7 +40,7 @@
 
 > A product is an umbrella term for a group of related instrument types.
 >
-> 产品是相关工具类型组的总称。
+> 产品是相关Instrument类型组的总称。
 
 ## note 注意
 
@@ -66,7 +66,7 @@
 
 > To distinguish between different product types on Bybit, the following instrument ID suffix’s are used:
 >
-> 为了区分 Bybit 上的不同产品类型，使用以下工具 ID 后缀：
+> 为了区分 Bybit 上的不同产品类型，使用以下Instrument ID 后缀：
 
 > *   `-SPOT`: Spot cryptocurrencies.  `-SPOT`：现货加密货币。
 > *   `-LINEAR`: Perpetual and futures contracts.  `-LINEAR`：永续合约和期货合约。
@@ -75,7 +75,7 @@
 
 > These suffixes must be appended to the Bybit raw symbol string to identify the specific product type for the instrument ID. For example:
 >
-> 这些后缀必须附加到 Bybit 原始符号字符串以标识工具 ID 的特定产品类型。例如：
+> 这些后缀必须附加到 Bybit 原始符号字符串以标识Instrument ID 的特定产品类型。例如：
 
 > *   The Ether/Tether spot currency pair is identified with `-SPOT`, such as `ETHUSDT-SPOT`.  以太坊/泰达币现货货币对用 `-SPOT` 标识，例如 `ETHUSDT-SPOT`。
 > *   The BTCUSDT perpetual futures contract is identified with `-LINEAR`, such as `BTCUSDT-LINEAR`.  BTCUSDT 永续期货合约用 `-LINEAR` 标识，例如 `BTCUSDT-LINEAR`。
@@ -110,7 +110,7 @@
 
 > Trailing stops on Bybit do not have a client order ID on the venue side (though there is a `venue_order_id`). This is because trailing stops are associated with a netted position for an instrument. Consider the following points when using trailing stops on Bybit:
 >
-> Bybit 上的追踪止损在交易平台端没有客户端订单 ID（尽管有一个 `venue_order_id`）。这是因为追踪止损与工具的净头寸相关联。在 Bybit 上使用追踪止损时，请考虑以下几点：
+> Bybit 上的追踪止损在交易平台端没有客户端订单 ID（尽管有一个 `venue_order_id`）。这是因为追踪止损与Instrument的净头寸相关联。在 Bybit 上使用追踪止损时，请考虑以下几点：
 
 > *   `reduce_only` instruction is available.  可以使用 `reduce_only` 指令。
 > *   When the position associated with a trailing stop is closed, the trailing stop is automatically "deactivated" (closed) on the venue side.  当与追踪止损相关联的头寸平仓时，追踪止损会在交易平台端自动“停用”（关闭）。
