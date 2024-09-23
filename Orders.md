@@ -118,7 +118,7 @@
 
 > An order which is set as `reduce_only` will only ever reduce an existing position on an instrument, and never open a new position (if already flat). The exact behavior of this instruction can vary between exchanges, however the behavior as per the Nautilus SimulatedExchange is typical of a live exchange.
 >
-> 设置为 `reduce_only` 的订单将只减少工具的现有头寸，而从不建立新头寸（如果已经平仓）。此指令的确切行为可能因交易所而异，但是 Nautilus SimulatedExchange 的行为是典型的实时交易所行为。
+> 设置为 `reduce_only` 的订单将只减少Instrument的现有头寸，而从不建立新头寸（如果已经平仓）。此指令的确切行为可能因交易所而异，但是 Nautilus SimulatedExchange 的行为是典型的实时交易所行为。
 
 > *   Order will be canceled if the associated position is closed (becomes flat)  如果相关头寸平仓（变为平仓），则订单将被取消
 > *   Order quantity will be reduced as the associated positions size reduces  订单数量将随着相关头寸规模的减少而减少
@@ -142,8 +142,8 @@
 > *   DOUBLE\_BID\_ASK: The trigger price will be based on the last two consecutive BID or ASK prices as applicable.  双买卖盘：触发价格将基于最后两个连续的买盘或卖盘价格（如适用）。
 > *   LAST\_OR\_BID\_ASK: The trigger price will be based on the LAST or BID/ASK.  最后价或买卖盘：触发价格将基于最后价或买/卖盘。
 > *   MID\_POINT: The trigger price will be based on the mid-point between the BID and ASK.  中间价：触发价格将基于买盘和卖盘的中间价。
-> *   MARK: The trigger price will be based on the exchanges mark price for the instrument.  标记价：触发价格将基于交易所对该工具的标记价格。
-> *   INDEX: The trigger price will be based on the exchanges index price for the instrument.  指数价：触发价格将基于交易所对该工具的指数价格。
+> *   MARK: The trigger price will be based on the exchanges mark price for the instrument.  标记价：触发价格将基于交易所对该Instrument的标记价格。
+> *   INDEX: The trigger price will be based on the exchanges index price for the instrument.  指数价：触发价格将基于交易所对该Instrument的指数价格。
 
 ### Trigger offset type 触发偏移类型
 
@@ -535,59 +535,3 @@ order: TrailingStopLimitOrder = self.order_factory.trailing_stop_limit(
 > See the TrailingStopLimitOrder API Reference for further details.
 >
 > 有关更多详细信息，请参阅 TrailingStopLimitOrder API 参考。
-
-Previous
-Instruments
-Next
-Execution
-Overview
-Terminology
-Execution instructions
-Time in force
-Expire time
-Post-only
-Reduce-only
-Display quantity
-Trigger type
-Trigger offset type
-Contingent orders
-Order factory
-Order Types
-Market
-Limit
-Stop-Market
-Stop-Limit
-Market-To-Limit
-Market-If-Touched
-Limit-If-Touched
-Trailing-Stop-Market
-Trailing-Stop-Limit
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-金融工具
-下一篇
-执行
-概述
-术语
-执行指令
-有效期
-到期时间
-只做市商
-仅减仓
-显示数量
-触发类型
-触发偏移类型
-附带订单
-订单工厂
-订单类型
-市价单
-限价单
-市价止损单
-限价止损单
-市价转限价单
-触价市价单
-触价限价单
-追踪止损市价单
-追踪止损限价单
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
