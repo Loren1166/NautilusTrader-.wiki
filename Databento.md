@@ -99,23 +99,23 @@
 
 > Databento market data includes an `instrument_id` field which is an integer assigned by either the original source venue, or internally by Databento during normalization.
 >
-> Databento 市场数据包括一个 `instrument_id` 字段，它是由原始来源交易场所或 Databento 在规范化期间内部分配的整数。
+> Databento 市场数据包括一个 `instrument_id` 字段，它是由原始来源交易平台或 Databento 在规范化期间内部分配的整数。
 
 > It's important to realize that this is different to the Nautilus `InstrumentId` which is a string made up of a symbol + venue with a period separator i.e. "{symbol}.{venue}".
 >
-> 重要的是要意识到这与 Nautilus `InstrumentId` 不同，后者是由符号 + 交易场所组成的字符串，并使用句点分隔符，即“{symbol}.{venue}”。
+> 重要的是要意识到这与 Nautilus `InstrumentId` 不同，后者是由符号 + 交易平台组成的字符串，并使用句点分隔符，即“{symbol}.{venue}”。
 
 > The Nautilus decoder will use the Databento `raw_symbol` for the Nautilus symbol and an ISO 10383 MIC (Market Identifier Code) from the Databento instrument definition message for the Nautilus venue.
 >
-> Nautilus 解码器将使用 Databento `raw_symbol` 作为 Nautilus 符号，并使用 Databento 工具定义消息中的 ISO 10383 MIC（市场标识符代码）作为 Nautilus 交易场所。
+> Nautilus 解码器将使用 Databento `raw_symbol` 作为 Nautilus 符号，并使用 Databento 工具定义消息中的 ISO 10383 MIC（市场标识符代码）作为 Nautilus 交易平台。
 
 > Databento datasets are identified with a dataset code which is not the same as a venue identifier. You can read more about Databento dataset naming conventions here.
 >
-> Databento 数据集使用与交易场所标识符不同的数据集代码进行标识。您可以在此处阅读有关 Databento 数据集命名约定的更多信息。
+> Databento 数据集使用与交易平台标识符不同的数据集代码进行标识。您可以在此处阅读有关 Databento 数据集命名约定的更多信息。
 
 > Of particular note is for CME Globex MDP 3.0 data (`GLBX.MDP3` dataset code), the following exchanges are all grouped under the `GLBX` venue. These mappings can be determined from the instruments `exchange` field:
 >
-> 特别要注意的是 CME Globex MDP 3.0 数据（`GLBX.MDP3` 数据集代码），以下交易所都归入 `GLBX` 交易场所。这些映射可以从工具的 `exchange` 字段确定：
+> 特别要注意的是 CME Globex MDP 3.0 数据（`GLBX.MDP3` 数据集代码），以下交易所都归入 `GLBX` 交易平台。这些映射可以从工具的 `exchange` 字段确定：
 
 > *   `CBCM`: XCME-XCBT inter-exchange spread.  `CBCM`：XCME-XCBT 交易所间价差。
 > *   `NYUM`: XNYM-DUMX inter-exchange spread.  `NYUM`：XNYM-DUMX 交易所间价差。
@@ -129,7 +129,7 @@
 
 > Other venue MICs can be found in the `venue` field of responses from the `metadata.list_publishers` endpoint.
 >
-> 其他交易场所 MIC 可以在 `metadata.list_publishers` 端点响应的 `venue` 字段中找到。
+> 其他交易平台 MIC 可以在 `metadata.list_publishers` 端点响应的 `venue` 字段中找到。
 
 ## Timestamps 时间戳
 
