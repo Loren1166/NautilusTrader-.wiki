@@ -26,7 +26,7 @@
 
 > A synthetic instrument is composed of a combination of two or more component instruments (which can include instruments from multiple venues), as well as a "derivation formula". Utilizing the dynamic expression engine powered by the `evalexpr` Rust crate, the platform can evaluate the formula to calculate the latest synthetic price tick from the incoming component instrument prices.
 >
-> 合成交易品种由两个或多个成分标的（可以包括来自多个交易平台的工具）以及“派生公式”的组合组成。利用由 `evalexpr` Rust crate 提供支持的动态表达式引擎，该平台可以评估公式以根据传入的成分标的价格计算最新的合成价格。
+> 合成交易品种由两个或多个成分标的（可以包括来自多个交易平台的标的）以及“派生公式”的组合组成。利用由 `evalexpr` Rust crate 提供支持的动态表达式引擎，该平台可以评估公式以根据传入的成分标的价格计算最新的合成价格。
 
 > See the evalexpr documentation for a full description of available features, operators and precedence.
 >
@@ -42,7 +42,7 @@
 
 > The following example demonstrates the creation of a new synthetic instrument with an actor/strategy. This synthetic instrument will represent a simple spread between Bitcoin and Ethereum spot prices on Binance. For this example, it is assumed that spot instruments for `BTCUSDT.BINANCE` and `ETHUSDT.BINANCE` are already present in the cache.
 >
-> 以下示例演示了如何使用参与者/策略创建新的合成交易品种。此合成交易品种将表示 Binance 上比特币和以太坊现货价格之间的简单价差。对于此示例，假设 `BTCUSDT.BINANCE` 和 `ETHUSDT.BINANCE` 的现货工具已存在于缓存中。
+> 以下示例演示了如何使用参与者/策略创建新的合成交易品种。此合成交易品种将表示 Binance 上比特币和以太坊现货价格之间的简单价差。对于此示例，假设 `BTCUSDT.BINANCE` 和 `ETHUSDT.BINANCE` 的现货Instrument已存在于缓存中。
 
 ```python
 from nautilus_trader.model.instruments import SyntheticInstrument
@@ -104,7 +104,7 @@ synthetic.change_formula(new_formula)
 self.update_synthetic(synthetic)
 ```
 
-## Trigger instrument IDs 触发工具 ID
+## Trigger instrument IDs 触发Instrument ID
 
 > The platform allows for emulated orders to be triggered based on synthetic instrument prices. In the following example, we build upon the previous one to submit a new emulated order. This order will be retained in the emulator until a trigger from synthetic quote ticks releases it. It will then be submitted to Binance as a `MARKET` order:
 >
@@ -145,14 +145,3 @@ Updating formulas
 Trigger instrument IDs
 Error handling
 © 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-模拟订单
-下一篇
-投资组合统计
-公式
-订阅
-更新公式
-触发工具 ID
-错误处理
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
