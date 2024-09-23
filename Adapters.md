@@ -2,7 +2,7 @@
 
 > The NautilusTrader design integrates data providers and/or trading venues through adapter implementations, these can be found in the top level `adapters` subpackage.
 >
-> NautilusTrader 设计通过适配器实现集成了数据提供程序和/或交易场所，这些可以在顶层 `adapters` 子包中找到。
+> NautilusTrader 设计通过适配器实现集成了数据提供程序和/或交易平台，这些可以在顶层 `adapters` 子包中找到。
 
 > An integrations adapter is typically comprised of the following main components:
 >
@@ -18,7 +18,7 @@
 
 > Instrument providers do as their name suggests - instantiating Nautilus `Instrument` objects by parsing the publisher or venues raw API.
 >
-> 工具提供程序顾名思义 - 通过解析发布者或交易场所的原始 API 来实例化 Nautilus `Instrument` 对象。
+> 工具提供程序顾名思义 - 通过解析发布者或交易平台的原始 API 来实例化 Nautilus `Instrument` 对象。
 
 > The use cases for the instruments available from an `InstrumentProvider` are either:
 >
