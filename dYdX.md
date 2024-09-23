@@ -228,4 +228,4 @@ config = TradingNodeConfig(
 
 > Order books can be maintained at full depth or top-of-book quotes depending on the subscription. The venue does not provide quote ticks, but the adapter subscribes to order book deltas and sends new quote ticks to the DataEngine when there is a top-of-book price or size change.
 >
-> 订单簿可以根据订阅维护完整深度或最佳报价。交易场所不提供报价，但适配器订阅订单簿增量，并在最佳报价或规模发生变化时向 DataEngine 发送新的报价。
+> 订单簿可以根据订阅维护完整深度或最佳报价。交易平台不提供报价，但适配器订阅订单簿增量，并在最佳报价或规模发生变化时向 DataEngine 发送新的报价。
