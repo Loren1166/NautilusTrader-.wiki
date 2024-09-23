@@ -8,8 +8,8 @@
 >
 > 此适配器的功能包括：
 
-> *   Loading historical data from DBN files and decoding into Nautilus objects for backtesting or writing to the data catalog.  从 DBN 文件加载历史数据并解码为 Nautilus 对象，用于回溯测试或写入数据目录。
-> *   Requesting historical data which is decoded to Nautilus objects to support live trading and backtesting.  请求解码为 Nautilus 对象的历史数据以支持实时交易和回溯测试。
+> *   Loading historical data from DBN files and decoding into Nautilus objects for backtesting or writing to the data catalog.  从 DBN 文件加载历史数据并解码为 Nautilus 对象，用于回测或写入数据目录。
+> *   Requesting historical data which is decoded to Nautilus objects to support live trading and backtesting.  请求解码为 Nautilus 对象的历史数据以支持实时交易和回测。
 > *   Subscribing to real-time data feeds which are decoded to Nautilus objects to support live trading and sandbox environments.  订阅实时数据馈送，这些数据馈送被解码为 Nautilus 对象以支持实时交易和沙盒环境。
 
 ## tip 提示
@@ -280,18 +280,18 @@ self.request_data(
 
 > When backtesting with Databento DBN data, there are two options:
 >
-> 使用 Databento DBN 数据进行回溯测试时，有两个选项：
+> 使用 Databento DBN 数据进行回测时，有两个选项：
 
 > *   Store the data in DBN (.dbn.zst) format files and decode to Nautilus objects on every run.  将数据存储在 DBN (.dbn.zst) 格式文件中，并在每次运行时解码为 Nautilus 对象。
 > *   Convert the DBN files to Nautilus objects and then write to the data catalog once (stored as Nautilus Parquet format on disk).  将 DBN 文件转换为 Nautilus 对象，然后将其写入数据目录一次（以 Nautilus Parquet 格式存储在磁盘上）。
 
 > Whilst the DBN -> Nautilus decoder is implemented in Rust and has been optimized, the best performance for backtesting will be achieved by writing the Nautilus objects to the data catalog, which performs the decoding step once.
 >
-> 虽然 DBN -> Nautilus 解码器是用 Rust 实现的并且已经过优化，但通过将 Nautilus 对象写入数据目录可以实现回溯测试的最佳性能，该目录执行一次解码步骤。
+> 虽然 DBN -> Nautilus 解码器是用 Rust 实现的并且已经过优化，但通过将 Nautilus 对象写入数据目录可以实现回测的最佳性能，该目录执行一次解码步骤。
 
 > DataFusion provides a query engine backend to efficiently load and stream the Nautilus Parquet data from disk, which achieves extremely high through-put (at least an order of magnitude faster than converting DBN -> Nautilus on the fly for every backtest run).
 >
-> DataFusion 提供了一个查询引擎后端，可以有效地从磁盘加载和流式传输 Nautilus Parquet 数据，这可以实现极高的吞吐量（至少比每次回溯测试运行时动态转换 DBN -> Nautilus 快一个数量级）。
+> DataFusion 提供了一个查询引擎后端，可以有效地从磁盘加载和流式传输 Nautilus Parquet 数据，这可以实现极高的吞吐量（至少比每次回测运行时动态转换 DBN -> Nautilus 快一个数量级）。
 
 ## note 注意
 
@@ -305,7 +305,7 @@ self.request_data(
 >
 > 您可以使用 `DatabentoDataLoader` 类加载 DBN 文件并将记录转换为 Nautilus 对象。这样做的主要目的有两个：
 
-> *   Pass the converted data to `BacktestEngine.add_data` directly for backtesting.  将转换后的数据直接传递给 `BacktestEngine.add_data` 以进行回溯测试。
+> *   Pass the converted data to `BacktestEngine.add_data` directly for backtesting.  将转换后的数据直接传递给 `BacktestEngine.add_data` 以进行回测。
 > *   Pass the converted data to `ParquetDataCatalog.write_data` for later streaming use with a `BacktestNode`.  将转换后的数据传递给 `ParquetDataCatalog.write_data`，以便稍后与 `BacktestNode` 一起用于流式传输。
 
 #### DBN data to a BacktestEngine DBN 数据到 BacktestEngine
@@ -447,53 +447,3 @@ node.build()
 > *   `instrument_ids`: The instrument IDs to request instrument definitions for on start.  `instrument_ids`：启动时请求工具定义的工具 ID。
 > *   `timeout_initial_load`: The timeout (seconds) to wait for instruments to load (concurrently per dataset).  `timeout_initial_load`：等待工具加载的超时时间（以秒为单位）（每个数据集并发）。
 > *   `mbo_subscriptions_delay`: The timeout (seconds) to wait for MBO/L3 subscriptions (concurrently per dataset). After the timeout the MBO order book feed will start and replay messages from the start of the week which encompasses the initial snapshot and then all deltas.  `mbo_subscriptions_delay`：等待 MBO/L3 订阅的超时时间（以秒为单位）（每个数据集并发）。超时后，MBO 订单簿馈送将启动并从包含初始快照和所有增量的星期一开始重放消息。
-
-Previous
-Bybit
-Next
-dYdX
-Overview
-Databento documentation
-Databento Binary Encoding (DBN)
-Supported schemas
-Instrument IDs and symbology
-Timestamps
-Data types
-Instrument definitions
-MBO (market by order)
-MBP-1 (market by price, top-of-book)
-OHLCV (bar aggregates)
-Imbalance & Statistics
-Performance considerations
-Loading DBN data
-DBN data to a BacktestEngine
-DBN data to a ParquetDataCatalog
-Real-time client architecture
-Configuration
-Configuration parameters
-© 2024 Nautech Systems Pty Ltd. All rights reserved.
-
-上一篇
-Bybit
-下一篇
-dYdX
-概述
-Databento 文档
-Databento 二进制编码 (DBN)
-支持的架构
-工具 ID 和符号
-时间戳
-数据类型
-工具定义
-MBO（按订单排列的市场）
-MBP-1（按价格排列的市场，最佳报价）
-OHLCV（柱状图聚合）
-不平衡和统计
-性能注意事项
-加载 DBN 数据
-DBN 数据到 BacktestEngine
-DBN 数据到 ParquetDataCatalog
-实时客户端架构
-配置
-配置参数
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
