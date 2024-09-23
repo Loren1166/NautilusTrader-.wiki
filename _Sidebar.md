@@ -46,7 +46,7 @@
 <details>
   <summary><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Tutorials">教程 (Tutorials)</a></summary>
   <ul>
-    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Backtest:-FX-bar-data">回测: 外汇柱状图数据 (Backtest: FX bar data)</a></li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Backtest:-FX-bar-data">回测: 外汇K线数据 (Backtest: FX bar data)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Backtest:-Binance-OrderBook-data">回测: Binance 订单簿数据 (Backtest: Binance OrderBook data)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Databento-data-catalog-Databento">Databento 数据目录 (Databento data catalog)</a></li>
   </ul>
