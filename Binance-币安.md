@@ -1420,6 +1420,75 @@ def ts_init(self) -> int:
     """
     ...
 
+@staticmethod
+def from_dict(values: dict[str, Any]) -> BinanceTicker:
+    """
+    Return a Binance Spot/Margin ticker parsed from the given values.
+
+    Parameters
+    ----------
+    values : dict[*str, Any]
+        The values for initialization.
+        # 初始化的值。
+
+    Returns
+    -------
+    BinanceTicker
+
+    """
+    ...
+
+@staticmethod
+def to_dict(obj: BinanceTicker) -> dict[str, Any]:
+    """
+    Return a dictionary representation of this object.
+
+    Returns
+    -------
+    dict[str, Any]
+
+    """
+    ...
+
+@classmethod
+def fully_qualified_name(cls) -> str:
+    """
+    Return the fully qualified name for the Data class.
+
+    Returns
+    -------
+    str
+
+    """
+    ...
+
+@classmethod
+def is_signal(cls, name: str = "") -> bool:
+    """
+    Determine if the current class is a signal type, optionally checking for a specific signal name.
+
+    Parameters
+    ----------
+    name : str, optional
+        The specific signal name to check. If name not provided or if an empty string is passed,
+        the method checks whether the class name indicates a general signal type. If name is
+        provided, the method checks if the class name corresponds to that specific signal.
+        # 要检查的特定信号名称。如果未提供名称或传递空字符串，则该方法检查类名是否指示
+        # 一般信号类型。如果提供了名称，则该方法检查类名是否对应于该特定信号。
+
+    Returns
+    -------
+    bool
+        True if the class name matches the signal type or the specific signal name, otherwise False.
+        # 如果类名与信号类型或特定信号名称匹配，则为 True，否则为 False。
+
+    """
+    ...
+```
+
+
+
+
 ## Futures 期货
 
 ### Data 数据
