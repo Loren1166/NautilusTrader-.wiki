@@ -6,7 +6,7 @@
 
 > *   Enabling Actor and Strategy components to subscribe to quote or trade feeds.  使参与者和策略组件能够订阅报价或交易源。
 > *   Triggering emulated orders.  触发模拟订单。
-> *   Constructing bars from synthetic quotes or trades.  从合成报价或交易构造柱状图。
+> *   Constructing bars from synthetic quotes or trades.  从合成报价或交易构造K线。
 
 > Synthetic instruments cannot be traded directly, as they are constructs that only exist locally within the platform. They serve as analytical tools, providing useful metrics based on their component instruments.
 >
