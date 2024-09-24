@@ -2164,6 +2164,625 @@ class CurrencyPair(Instrument):
 ```
 
 
+## class Equity 股票
+```python
+class Equity(Instrument):
+    """
+    Equity(InstrumentId instrument_id, Symbol raw_symbol, Currency currency, int price_precision, Price price_increment, Quantity lot_size, uint64_t ts_event, uint64_t ts_init, unicode isin: str | None = None, margin_init: Decimal | None = None, margin_maint: Decimal | None = None, maker_fee: Decimal | None = None, taker_fee: Decimal | None = None, max_quantity: Quantity | None = None, min_quantity: Quantity | None = None, dict info=None)
+
+    Represents a generic Equity instrument. 
+    表示一个通用的股票工具。
+
+    Parameters:
+        instrument_id (InstrumentId) – The instrument ID. 
+        instrument_id (InstrumentId) - 金融工具ID。
+        raw_symbol (Symbol) – The raw/local/native symbol for the instrument, assigned by the venue. 
+        raw_symbol (Symbol) - 金融工具的原始/本地/原生代码，由交易场所分配。
+        currency (Currency) – The futures contract currency. 
+        currency (Currency) - 期货合约货币。
+        price_precision (int) – The price decimal precision. 
+        price_precision (int) - 价格的小数精度。
+        price_increment (Decimal) – The minimum price increment (tick size). 
+        price_increment (Decimal) - 最小价格增量（tick 规模）。
+        lot_size (Quantity) – The rounded lot unit size (standard/board). 
+        lot_size (Quantity) - 舍入后的 lot 单位规模（标准/板）。
+        isin (str , optional) – The instruments International Securities Identification Number (ISIN). 
+        isin (str，可选) - 金融工具的国际证券识别码（ISIN）。
+        margin_init (Decimal , optional) – The initial (order) margin requirement in percentage of order value. 
+        margin_init (Decimal，可选) - 初始（订单）保证金要求，以订单价值的百分比表示。
+        margin_maint (Decimal , optional) – The maintenance (position) margin in percentage of position value. 
+        margin_maint (Decimal，可选) - 维持（头寸）保证金，以头寸价值的百分比表示。
+        maker_fee (Decimal , optional) – The fee rate for liquidity makers as a percentage of order value. 
+        maker_fee (Decimal，可选) - 流动性提供者的费用率，以订单价值的百分比表示。
+        taker_fee (Decimal , optional) – The fee rate for liquidity takers as a percentage of order value. 
+        taker_fee (Decimal，可选) - 流动性接受者的费用率，以订单价值的百分比表示。
+        ts_event (uint64_t) – UNIX timestamp (nanoseconds) when the data event occurred. 
+        ts_event (uint64_t) - 数据事件发生时的 UNIX 时间戳（纳秒）。
+        ts_init (uint64_t) – UNIX timestamp (nanoseconds) when the data object was initialized. 
+        ts_init (uint64_t) - 数据对象初始化时的 UNIX 时间戳（纳秒）。
+        info (dict *[*str , object ] , optional) – The additional instrument information. 
+        info (dict *[*str , object ]，可选) - 附加的金融工具信息。
+    Raises:
+        ValueError – If price_precision is negative (< 0). 
+        ValueError - 如果 price_precision 为负数 (< 0)。
+        ValueError – If price_increment is not positive (> 0). 
+        ValueError - 如果 price_increment 不为正数 (> 0)。
+        ValueError – If lot_size is not positive (> 0). 
+        ValueError - 如果 lot 规模不为正数 (> 0)。
+        ValueError – If isin is not None and not a valid string. 
+        ValueError - 如果 isin 不为 None 且不是有效的字符串。
+    """
+
+    def __init__(
+        self,
+        instrument_id: "InstrumentId",
+        raw_symbol: "Symbol",
+        currency: "Currency",
+        price_precision: int,
+        price_increment: "Price",
+        lot_size: "Quantity",
+        ts_event: int,
+        ts_init: int,
+        isin: str | None = None,
+        margin_init: "Decimal" | None = None,
+        margin_maint: "Decimal" | None = None,
+        maker_fee: "Decimal" | None = None,
+        taker_fee: "Decimal" | None = None,
+        max_quantity: "Quantity" | None = None,
+        min_quantity: "Quantity" | None = None,
+        info: dict | None = None,
+    ) -> None:
+        ...
+
+    @property
+    def asset_class(self) -> "AssetClass":
+        """
+        The asset class of the instrument. 
+        金融工具的资产类别。
+
+        Returns:
+            AssetClass
+        """
+        ...
+
+    @staticmethod
+    def base_from_dict(values: dict) -> "Instrument":
+        """
+        Return an instrument from the given initialization values. 
+        从给定的初始化值返回一个金融工具。
+
+        Parameters:
+            values (dict *[*str , object ]) – The values to initialize the instrument with. 
+            values (dict *[*str , object ]) - 用于初始化金融工具的值。
+        Return type:
+            Instrument
+        """
+        ...
+
+    @staticmethod
+    def base_to_dict(obj: "Instrument"):
+        """
+        Return a dictionary representation of this object. 
+        返回此对象的字典表示形式。
+
+        Return type:
+            dict[str, object]
+        """
+        ...
+
+    def calculate_base_quantity(self, quantity: "Quantity", last_px: "Price") -> "Quantity":
+        """
+        Calculate the base asset quantity from the given quote asset quantity and last price. 
+        根据给定的报价资产数量和最新价格计算基础资产数量。
+
+        Parameters:
+            quantity (Quantity) – The quantity to convert from. 
+            quantity (Quantity) - 要转换的数量。
+            last_px (Price) – The last price for the instrument. 
+            last_px (Price) - 金融工具的最新价格。
+        Return type:
+            Quantity
+        """
+        ...
+
+    @staticmethod
+    def from_dict(values: dict) -> "Instrument":
+        """
+        Return an instrument from the given initialization values. 
+        从给定的初始化值返回一个金融工具。
+
+        Parameters:
+            values (dict *[*str , object ]) – The values to initialize the instrument with. 
+            values (dict *[*str , object ]) - 用于初始化金融工具的值。
+        Return type:
+            Equity
+        """
+        ...
+
+    @staticmethod
+    def from_pyo3(pyo3_instrument) -> "Equity":
+        """
+        Return legacy Cython equity instrument converted from the given pyo3 Rust object. 
+        返回从给定的 pyo3 Rust 对象转换而来的旧版 Cython 股票工具。
+
+        Parameters:
+            pyo3_instrument (nautilus_pyo3.Equity) – The pyo3 Rust equity instrument to convert from. 
+            pyo3_instrument (nautilus_pyo3.Equity) - 要转换的 pyo3 Rust 股票工具。
+        Return type:
+            Equity
+        """
+        ...
+
+    @classmethod
+    def fully_qualified_name(cls) -> str:
+        """
+        Return the fully qualified name for the Data class. 
+        返回数据类的完全限定名称。
+
+        Return type:
+            str
+        """
+        ...
+
+    def get_base_currency(self) -> "Currency" or None:
+        """
+        Return the instruments base currency (if applicable). 
+        返回金融工具的基础货币（如果适用）。
+
+        Return type:
+            Currency or None
+        """
+        ...
+
+    def get_settlement_currency(self) -> "Currency":
+        """
+        Return the currency used to settle a trade of the instrument. 
+        返回用于结算金融工具交易的货币。
+
+        Standard linear instruments = quote_currency 
+        标准线性金融工具 = quote_currency
+        Inverse instruments = base_currency 
+        反向金融工具 = base_currency
+        Quanto instruments = settlement_currency 
+        Quanto 金融工具 = settlement_currency
+        Return type:
+            Currency
+        """
+        ...
+
+    @property
+    def id(self) -> "InstrumentId":
+        """
+        The instrument ID. 
+        金融工具 ID。
+
+        Returns:
+            InstrumentId
+        """
+        ...
+
+    @property
+    def info(self) -> dict[str, object]:
+        """
+        The raw info for the instrument. 
+        金融工具的原始信息。
+
+        Returns:
+            dict[str, object]
+        """
+        ...
+
+    @property
+    def instrument_class(self) -> "InstrumentClass":
+        """
+        The class of the instrument. 
+        金融工具的类别。
+
+        Returns:
+            InstrumentClass
+        """
+        ...
+
+    @property
+    def is_inverse(self) -> "Currency":
+        """
+        If the quantity is expressed in quote currency. 
+        如果数量以报价货币表示。
+
+        Returns:
+            Currency
+        """
+        ...
+
+    @classmethod
+    def is_signal(cls, name: str = "") -> bool:
+        """
+        Determine if the current class is a signal type, optionally checking for a specific signal name. 
+        确定当前类是否为信号类型，可以选择检查特定的信号名称。
+
+        Parameters:
+            name (str , optional) – The specific signal name to check. If name not provided or if an empty string is passed, the method checks whether the class name indicates a general signal type. If name is provided, the method checks if the class name corresponds to that specific signal. 
+            name (str，可选) - 要检查的特定信号名称。如果没有提供名称或传递空字符串，则该方法会检查类名是否指示通用信号类型。如果提供了名称，则该方法会检查类名是否对应于该特定信号。
+        Returns:
+            True if the class name matches the signal type or the specific signal name, otherwise False. 
+            如果类名与信号类型或特定信号名称匹配，则返回 True，否则返回 False。
+        Return type:
+            bool
+        """
+        ...
+
+    @property
+    def isin(self) -> str or None:
+        """
+        The instruments International Securities Identification Number (ISIN). 
+        金融工具的国际证券识别码（ISIN）。
+
+        Returns:
+            str or None
+        """
+        ...
+
+    @property
+    def lot_size(self) -> "Quantity" or None:
+        """
+        The rounded lot unit size (standard/board) for the instrument. 
+        金融工具的舍入后的 lot 单位规模（标准/板）。
+
+        Returns:
+            Quantity or None
+        """
+        ...
+
+    def make_price(self, value) -> "Price":
+        """
+        Return a new price from the given value using the instruments price precision. 
+        使用金融工具的价格精度从给定值返回一个新的价格。
+
+        Parameters:
+            value (integer , float , str or Decimal) – The value of the price. 
+            value (integer , float , str 或 Decimal) - 价格的值。
+        Return type:
+            Price
+        """
+        ...
+
+    def make_qty(self, value) -> "Quantity":
+        """
+        Return a new quantity from the given value using the instruments size precision. 
+        使用金融工具的规模精度从给定值返回一个新的数量。
+
+        Parameters:
+            value (integer , float , str or Decimal) – The value of the quantity. 
+            value (integer , float , str 或 Decimal) - 数量的值。
+        Return type:
+            Quantity
+        Raises:
+            ValueError – If a non zero value is rounded to zero due to the instruments size increment or size precision. 
+            ValueError - 如果由于金融工具的规模增量或规模精度，非零值被舍入为零。
+        """
+        ...
+
+    @property
+    def maker_fee(self) -> "Decimal":
+        """
+        The fee rate for liquidity makers as a percentage of order value (where 1.0 is 100%). 
+        流动性提供者的费用率，以订单价值的百分比表示（其中 1.0 为 100%）。
+
+        Returns:
+            Decimal
+        """
+        ...
+
+    @property
+    def margin_init(self) -> "Decimal":
+        """
+        The initial (order) margin rate for the instrument. 
+        金融工具的初始（订单）保证金率。
+
+        Returns:
+            Decimal
+        """
+        ...
+
+    @property
+    def margin_maint(self) -> "Decimal":
+        """
+        The maintenance (position) margin rate for the instrument. 
+        金融工具的维持（头寸）保证金率。
+
+        Returns:
+            Decimal
+        """
+        ...
+
+    @property
+    def max_notional(self) -> "Money" or None:
+        """
+        The maximum notional order value for the instrument. 
+        金融工具的最大名义订单价值。
+
+        Returns:
+            Money or None
+        """
+        ...
+
+    @property
+    def max_price(self) -> "Price" or None:
+        """
+        The maximum printable price for the instrument. 
+        金融工具的最大可打印价格。
+
+        Returns:
+            Price or None
+        """
+        ...
+
+    @property
+    def max_quantity(self) -> "Quantity" or None:
+        """
+        The maximum order quantity for the instrument. 
+        金融工具的最大订单数量。
+
+        Returns:
+            Quantity or None
+        """
+        ...
+
+    @property
+    def min_notional(self) -> "Money" or None:
+        """
+        The minimum notional order value for the instrument. 
+        金融工具的最小名义订单价值。
+
+        Returns:
+            Money or None
+        """
+        ...
+
+    @property
+    def min_price(self) -> "Price" or None:
+        """
+        The minimum printable price for the instrument. 
+        金融工具的最小可打印价格。
+
+        Returns:
+            Price or None
+        """
+        ...
+
+    @property
+    def min_quantity(self) -> "Quantity" or None:
+        """
+        The minimum order quantity for the instrument. 
+        金融工具的最小订单数量。
+
+        Returns:
+            Quantity or None
+        """
+        ...
+
+    @property
+    def multiplier(self) -> "Quantity":
+        """
+        The contract multiplier for the instrument (determines tick value). 
+        金融工具的合约乘数（决定 tick 值）。
+
+        Returns:
+            Quantity
+        """
+        ...
+
+    def next_ask_price(self, value: float, num_ticks: int = 0) -> "Price":
+        """
+        Return the price n ask ticks away from value. 
+        返回距离 value n 个 ask ticks 的价格。
+
+        If a given price is between two ticks, n=0 will find the nearest ask tick. 
+        如果给定的价格位于两个 ticks 之间，则 n=0 将找到最近的 ask tick。
+
+        Parameters:
+            value (double) – The reference value. 
+            value (double) - 参考值。
+            num_ticks (int , default 0) – The number of ticks to move. 
+            num_ticks (int，默认 0) - 要移动的 ticks 数量。
+        Return type:
+            Price
+        Raises:
+            ValueError – If a tick scheme is not initialized. 
+            ValueError - 如果未初始化 tick 方案。
+        """
+        ...
+
+    def next_bid_price(self, value: float, num_ticks: int = 0) -> "Price":
+        """
+        Return the price n bid ticks away from value. 
+        返回距离 value n 个 bid ticks 的价格。
+
+        If a given price is between two ticks, n=0 will find the nearest bid tick. 
+        如果给定的价格位于两个 ticks 之间，则 n=0 将找到最近的 bid tick。
+
+        Parameters:
+            value (double) – The reference value. 
+            value (double) - 参考值。
+            num_ticks (int , default 0) – The number of ticks to move. 
+            num_ticks (int，默认 0) - 要移动的 ticks 数量。
+        Return type:
+            Price
+        Raises:
+            ValueError – If a tick scheme is not initialized. 
+            ValueError - 如果未初始化 tick 方案。
+        """
+        ...
+
+    def notional_value(
+        self, quantity: "Quantity", price: "Price", use_quote_for_inverse: bool = False
+    ) -> "Money":
+        """
+        Calculate the notional value. 
+        计算名义价值。
+
+        Result will be in quote currency for standard instruments, or base currency for inverse instruments. 
+        结果将以标准工具的报价货币或反向工具的基础货币表示。
+
+        Parameters:
+            quantity (Quantity) – The total quantity. 
+            quantity (Quantity) - 总数量。
+            price (Price) – The price for the calculation. 
+            price (Price) - 用于计算的价格。
+            use_quote_for_inverse (bool) – If inverse instrument calculations use quote currency (instead of base). 
+            use_quote_for_inverse (bool) - 如果反向工具计算使用报价货币（而不是基础货币）。
+        Return type:
+            Money
+        """
+        ...
+
+    @property
+    def price_increment(self) -> "Price":
+        """
+        The minimum price increment or tick size for the instrument. 
+        金融工具的最小价格增量或 tick 规模。
+
+        Returns:
+            Price
+        """
+        ...
+
+    @property
+    def price_precision(self) -> int:
+        """
+        The price precision of the instrument. 
+        金融工具的价格精度。
+
+        Returns:
+            int
+        """
+        ...
+
+    @property
+    def quote_currency(self) -> "Currency":
+        """
+        The quote currency for the instrument. 
+        金融工具的报价货币。
+
+        Returns:
+            Currency
+        """
+        ...
+
+    @property
+    def raw_symbol(self) -> "Symbol":
+        """
+        The raw/local/native symbol for the instrument, assigned by the venue. 
+        金融工具的原始/本地/原生代码，由交易场所分配。
+
+        Returns:
+            Symbol
+        """
+        ...
+
+    @property
+    def size_increment(self) -> "Quantity":
+        """
+        The minimum size increment for the instrument. 
+        金融工具的最小规模增量。
+
+        Returns:
+            Quantity
+        """
+        ...
+
+    @property
+    def size_precision(self) -> int:
+        """
+        The size precision of the instrument. 
+        金融工具的规模精度。
+
+        Returns:
+            int
+        """
+        ...
+
+    @property
+    def symbol(self) -> "Symbol":
+        """
+        Return the instruments ticker symbol. 
+        返回金融工具的代码。
+
+        Return type:
+            Symbol
+        """
+        ...
+
+    @property
+    def taker_fee(self) -> "Decimal":
+        """
+        The fee rate for liquidity takers as a percentage of order value (where 1.0 is 100%). 
+        流动性接受者的费用率，以订单价值的百分比表示（其中 1.0 为 100%）。
+
+        Returns:
+            Decimal
+        """
+        ...
+
+    @property
+    def tick_scheme_name(self) -> str or None:
+        """
+        The tick scheme name. 
+        tick 方案的名称。
+
+        Returns:
+            str or None
+        """
+        ...
+
+    @staticmethod
+    def to_dict(obj: "Instrument") -> dict[str, object]:
+        """
+        Return a dictionary representation of this object. 
+        返回此对象的字典表示形式。
+
+        Return type:
+            dict[str, object]
+        """
+        ...
+
+    @property
+    def ts_event(self) -> int:
+        """
+        UNIX timestamp (nanoseconds) when the data event occurred. 
+        数据事件发生时的 UNIX 时间戳（纳秒）。
+
+        Returns:
+            uint64_t
+        """
+        ...
+
+    @property
+    def ts_init(self) -> int:
+        """
+        UNIX timestamp (nanoseconds) when the object was initialized. 
+        对象初始化时的 UNIX 时间戳（纳秒）。
+
+        Returns:
+            uint64_t
+        """
+        ...
+
+    @property
+    def venue(self) -> "Venue":
+        """
+        Return the instruments trading venue. 
+        返回金融工具的交易场所。
+
+        Return type:
+            Venue
+        """
+        ...
+```
+
+
+
+
 
 
 
