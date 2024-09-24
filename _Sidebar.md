@@ -87,7 +87,7 @@
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Config">配置 (Config)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Core">核心 (Core)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Data-%E6%95%B0%E6%8D%AE">数据 (Data)</a></li>
-    <li>执行 (Execution)</li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Execution-%E6%89%A7%E8%A1%8C">执行 (Execution)</a></li>
     <li>指标 (Indicators)</li>
     <li>实时 (Live)</li>
     <li>
