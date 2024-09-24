@@ -98,8 +98,8 @@
           <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Data3">数据 (Data)</a></li>
           <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Events">事件 (Events)</a></li>
           <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Identifiers">标识符 (Identifiers)</a></li>
-          <li>交易标的配置工具 (Instruments)</li>
-          <li>对象 (Objects)</li>
+          <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Instruments--%E9%87%91%E8%9E%8D%E5%B7%A5%E5%85%B7">交易标的配置工具 (Instruments)</a></li>
+          <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Objects">对象 (Objects)</a></li>
           <li>订单 (Orders)</li>
           <li>持仓 (Position)</li>
           <li>滴答方案 (Tick Scheme)</li>
