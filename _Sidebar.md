@@ -84,7 +84,7 @@
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Backtest">回测 (Backtest)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Cache">缓存 (Cache)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Common">常用 (Common)</a></li>
-    <li>配置 (Config)</li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Config">配置 (Config)</a></li>
     <li>核心 (Core)</li>
     <li>数据 (Data)</li>
     <li>执行 (Execution)</li>
