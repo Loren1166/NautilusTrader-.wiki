@@ -1875,7 +1875,7 @@ class Actor(Component):
         """
         Unsubscribe from an OrderBook at a specified interval for the given instrument ID.
 
-        以指定的间隔取消订阅给定金融工具 ID 的订单簿。
+        以指定的间隔取消订阅给定Instrument ID 的订单簿。
 
         The interval must match the previously subscribed interval.
 
@@ -1884,11 +1884,11 @@ class Actor(Component):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The order book instrument to subscribe to.
-            instrument_id (InstrumentId) - 要订阅的订单簿金融工具。
+            instrument_id (InstrumentId) - 要订阅的订单簿Instrument。
             interval_ms (int) – The order book snapshot interval in milliseconds.
             interval_ms (int) - 订单簿快照间隔（以毫秒为单位）。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的场所推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的场所推断出来。
         """
         ...
 
@@ -1896,14 +1896,14 @@ class Actor(Component):
         """
         Unsubscribe the order book deltas stream for the given instrument ID.
 
-        取消订阅给定金融工具 ID 的订单簿增量流。
+        取消订阅给定Instrument ID 的订单簿增量流。
 
         Parameters:
         参数：
             instrument_id (InstrumentId) – The order book instrument to subscribe to.
-            instrument_id (InstrumentId) - 要订阅的订单簿金融工具。
+            instrument_id (InstrumentId) - 要订阅的订单簿Instrument。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的场所推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的场所推断出来。
         """
         ...
 
@@ -1911,14 +1911,14 @@ class Actor(Component):
         """
         Unsubscribe from streaming QuoteTick data for the given instrument ID.
 
-        取消订阅给定金融工具 ID 的流式报价 Tick 数据。
+        取消订阅给定Instrument ID 的流式报价 Tick 数据。
 
         Parameters:
         参数：
             instrument_id (InstrumentId) – The tick instrument to unsubscribe from.
-            instrument_id (InstrumentId) - 要取消订阅的 tick 金融工具。
+            instrument_id (InstrumentId) - 要取消订阅的 tick Instrument。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的场所推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的场所推断出来。
         """
         ...
 
@@ -1926,14 +1926,14 @@ class Actor(Component):
         """
         Unsubscribe from streaming TradeTick data for the given instrument ID.
 
-        取消订阅给定金融工具 ID 的流式交易 Tick 数据。
+        取消订阅给定Instrument ID 的流式交易 Tick 数据。
 
         Parameters:
         参数：
             instrument_id (InstrumentId) – The tick instrument ID to unsubscribe from.
-            instrument_id (InstrumentId) - 要取消订阅的 tick 金融工具 ID。
+            instrument_id (InstrumentId) - 要取消订阅的 tick Instrument ID。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
-            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的场所推断出来。
+            client_id (ClientId，可选) - 命令的特定客户端 ID。如果为 None，则将从Instrument ID 中的场所推断出来。
         """
         ...
 
@@ -1941,12 +1941,12 @@ class Actor(Component):
         """
         Update the synthetic instrument in the cache.
 
-        更新缓存中的合成金融工具。
+        更新缓存中的合成Instrument。
 
         Parameters: synthetic (SyntheticInstrument) – The synthetic instrument to update in the cache.
-        参数：synthetic (SyntheticInstrument) - 要在缓存中更新的合成金融工具。
+        参数：synthetic (SyntheticInstrument) - 要在缓存中更新的合成Instrument。
         Raises: KeyError – If synthetic does not already exist in the cache.
-        引发：KeyError - 如果合成金融工具在缓存中不存在。
+        引发：KeyError - 如果合成Instrument在缓存中不存在。
         """
         ...
 ```
@@ -2035,7 +2035,7 @@ class OrderFactory(object):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The orders instrument ID.
-            instrument_id (InstrumentId) - 订单的金融工具 ID。
+            instrument_id (InstrumentId) - 订单的Instrument ID。
             order_side (OrderSide {BUY, SELL}) – The entry orders side.
             order_side (OrderSide {BUY, SELL}) - 入场订单方向。
             quantity (Quantity) – The entry orders quantity (> 0).
@@ -2071,7 +2071,7 @@ class OrderFactory(object):
             emulation_trigger (TriggerType, default NO_TRIGGER) – The emulation trigger type for the entry, as well as the TP and SL bracket orders.
             emulation_trigger (TriggerType，默认 NO_TRIGGER) - 入场以及止盈和止损括号订单的模拟触发类型。
             trigger_instrument_id (InstrumentId , optional) – The emulation trigger instrument ID for the order (if None then will be the instrument_id).
-            trigger_instrument_id (InstrumentId，可选) - 订单的模拟触发金融工具 ID（如果为 None，则将为 instrument_id）。
+            trigger_instrument_id (InstrumentId，可选) - 订单的模拟触发Instrument ID（如果为 None，则将为 instrument_id）。
             contingency_type (ContingencyType, default OUO) – The contingency type for the TP and SL bracket orders.
             contingency_type (ContingencyType，默认 OUO) - 止盈和止损括号订单的意外事件类型。
             entry_exec_algorithm_id (ExecAlgorithmId , optional) – The entry order execution algorithm ID.
@@ -2154,7 +2154,7 @@ class OrderFactory(object):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The orders instrument ID.
-            instrument_id (InstrumentId) - 订单的金融工具 ID。
+            instrument_id (InstrumentId) - 订单的Instrument ID。
             order_side (OrderSide {BUY, SELL}) – The orders side.
             order_side (OrderSide {BUY, SELL}) - 订单方向。
             quantity (Quantity) – The orders quantity (> 0).
@@ -2176,7 +2176,7 @@ class OrderFactory(object):
             emulation_trigger (TriggerType, default NO_TRIGGER) – The orders emulation trigger.
             emulation_trigger (TriggerType，默认 NO_TRIGGER) - 订单的模拟触发器。
             trigger_instrument_id (InstrumentId , optional) – The emulation trigger instrument ID for the order (if None then will be the instrument_id).
-            trigger_instrument_id (InstrumentId，可选) - 订单的模拟触发金融工具 ID（如果为 None，则将为 instrument_id）。
+            trigger_instrument_id (InstrumentId，可选) - 订单的模拟触发Instrument ID（如果为 None，则将为 instrument_id）。
             exec_algorithm_id (ExecAlgorithmId , optional) – The execution algorithm ID for the order.
             exec_algorithm_id (ExecAlgorithmId，可选) - 订单的执行算法 ID。
             exec_algorithm_params (dict *[*str , Any ] , optional) – The execution algorithm parameters for the order.
@@ -2206,7 +2206,7 @@ class OrderFactory(object):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The orders instrument ID.
-            instrument_id (InstrumentId) - 订单的金融工具 ID。
+            instrument_id (InstrumentId) - 订单的Instrument ID。
             order_side (OrderSide {BUY, SELL}) – The orders side.
             order_side (OrderSide {BUY, SELL}) - 订单方向。
             quantity (Quantity) – The orders quantity (> 0).
@@ -2232,7 +2232,7 @@ class OrderFactory(object):
             emulation_trigger (TriggerType, default NO_TRIGGER) – The orders emulation trigger.
             emulation_trigger (TriggerType，默认 NO_TRIGGER) - 订单的模拟触发器。
             trigger_instrument_id (InstrumentId , optional) – The emulation trigger instrument ID for the order (if None then will be the instrument_id).
-            trigger_instrument_id (InstrumentId，可选) - 订单的模拟触发金融工具 ID（如果为 None，则将为 instrument_id）。
+            trigger_instrument_id (InstrumentId，可选) - 订单的模拟触发Instrument ID（如果为 None，则将为 instrument_id）。
             exec_algorithm_id (ExecAlgorithmId , optional) – The execution algorithm ID for the order.
             exec_algorithm_id (ExecAlgorithmId，可选) - 订单的执行算法 ID。
             exec_algorithm_params (dict *[*str , Any ] , optional) – The execution algorithm parameters for the order.
@@ -2266,7 +2266,7 @@ class OrderFactory(object):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The orders instrument ID.
-            instrument_id (InstrumentId) - 订单的金融工具 ID。
+            instrument_id (InstrumentId) - 订单的Instrument ID。
             order_side (OrderSide {BUY, SELL}) – The orders side.
             order_side (OrderSide {BUY, SELL}) - 订单方向。
             quantity (Quantity) – The orders quantity (> 0).
@@ -2304,7 +2304,7 @@ class OrderFactory(object):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The orders instrument ID.
-            instrument_id (InstrumentId) - 订单的金融工具 ID。
+            instrument_id (InstrumentId) - 订单的Instrument ID。
             order_side (OrderSide {BUY, SELL}) – The orders side.
             order_side (OrderSide {BUY, SELL}) - 订单方向。
             quantity (Quantity) – The orders quantity (> 0).
@@ -2324,7 +2324,7 @@ class OrderFactory(object):
             emulation_trigger (TriggerType, default NO_TRIGGER) – The orders emulation trigger.
             emulation_trigger (TriggerType，默认 NO_TRIGGER) - 订单的模拟触发器。
             trigger_instrument_id (InstrumentId , optional) – The emulation trigger instrument ID for the order (if None then will be the instrument_id).
-            trigger_instrument_id (InstrumentId，可选) - 订单的模拟触发金融工具 ID（如果为 None，则将为 instrument_id）。
+            trigger_instrument_id (InstrumentId，可选) - 订单的模拟触发Instrument ID（如果为 None，则将为 instrument_id）。
             exec_algorithm_id (ExecAlgorithmId , optional) – The execution algorithm ID for the order.
             exec_algorithm_id (ExecAlgorithmId，可选) - 订单的执行算法 ID。
             exec_algorithm_params (dict *[*str , Any ] , optional) – The execution algorithm parameters for the order.
@@ -2356,7 +2356,7 @@ class OrderFactory(object):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The orders instrument ID.
-            instrument_id (InstrumentId) - 订单的金融工具 ID。
+            instrument_id (InstrumentId) - 订单的Instrument ID。
             order_side (OrderSide {BUY, SELL}) – The orders side.
             order_side (OrderSide {BUY, SELL}) - 订单方向。
             quantity (Quantity) – The orders quantity (> 0).
@@ -2439,7 +2439,7 @@ class OrderFactory(object):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The orders instrument ID.
-            instrument_id (InstrumentId) - 订单的金融工具 ID。
+            instrument_id (InstrumentId) - 订单的Instrument ID。
             order_side (OrderSide {BUY, SELL}) – The orders side.
             order_side (OrderSide {BUY, SELL}) - 订单方向。
             quantity (Quantity) – The orders quantity (> 0).
@@ -2465,7 +2465,7 @@ class OrderFactory(object):
             emulation_trigger (TriggerType, default NO_TRIGGER) – The orders emulation trigger.
             emulation_trigger (TriggerType，默认 NO_TRIGGER) - 订单的模拟触发器。
             trigger_instrument_id (InstrumentId , optional) – The emulation trigger instrument ID for the order (if None then will be the instrument_id).
-            trigger_instrument_id (InstrumentId，可选) - 订单的模拟触发金融工具 ID（如果为 None，则将为 instrument_id）。
+            trigger_instrument_id (InstrumentId，可选) - 订单的模拟触发Instrument ID（如果为 None，则将为 instrument_id）。
             exec_algorithm_id (ExecAlgorithmId , optional) – The execution algorithm ID for the order.
             exec_algorithm_id (ExecAlgorithmId，可选) - 订单的执行算法 ID。
             exec_algorithm_params (dict *[*str , Any ] , optional) – The execution algorithm parameters for the order.
@@ -2499,7 +2499,7 @@ class OrderFactory(object):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The orders instrument ID.
-            instrument_id (InstrumentId) - 订单的金融工具 ID。
+            instrument_id (InstrumentId) - 订单的Instrument ID。
             order_side (OrderSide {BUY, SELL}) – The orders side.
             order_side (OrderSide {BUY, SELL}) - 订单方向。
             quantity (Quantity) – The orders quantity (> 0).
@@ -2519,7 +2519,7 @@ class OrderFactory(object):
             emulation_trigger (TriggerType, default NO_TRIGGER) – The orders emulation trigger.
             emulation_trigger (TriggerType，默认 NO_TRIGGER) - 订单的模拟触发器。
             trigger_instrument_id (InstrumentId , optional) – The emulation trigger instrument ID for the order (if None then will be the instrument_id).
-            trigger_instrument_id (InstrumentId，可选) - 订单的模拟触发金融工具 ID（如果为 None，则将为 instrument_id）。
+            trigger_instrument_id (InstrumentId，可选) - 订单的模拟触发Instrument ID（如果为 None，则将为 instrument_id）。
             exec_algorithm_id (ExecAlgorithmId , optional) – The execution algorithm ID for the order.
             exec_algorithm_id (ExecAlgorithmId，可选) - 订单的执行算法 ID。
             exec_algorithm_params (dict *[*str , Any ] , optional) – The execution algorithm parameters for the order.
@@ -2551,7 +2551,7 @@ class OrderFactory(object):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The orders instrument ID.
-            instrument_id (InstrumentId) - 订单的金融工具 ID。
+            instrument_id (InstrumentId) - 订单的Instrument ID。
             order_side (OrderSide {BUY, SELL}) – The orders side.
             order_side (OrderSide {BUY, SELL}) - 订单方向。
             quantity (Quantity) – The orders quantity (> 0).
@@ -2583,7 +2583,7 @@ class OrderFactory(object):
             emulation_trigger (TriggerType, default NO_TRIGGER) – The orders emulation trigger.
             emulation_trigger (TriggerType，默认 NO_TRIGGER) - 订单的模拟触发器。
             trigger_instrument_id (InstrumentId , optional) – The emulation trigger instrument ID for the order (if None then will be the instrument_id).
-            trigger_instrument_id (InstrumentId，可选) - 订单的模拟触发金融工具 ID（如果为 None，则将为 instrument_id）。
+            trigger_instrument_id (InstrumentId，可选) - 订单的模拟触发Instrument ID（如果为 None，则将为 instrument_id）。
             exec_algorithm_id (ExecAlgorithmId , optional) – The execution algorithm ID for the order.
             exec_algorithm_id (ExecAlgorithmId，可选) - 订单的执行算法 ID。
             exec_algorithm_params (dict *[*str , Any ] , optional) – The execution algorithm parameters for the order.
@@ -2619,7 +2619,7 @@ class OrderFactory(object):
         Parameters:
         参数：
             instrument_id (InstrumentId) – The orders instrument ID.
-            instrument_id (InstrumentId) - 订单的金融工具 ID。
+            instrument_id (InstrumentId) - 订单的Instrument ID。
             order_side (OrderSide {BUY, SELL}) – The orders side.
             order_side (OrderSide {BUY, SELL}) - 订单方向。
             quantity (Quantity) – The orders quantity (> 0).
@@ -5309,7 +5309,7 @@ class PositionIdGenerator(IdentifierGenerator):
         ...
 ```
 
-## class InstrumentProvider  金融工具提供器
+## class InstrumentProvider  Instrument提供器
 Bases: object
 
 ```python
@@ -5317,12 +5317,12 @@ class InstrumentProvider(object):
     """
     The base class for all instrument providers.
 
-    所有金融工具提供器的基类。
+    所有Instrument提供器的基类。
 
     Parameters:
     参数：
         config (InstrumentProviderConfig , optional) – The instrument provider config.
-        config (InstrumentProviderConfig，可选) - 金融工具提供器配置。
+        config (InstrumentProviderConfig，可选) - Instrument提供器配置。
     Warning:
         This class should not be used directly, but through a concrete subclass.
         此类不应直接使用，而应通过具体的子类使用。
@@ -5339,7 +5339,7 @@ class InstrumentProvider(object):
         """
         Return the count of instruments held by the provider.
 
-        返回提供器持有的金融工具数量。
+        返回提供器持有的Instrument数量。
 
         Return type: int
         """
@@ -5353,7 +5353,7 @@ class InstrumentProvider(object):
         """
         Load the latest instruments into the provider asynchronously, optionally applying the given filters.
 
-        异步加载最新的金融工具到提供器中，可以选择应用给定的过滤器。
+        异步加载最新的Instrument到提供器中，可以选择应用给定的过滤器。
         """
         ...
 
@@ -5361,14 +5361,14 @@ class InstrumentProvider(object):
         """
         Load the instruments for the given IDs into the provider, optionally applying the given filters.
 
-        加载给定 ID 的金融工具到提供器中，可以选择应用给定的过滤器。
+        加载给定 ID 的Instrument到提供器中，可以选择应用给定的过滤器。
 
         Parameters:
         参数：
             instrument_ids (list [InstrumentId ]) – The instrument IDs to load.
-            instrument_ids (list [InstrumentId ]) - 要加载的金融工具 ID。
+            instrument_ids (list [InstrumentId ]) - 要加载的Instrument ID。
             filters (frozendict *[*str , Any ] or dict *[*str , Any ] , optional) – The venue specific instrument loading filters to apply.
-            filters (frozendict *[*str，Any] 或 dict *[*str，Any]，可选) - 要应用的特定场所的金融工具加载过滤器。
+            filters (frozendict *[*str，Any] 或 dict *[*str，Any]，可选) - 要应用的特定场所的Instrument加载过滤器。
 
         Raises: ValueError – If any instrument_id.venue is not equal to self.venue.
         引发：ValueError - 如果任何 instrument_id.venue 不等于 self.venue。
@@ -5379,14 +5379,14 @@ class InstrumentProvider(object):
         """
         Load the instrument for the given ID into the provider asynchronously, optionally applying the given filters.
 
-        异步加载给定 ID 的金融工具到提供器中，可以选择应用给定的过滤器。
+        异步加载给定 ID 的Instrument到提供器中，可以选择应用给定的过滤器。
 
         Parameters:
         参数：
             instrument_id (InstrumentId) – The instrument ID to load.
-            instrument_id (InstrumentId) - 要加载的金融工具 ID。
+            instrument_id (InstrumentId) - 要加载的Instrument ID。
             filters (frozendict *[*str , Any ] or dict *[*str , Any ] , optional) – The venue specific instrument loading filters to apply.
-            filters (frozendict *[*str，Any] 或 dict *[*str，Any]，可选) - 要应用的特定场所的金融工具加载过滤器。
+            filters (frozendict *[*str，Any] 或 dict *[*str，Any]，可选) - 要应用的特定场所的Instrument加载过滤器。
 
         Raises: ValueError – If instrument_id.venue is not equal to self.venue.
         引发：ValueError - 如果 instrument_id.venue 不等于 self.venue。
@@ -5397,7 +5397,7 @@ class InstrumentProvider(object):
         """
         Initialize the instrument provider.
 
-        初始化金融工具提供器。
+        初始化Instrument提供器。
 
         If initialize() then will immediately return.
 
@@ -5409,10 +5409,10 @@ class InstrumentProvider(object):
         """
         Load the latest instruments into the provider, optionally applying the given filters.
 
-        加载最新的金融工具到提供器中，可以选择应用给定的过滤器。
+        加载最新的Instrument到提供器中，可以选择应用给定的过滤器。
 
         Parameters: filters (frozendict *[*str , Any ] or dict *[*str , Any ] , optional) – The venue specific instrument loading filters to apply.
-        参数：filters (frozendict *[*str，Any] 或 dict *[*str，Any]，可选) - 要应用的特定场所的金融工具加载过滤器。
+        参数：filters (frozendict *[*str，Any] 或 dict *[*str，Any]，可选) - 要应用的特定场所的Instrument加载过滤器。
         """
         ...
 
@@ -5420,14 +5420,14 @@ class InstrumentProvider(object):
         """
         Load the instruments for the given IDs into the provider, optionally applying the given filters.
 
-        加载给定 ID 的金融工具到提供器中，可以选择应用给定的过滤器。
+        加载给定 ID 的Instrument到提供器中，可以选择应用给定的过滤器。
 
         Parameters:
         参数：
             instrument_ids (list [InstrumentId ]) – The instrument IDs to load.
-            instrument_ids (list [InstrumentId ]) - 要加载的金融工具 ID。
+            instrument_ids (list [InstrumentId ]) - 要加载的Instrument ID。
             filters (frozendict *[*str , Any ] or dict *[*str , Any ] , optional) – The venue specific instrument loading filters to apply.
-            filters (frozendict *[*str，Any] 或 dict *[*str，Any]，可选) - 要应用的特定场所的金融工具加载过滤器。
+            filters (frozendict *[*str，Any] 或 dict *[*str，Any]，可选) - 要应用的特定场所的Instrument加载过滤器。
         """
         ...
 
@@ -5435,14 +5435,14 @@ class InstrumentProvider(object):
         """
         Load the instrument for the given ID into the provider, optionally applying the given filters.
 
-        加载给定 ID 的金融工具到提供器中，可以选择应用给定的过滤器。
+        加载给定 ID 的Instrument到提供器中，可以选择应用给定的过滤器。
 
         Parameters:
         参数：
             instrument_id (InstrumentId) – The instrument ID to load.
-            instrument_id (InstrumentId) - 要加载的金融工具 ID。
+            instrument_id (InstrumentId) - 要加载的Instrument ID。
             filters (frozendict *[*str , Any ] or dict *[*str , Any ] , optional) – The venue specific instrument loading filters to apply.
-            filters (frozendict *[*str，Any] 或 dict *[*str，Any]，可选) - 要应用的特定场所的金融工具加载过滤器。
+            filters (frozendict *[*str，Any] 或 dict *[*str，Any]，可选) - 要应用的特定场所的Instrument加载过滤器。
         """
         ...
 
@@ -5461,10 +5461,10 @@ class InstrumentProvider(object):
         """
         Add the given instrument to the provider.
 
-        将给定的金融工具添加到提供器。
+        将给定的Instrument添加到提供器。
 
         Parameters: instrument (Instrument) – The instrument to add.
-        参数：instrument (Instrument) - 要添加的金融工具。
+        参数：instrument (Instrument) - 要添加的Instrument。
         """
         ...
 
@@ -5472,10 +5472,10 @@ class InstrumentProvider(object):
         """
         Add the given instruments bulk to the provider.
 
-        将给定的金融工具批量添加到提供器。
+        将给定的Instrument批量添加到提供器。
 
         Parameters: instruments (list [Instrument ]) – The instruments to add.
-        参数：instruments (list [Instrument ]) - 要添加的金融工具。
+        参数：instruments (list [Instrument ]) - 要添加的Instrument。
         """
         ...
 
@@ -5483,7 +5483,7 @@ class InstrumentProvider(object):
         """
         Return all loaded instruments.
 
-        返回所有已加载的金融工具。
+        返回所有已加载的Instrument。
 
         Return type: list[Instrument]
         """
@@ -5493,11 +5493,11 @@ class InstrumentProvider(object):
         """
         Return all loaded instruments as a map keyed by instrument ID.
 
-        返回所有已加载的金融工具，以金融工具 ID 为键的映射。
+        返回所有已加载的Instrument，以Instrument ID 为键的映射。
 
         If no instruments loaded, will return an empty dict.
 
-        如果没有加载金融工具，则返回一个空字典。
+        如果没有加载Instrument，则返回一个空字典。
 
         Return type: dict[InstrumentId, Instrument]
         """
@@ -5507,7 +5507,7 @@ class InstrumentProvider(object):
         """
         Return all currencies held by the instrument provider.
 
-        返回金融工具提供器持有的所有货币。
+        返回Instrument提供器持有的所有货币。
 
         Return type: dict[str, Currency]
         """
@@ -5531,10 +5531,10 @@ class InstrumentProvider(object):
         """
         Return the instrument for the given instrument ID (if found).
 
-        返回给定金融工具 ID 的金融工具（如果找到）。
+        返回给定Instrument ID 的Instrument（如果找到）。
 
         Parameters: instrument_id (InstrumentId) – The ID for the instrument
-        参数：instrument_id (InstrumentId) - 金融工具的 ID。
+        参数：instrument_id (InstrumentId) - Instrument的 ID。
         Return type: Instrument or None
         """
         ...
