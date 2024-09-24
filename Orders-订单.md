@@ -969,4 +969,697 @@ class LimitIfTouchedOrder(Order):
     @property
     def expire_time_ns(self) -> int:
         """
-        The order expiration
+        The order expiration (UNIX epoch nanoseconds), zero for no expiration.
+
+        Returns: uint64_t
+               """
+        ...
+
+    def info(self) -> str:
+        """
+        Return a summary description of the order. 返回订单的摘要描述。
+
+        Return type: str
+        """
+        ...
+
+    @property
+    def is_triggered(self) -> bool:
+        """
+        If the order has been triggered. 如果订单已触发。
+
+        Returns: bool
+        """
+        ...
+
+    @property
+    def price(self) -> Price:
+        """
+        The order price (LIMIT). 订单价格 (LIMIT)。
+
+        Returns: Price
+        """
+        ...
+
+    def to_dict(self) -> dict:
+        """
+        Return a dictionary representation of this object. 返回此对象的字典表示形式。
+
+        Return type: dict[str, object]
+        """
+        ...
+
+    @property
+    def trigger_price(self) -> Price:
+        """
+        The order trigger price (STOP). 订单触发价格 (STOP)。
+
+        Returns: Price
+        """
+        ...
+
+    @property
+    def trigger_type(self) -> TriggerType:
+        """
+        The trigger type for the order. 订单的触发类型。
+
+        Returns: TriggerType
+        """
+        ...
+
+    @property
+    def ts_triggered(self) -> int:
+        """
+        UNIX timestamp (nanoseconds) when the order was triggered (0 if not triggered). 订单触发时的 UNIX 时间戳（纳秒）（如果未触发则为 0）。
+
+        Returns: uint64_t
+        """
+        ...
+```
+
+## class OrderList | 订单列表
+
+```python
+class OrderList:
+    """
+    Represents a list of bulk or related contingent orders. 表示批量或相关联的应急订单列表。
+
+    Parameters:
+    参数：
+        order_list_id (OrderListId) – The order list ID. 订单列表 ID。
+        orders (list [Order ]) – The contained orders list. 包含的订单列表。
+
+    Raises:
+    引发：
+        ValueError – If orders is empty. 如果订单为空。
+        ValueError – If orders contains a type other than Order. 如果订单包含 Order 以外的类型。
+    """
+    def __init__(self, order_list_id: OrderListId, orders: list) -> None:
+        ...
+
+    @property
+    def first(self) -> list:
+        """
+        The first order in the list (typically the parent). 列表中的第一个订单（通常是父订单）。
+
+        Returns: list[Order]
+        """
+        ...
+
+    @property
+    def id(self) -> OrderListId:
+        """
+        The order list ID. 订单列表 ID。
+
+        Returns: OrderListId
+        """
+        ...
+
+    @property
+    def instrument_id(self) -> InstrumentId:
+        """
+        The instrument ID associated with the list. 与列表关联的工具 ID。
+
+        Returns: InstrumentId
+        """
+        ...
+
+    @property
+    def orders(self) -> list:
+        """
+        The contained orders list. 包含的订单列表。
+
+        Returns: list[Order]
+        """
+        ...
+
+    @property
+    def strategy_id(self) -> StrategyId:
+        """
+        The strategy ID associated with the list. 与列表关联的策略 ID。
+
+        Returns: StrategyId
+        """
+        ...
+
+    @property
+    def ts_init(self) -> int:
+        """
+        UNIX timestamp (nanoseconds) when the object was initialized. 对象初始化时的 UNIX 时间戳（纳秒）。
+
+        Returns: uint64_t
+        """
+        ...
+```
+
+## class MarketOrder | 市价单
+
+```python
+class MarketOrder(Order):
+    """
+    Represents a Market order. 表示市价单。
+
+    A Market order is an order to BUY (or SELL) at the market bid or offer price. A market order may increase the likelihood of a fill and the speed of execution, but unlike the Limit order - a Market order provides no price protection and may fill at a price far lower/higher than the top-of-book bid/ask. 市价单是指以市场买入价或卖出价买入（或卖出）的订单。市价单可能会增加成交的可能性和执行速度，但与限价单不同，市价单不提供价格保护，并且可能以远低于/高于最佳买入/卖出价的价格成交。
+
+    A Market-On-Open (MOO) order can be represented using a time in force of AT_THE_OPEN. 可以使用 AT_THE_OPEN 的有效时间表示市价开盘单 (MOO)。
+    A Market-On-Close (MOC) order can be represented using a time in force of AT_THE_CLOSE. 可以使用 AT_THE_CLOSE 的有效时间表示市价收盘单 (MOC)。
+
+    Parameters:
+    参数：
+        trader_id (TraderId) – The trader ID associated with the order. 与订单关联的交易员 ID。
+        strategy_id (StrategyId) – The strategy ID associated with the order. 与订单关联的策略 ID。
+        instrument_id (InstrumentId) – The order instrument ID. 订单工具 ID。
+        client_order_id (ClientOrderId) – The client order ID. 客户订单 ID。
+        order_side (OrderSide {BUY, SELL}) – The order side. 订单方向。
+        quantity (Quantity) – The order quantity (> 0). 订单数量 (> 0)。
+        init_id (UUID4) – The order initialization event ID. 订单初始化事件 ID。
+        ts_init (uint64_t) – UNIX timestamp (nanoseconds) when the object was initialized. 对象初始化时的 UNIX 时间戳（纳秒）。
+        time_in_force (TimeInForce {GTC, IOC, FOK, DAY, AT_THE_OPEN, AT_THE_CLOSE}, default GTC) – The order time in force. 订单的有效时间。
+        reduce_only (bool , default False) – If the order carries the ‘reduce-only’ execution instruction. 如果订单带有“仅减少”执行指令。
+        quote_quantity (bool , default False) – If the order quantity is denominated in the quote currency. 如果订单数量以报价货币计价。
+        contingency_type (ContingencyType, default NO_CONTINGENCY) – The order contingency type. 订单的应急类型。
+        order_list_id (OrderListId , optional) – The order list ID associated with the order. 与订单关联的订单列表 ID。
+        linked_order_ids (list [ClientOrderId ] , optional) – The order linked client order ID(s). 订单链接的客户订单 ID。
+        parent_order_id (ClientOrderId , optional) – The order parent client order ID. 订单的父客户订单 ID。
+        exec_algorithm_id (ExecAlgorithmId , optional) – The execution algorithm ID for the order. 订单的执行算法 ID。
+        exec_algorithm_params (dict *[*str , Any ] , optional) – The execution algorithm parameters for the order. 订单的执行算法参数。
+        exec_spawn_id (ClientOrderId , optional) – The execution algorithm spawning primary client order ID. 执行算法生成的 primary client order ID。
+        tags (list *[*str ] , optional) – The custom user tags for the order. 订单的自定义用户标签。
+
+    Raises:
+    引发：
+        ValueError – If order_side is NO_ORDER_SIDE. 如果 order_side 为 NO_ORDER_SIDE。
+        ValueError – If quantity is not positive (> 0). 如果数量不为正数 (> 0)。
+        ValueError – If time_in_force is GTD. 如果 time_in_force 为 GTD。
+    """
+    def __init__(
+        self,
+        trader_id: TraderId,
+        strategy_id: StrategyId,
+        instrument_id: InstrumentId,
+        client_order_id: ClientOrderId,
+        order_side: OrderSide,
+        quantity: Quantity,
+        init_id: UUID4,
+        ts_init: int,
+        time_in_force: TimeInForce = TimeInForce.GTC,
+        reduce_only: bool = False,
+        quote_quantity: bool = False,
+        contingency_type: ContingencyType = ContingencyType.NO_CONTINGENCY,
+        order_list_id: OrderListId | None = None,
+        linked_order_ids: list | None = None,
+        parent_order_id: ClientOrderId | None = None,
+        exec_algorithm_id: ExecAlgorithmId | None = None,
+        exec_algorithm_params: dict | None = None,
+        exec_spawn_id: ClientOrderId | None = None,
+        tags: list | None = None
+    ):
+        ...
+
+    @staticmethod
+    def create(init) -> Order:
+        ...
+
+    @staticmethod
+    def from_pyo3(pyo3_order):
+        ...
+
+    def info(self) -> str:
+        """
+        Return a summary description of the order. 返回订单的摘要描述。
+
+        Return type: str
+        """
+        ...
+
+    def to_dict(self) -> dict:
+        """
+        Return a dictionary representation of this object. 返回此对象的字典表示形式。
+
+        Return type: dict[str, object]
+        """
+        ...
+
+    @staticmethod
+    def transform_py(order: Order, ts_init: int) -> MarketOrder:
+        ...
+```
+
+## class MarketIfTouchedOrder | 触价市价单
+
+```python
+class MarketIfTouchedOrder(Order):
+    """
+    Represents a Market-If-Touched (MIT) conditional order. 表示触价市价单 (MIT) 条件订单。
+
+    A Market-If-Touched (MIT) is an order to BUY (or SELL) an instrument below (or above) the market. This order is held in the system until the trigger price is touched, and is then submitted as a market order. An MIT order is similar to a Stop-Order, except that an MIT SELL order is placed above the current market price, and a stop SELL order is placed below. 触价市价单 (MIT) 是指以低于（或高于）市场价格买入（或卖出）工具的订单。该订单在系统中保留，直到触及触发价格，然后作为市价单提交。MIT 订单类似于止损单，不同之处在于 MIT 卖出单放置在当前市场价格之上，而止损卖出单放置在当前市场价格之下。
+
+    Parameters:
+    参数：
+        trader_id (TraderId) – The trader ID associated with the order. 与订单关联的交易员 ID。
+        strategy_id (StrategyId) – The strategy ID associated with the order. 与订单关联的策略 ID。
+        instrument_id (InstrumentId) – The order instrument ID. 订单工具 ID。
+        client_order_id (ClientOrderId) – The client order ID. 客户订单 ID。
+        order_side (OrderSide {BUY, SELL}) – The order side. 订单方向。
+        quantity (Quantity) – The order quantity (> 0). 订单数量 (> 0)。
+        trigger_price (Price) – The order trigger price (STOP). 订单触发价格 (STOP)。
+        trigger_type (TriggerType) – The order trigger type. 订单触发类型。
+        init_id (UUID4) – The order initialization event ID. 订单初始化事件 ID。
+        ts_init (uint64_t) – UNIX timestamp (nanoseconds) when the object was initialized. 对象初始化时的 UNIX 时间戳（纳秒）。
+        time_in_force (TimeInForce {GTC, IOC, FOK, GTD, DAY}, default GTC) – The order time in force. 订单的有效时间。
+        expire_time_ns (uint64_t , default 0 *(*no expiry )) – UNIX timestamp (nanoseconds) when the order will expire. 订单到期时的 UNIX 时间戳（纳秒）。
+        reduce_only (bool , default False) – If the order carries the ‘reduce-only’ execution instruction. 如果订单带有“仅减少”执行指令。
+        quote_quantity (bool , default False) – If the order quantity is denominated in the quote currency. 如果订单数量以报价货币计价。
+        emulation_trigger (EmulationTrigger, default NO_TRIGGER) – The emulation trigger for the order. 订单的模拟触发器。
+        trigger_instrument_id (InstrumentId , optional) – The emulation trigger instrument ID for the order (if None then will be the instrument_id). 订单的模拟触发工具 ID（如果为 None，则为 instrument_id）。
+        contingency_type (ContingencyType, default NO_CONTINGENCY) – The order contingency type. 订单的应急类型。
+        order_list_id (OrderListId , optional) – The order list ID associated with the order. 与订单关联的订单列表 ID。
+        linked_order_ids (list [ClientOrderId ] , optional) – The order linked client order ID(s). 订单链接的客户订单 ID。
+        parent_order_id (ClientOrderId , optional) – The order parent client order ID. 订单的父客户订单 ID。
+        exec_algorithm_id (ExecAlgorithmId , optional) – The execution algorithm ID for the order. 订单的执行算法 ID。
+        exec_algorithm_params (dict *[*str , Any ] , optional) – The execution algorithm parameters for the order. 订单的执行算法参数。
+        exec_spawn_id (ClientOrderId , optional) – The execution algorithm spawning primary client order ID. 执行算法生成的 primary client order ID。
+        tags (list *[*str ] , optional) – The custom user tags for the order. 订单的自定义用户标签。
+
+    Raises:
+    引发：
+        ValueError – If order_side is NO_ORDER_SIDE. 如果 order_side 为 NO_ORDER_SIDE。
+        ValueError – If quantity is not positive (> 0). 如果数量不为正数 (> 0)。
+        ValueError – If trigger_type is NO_TRIGGER. 如果 trigger_type 为 NO_TRIGGER。
+        ValueError – If time_in_force is AT_THE_OPEN or AT_THE_CLOSE. 如果 time_in_force 为 AT_THE_OPEN 或 AT_THE_CLOSE。
+        ValueError – If time_in_force is GTD and expire_time_ns <= UNIX epoch. 如果 time_in_force 为 GTD 且 expire_time_ns <= UNIX epoch。
+    """
+    def __init__(
+        self,
+        trader_id: TraderId,
+        strategy_id: StrategyId,
+        instrument_id: InstrumentId,
+        client_order_id: ClientOrderId,
+        order_side: OrderSide,
+        quantity: Quantity,
+        trigger_price: Price,
+        trigger_type: TriggerType,
+        init_id: UUID4,
+        ts_init: int,
+        time_in_force: TimeInForce = TimeInForce.GTC,
+        expire_time_ns: int = 0,
+        reduce_only: bool = False,
+        quote_quantity: bool = False,
+        emulation_trigger: TriggerType = TriggerType.NO_TRIGGER,
+        trigger_instrument_id: InstrumentId | None = None,
+        contingency_type: ContingencyType = ContingencyType.NO_CONTINGENCY,
+        order_list_id: OrderListId | None = None,
+        linked_order_ids: list | None = None,
+        parent_order_id: ClientOrderId | None = None,
+        exec_algorithm_id: ExecAlgorithmId | None = None,
+        exec_algorithm_params: dict | None = None,
+        exec_spawn_id: ClientOrderId | None = None,
+        tags: list | None = None
+    ):
+        ...
+
+    @staticmethod
+    def create(init) -> Order:
+        ...
+
+    @property
+    def expire_time(self) -> datetime:
+        """
+        Return the expire time for the order (UTC). 返回订单的到期时间 (UTC)。
+
+        Return type: datetime or None
+        """
+        ...
+
+    @property
+    def expire_time_ns(self) -> int:
+        """
+        The order expiration (UNIX epoch nanoseconds), zero for no expiration. 订单到期时间（UNIX 纪元纳秒），零表示没有到期时间。
+
+        Returns: uint64_t
+        """
+        ...
+
+    def info(self) -> str:
+        """
+        Return a summary description of the order. 返回订单的摘要描述。
+
+        Return type: str
+        """
+        ...
+
+    def to_dict(self) -> dict:
+        """
+        Return a dictionary representation of this object. 返回此对象的字典表示形式。
+
+        Return type: dict[str, object]
+        """
+        ...
+
+    @property
+    def trigger_price(self) -> Price:
+        """
+        The order trigger price (STOP). 订单触发价格 (STOP)。
+
+        Returns: Price
+        """
+        ...
+
+    @property
+    def trigger_type(self) -> TriggerType:
+        """
+        The trigger type for the order. 订单的触发类型。
+
+        Returns: TriggerType
+        """
+        ...
+```
+
+## class MarketToLimitOrder | 市价转限价单
+
+```python
+class MarketToLimitOrder(Order):
+    """
+    Represents a Market-To-Limit (MTL) order. 表示市价转限价单 (MTL)。
+
+    A Market-to-Limit (MTL) order is submitted as a market order to execute at the current best market price. If the order is only partially filled, the remainder of the order is canceled and re-submitted as a Limit order with the limit price equal to the price at which the filled portion of the order executed. 市价转限价单 (MTL) 作为市价单提交，以当前最佳市场价格执行。如果订单只部分成交，则订单的剩余部分将被取消并重新提交为限价单，限价等于订单成交部分的执行价格。
+
+    Parameters:
+    参数：
+        trader_id (TraderId) – The trader ID associated with the order. 与订单关联的交易员 ID。
+        strategy_id (StrategyId) – The strategy ID associated with the order. 与订单关联的策略 ID。
+        instrument_id (InstrumentId) – The order instrument ID. 订单工具 ID。
+        client_order_id (ClientOrderId) – The client order ID. 客户订单 ID。
+        order_side (OrderSide {BUY, SELL}) – The order side. 订单方向。
+        quantity (Quantity) – The order quantity (> 0). 订单数量 (> 0)。
+        init_id (UUID4) – The order initialization event ID. 订单初始化事件 ID。
+        ts_init (uint64_t) – UNIX timestamp (nanoseconds) when the object was initialized. 对象初始化时的 UNIX 时间戳（纳秒）。
+        time_in_force (TimeInForce {GTC, IOC, FOK, GTD, DAY}, default GTC) – The order time in force. 订单的有效时间。
+        expire_time_ns (uint64_t , default 0 *(*no expiry )) – UNIX timestamp (nanoseconds) when the order will expire. 订单到期时的 UNIX 时间戳（纳秒）。
+        reduce_only (bool , default False) – If the order carries the ‘reduce-only’ execution instruction. 如果订单带有“仅减少”执行指令。
+        quote_quantity (bool , default False) – If the order quantity is denominated in the quote currency. 如果订单数量以报价货币计价。
+        display_qty (Quantity , optional) – The quantity of the limit order to display on the public book (iceberg). 要在公共订单簿上显示的限价单数量（冰山订单）。
+        contingency_type (ContingencyType, default NO_CONTINGENCY) – The order contingency type. 订单的应急类型。
+        order_list_id (OrderListId , optional) – The order list ID associated with the order. 与订单关联的订单列表 ID。
+        linked_order_ids (list [ClientOrderId ] , optional) – The order linked client order ID(s). 订单链接的客户订单 ID。
+        parent_order_id (ClientOrderId , optional) – The order parent client order ID. 订单的父客户订单 ID。
+        exec_algorithm_id (ExecAlgorithmId , optional) – The execution algorithm ID for the order. 订单的执行算法 ID。
+        exec_algorithm_params (dict *[*str , Any ] , optional) – The execution algorithm parameters for the order. 订单的执行算法参数。
+        exec_spawn_id (ClientOrderId , optional) – The execution algorithm spawning primary client order ID. 执行算法生成的 primary client order ID。
+        tags (list *[*str ] , optional) – The custom user tags for the order. 订单的自定义用户标签。
+
+    Raises:
+    引发：
+        ValueError – If order_side is NO_ORDER_SIDE. 如果 order_side 为 NO_ORDER_SIDE。
+        ValueError – If quantity is not positive (> 0). 如果数量不为正数 (> 0)。
+        ValueError – If time_in_force is AT_THE_OPEN or AT_THE_CLOSE. 如果 time_in_force 为 AT_THE_OPEN 或 AT_THE_CLOSE。
+    """
+    def __init__(
+        self,
+        trader_id: TraderId,
+        strategy_id: StrategyId,
+        instrument_id: InstrumentId,
+        client_order_id: ClientOrderId,
+        order_side: OrderSide,
+        quantity: Quantity,
+        init_id: UUID4,
+        ts_init: int,
+        time_in_force: TimeInForce = TimeInForce.GTC,
+        expire_time_ns: int = 0,
+        reduce_only: bool = False,
+        quote_quantity: bool = False,
+        display_qty: Quantity | None = None,
+        contingency_type: ContingencyType = ContingencyType.NO_CONTINGENCY,
+        order_list_id: OrderListId | None = None,
+        linked_order_ids: list | None = None,
+        parent_order_id: ClientOrderId | None = None,
+        exec_algorithm_id: ExecAlgorithmId | None = None,
+        exec_algorithm_params: dict | None = None,
+        exec_spawn_id: ClientOrderId | None = None,
+        tags: list | None = None
+    ):
+        ...
+
+    @staticmethod
+    def create(init) -> Order:
+        ...
+
+    @property
+    def display_qty(self) -> Quantity:
+        """
+        The quantity of the limit order to display on the public book (iceberg). 要在公共订单簿上显示的限价单数量（冰山订单）。
+
+        Returns: Quantity or None
+        """
+        ...
+
+    @property
+    def expire_time(self) -> datetime:
+        """
+        Return the expire time for the order (UTC). 返回订单的到期时间 (UTC)。
+
+        Return type: datetime or None
+        """
+        ...
+
+    @property
+    def expire_time_ns(self) -> int:
+        """
+        The order expiration (UNIX epoch nanoseconds), zero for no expiration. 订单到期时间（UNIX 纪元纳秒），零表示没有到期时间。
+
+        Returns: uint64_t
+        """
+        ...
+
+    def info(self) -> str:
+        """
+        Return a summary description of the order. 返回订单的摘要描述。
+
+        Return type: str
+        """
+        ...
+
+    @property
+    def price(self) -> Price:
+        """
+        The order price (LIMIT). 订单价格 (LIMIT)。
+
+        Returns: Price or None
+        """
+        ...
+
+    def to_dict(self) -> dict:
+        """
+        Return a dictionary representation of this object. 返回此对象的字典表示形式。
+
+        Return type: dict[str, object]
+        """
+        ...
+```
+
+## class StopLimitOrder | 止损限价单
+
+```python
+class StopLimitOrder(Order):
+    """
+    Represents a Stop-Limit conditional order. 表示止损限价条件订单。
+
+    A Stop-Limit order is an instruction to submit a BUY (or SELL) limit order when the specified stop trigger price is attained or penetrated. The order has two basic components: the stop price and the limit price. When a trade has occurred at or through the stop price, the order becomes executable and enters the market as a limit order, which is an order to BUY (or SELL) at a specified price or better. 止损限价单是指当达到或突破指定的止损触发价格时提交买入（或卖出）限价单的指令。该订单有两个基本组成部分：止损价和限价。当以止损价或通过止损价发生交易时，该订单变为可执行订单并作为限价单进入市场，限价单是指以指定价格或更好价格买入（或卖出）的订单。
+
+    A Stop-Limit eliminates the price risk associated with a stop order where the execution price cannot be guaranteed, but exposes the trader to the risk that the order may never fill, even if the stop price is reached. 止损限价消除了与止损单相关的价格风险，止损单的执行价格无法保证，但使交易者面临订单可能永远不会成交的风险，即使达到止损价也是如此。
+
+    Parameters:
+    参数：
+        trader_id (TraderId) – The trader ID associated with the order. 与订单关联的交易员 ID。
+        strategy_id (StrategyId) – The strategy ID associated with the order. 与订单关联的策略 ID。
+        instrument_id (InstrumentId) – The order instrument ID. 订单工具 ID。
+        client_order_id (ClientOrderId) – The client order ID. 客户订单 ID。
+        order_side (OrderSide {BUY, SELL}) – The order side. 订单方向。
+        quantity (Quantity) – The order quantity (> 0). 订单数量 (> 0)。
+        price (Price) – The order price (LIMIT). 订单价格 (LIMIT)。
+        trigger_price (Price) – The order trigger price (STOP). 订单触发价格 (STOP)。
+        trigger_type (TriggerType) – The order trigger type. 订单触发类型。
+        init_id (UUID4) – The order initialization event ID. 订单初始化事件 ID。
+        ts_init (uint64_t) – UNIX timestamp (nanoseconds) when the object was initialized. 对象初始化时的 UNIX 时间戳（纳秒）。
+        time_in_force (TimeInForce {GTC, IOC, FOK, GTD, DAY}, default GTC) – The order time in force. 订单的有效时间。
+        expire_time_ns (uint64_t , default 0 *(*no expiry )) – UNIX timestamp (nanoseconds) when the order will expire. 订单到期时的 UNIX 时间戳（纳秒）。
+        post_only (bool , default False) – If the LIMIT order will only provide liquidity (once triggered). 如果限价单仅提供流动性（一旦触发）。
+        reduce_only (bool , default False) – If the LIMIT order carries the ‘reduce-only’ execution instruction. 如果限价单带有“仅减少”执行指令。
+        quote_quantity (bool , default False) – If the order quantity is denominated in the quote currency. 如果订单数量以报价货币计价。
+        display_qty (Quantity , optional) – The quantity of the LIMIT order to display on the public book (iceberg). 要在公共订单簿上显示的限价单数量（冰山订单）。
+        emulation_trigger (EmulationTrigger, default NO_TRIGGER) – The emulation trigger for the order. 订单的模拟触发器。
+        trigger_instrument_id (InstrumentId , optional) – The emulation trigger instrument ID for the order (if None then will be the instrument_id). 订单的模拟触发工具 ID（如果为 None，则为 instrument_id）。
+        contingency_type (ContingencyType, default NO_CONTINGENCY) – The order contingency type. 订单的应急类型。
+        order_list_id (OrderListId , optional) – The order list ID associated with the order. 与订单关联的订单列表 ID。
+        linked_order_ids (list [ClientOrderId ] , optional) – The order linked client order ID(s). 订单链接的客户订单 ID。
+        parent_order_id (ClientOrderId , optional) – The order parent client order ID. 订单的父客户订单 ID。
+        exec_algorithm_id (ExecAlgorithmId , optional) – The execution algorithm ID for the order. 订单的执行算法 ID。
+        exec_algorithm_params (dict *[*str , Any ] , optional) – The execution algorithm parameters for the order. 订单的执行算法参数。
+        exec_spawn_id (ClientOrderId , optional) – The execution algorithm spawning primary client order ID. 执行算法生成的 primary client order ID。
+        tags (list *[*str ] , optional) – The custom user tags for the order. 订单的自定义用户标签。
+
+    Raises:
+    引发：
+        ValueError – If order_side is NO_ORDER_SIDE. 如果 order_side 为 NO_ORDER_SIDE。
+        ValueError – If quantity is not positive (> 0). 如果数量不为正数 (> 0)。
+        ValueError – If trigger_type is NO_TRIGGER. 如果 trigger_type 为 NO_TRIGGER。
+        ValueError – If time_in_force is AT_THE_OPEN or AT_THE_CLOSE. 如果 time_in_force 为 AT_THE_OPEN 或 AT_THE_CLOSE。
+        ValueError – If time_in_force is GTD and expire_time_ns <= UNIX epoch. 如果 time_in_force 为 GTD 且 expire_time_ns <= UNIX epoch。
+        ValueError – If display_qty is negative (< 0) or greater than quantity. 如果 display_qty 为负数 (< 0) 或大于数量。
+    """
+    def __init__(
+        self,
+        trader_id: TraderId,
+        strategy_id: StrategyId,
+        instrument_id: InstrumentId,
+        client_order_id: ClientOrderId,
+        order_side: OrderSide,
+        quantity: Quantity,
+        price: Price,
+        trigger_price: Price,
+        trigger_type: TriggerType,
+        init_id: UUID4,
+        ts_init: int,
+        time_in_force: TimeInForce = TimeInForce.GTC,
+        expire_time_ns: int = 0,
+        post_only: bool = False,
+        reduce_only: bool = False,
+        quote_quantity: bool = False,
+        display_qty: Quantity | None = None,
+        emulation_trigger: TriggerType = TriggerType.NO_TRIGGER,
+        trigger_instrument_id: InstrumentId | None = None,
+        contingency_type: ContingencyType = ContingencyType.NO_CONTINGENCY,
+        order_list_id: OrderListId | None = None,
+        linked_order_ids: list | None = None,
+        parent_order_id: ClientOrderId | None = None,
+        exec_algorithm_id: ExecAlgorithmId | None = None,
+        exec_algorithm_params: dict | None = None,
+        exec_spawn_id: ClientOrderId | None = None,
+        tags: list | None = None
+    ):
+        ...
+
+    @staticmethod
+    def create(init) -> Order:
+        ...
+
+    @property
+    def display_qty(self) -> Quantity:
+        """
+        The quantity of the LIMIT order to display on the public book (iceberg). 要在公共订单簿上显示的限价单数量（冰山订单）。
+
+        Returns: Quantity or None
+        """
+        ...
+
+    @property
+    def expire_time(self) -> datetime:
+        """
+        Return the expire time for the order (UTC). 返回订单的到期时间 (UTC)。
+
+        Return type: datetime or None
+        """
+        ...
+
+    @property
+    def expire_time_ns(self) -> int:
+        """
+        The order expiration (UNIX epoch nanoseconds), zero for no expiration. 订单到期时间（UNIX 纪元纳秒），零表示没有到期时间。
+
+        Returns: uint64_t
+        """
+        ...
+
+    @staticmethod
+    def from_pyo3(pyo3_order):
+        ...
+
+    def info(self) -> str:
+        """
+        Return a summary description of the order. 返回订单的摘要描述。
+
+        Return type: str
+        """
+        ...
+
+    @property
+    def is_triggered(self) -> bool:
+        """
+        If the order has been triggered. 如果订单已触发。
+
+        Returns: bool
+        """
+        ...
+
+    @property
+    def price(self) -> Price:
+        """
+        The order price (LIMIT). 订单价格 (LIMIT)。
+
+        Returns: Price
+        """
+        ...
+
+    def to_dict(self) -> dict:
+        """
+        Return a dictionary representation of this object. 返回此对象的字典表示形式。
+
+        Return type: dict[str, object]
+        """
+        ...
+
+    @property
+    def trigger_price(self) -> Price:
+        """
+        The order trigger price (STOP). 订单触发价格 (STOP)。
+
+        Returns: Price
+        """
+        ...
+
+    @property
+    def trigger_type(self) -> TriggerType:
+        """
+        The trigger type for the order. 订单的触发类型。
+
+        Returns: TriggerType
+        """
+        ...
+
+    @property
+    def ts_triggered(self) -> int:
+        """
+        UNIX timestamp (nanoseconds) when the order was triggered (0 if not triggered). 订单触发时的 UNIX 时间戳（纳秒）（如果未触发则为 0）。
+
+        Returns: uint64_t
+        """
+        ...
+```
+
+## class StopMarketOrder | 止损市价单
+
+```python
+class StopMarketOrder(Order):
+    """
+    Represents a Stop-Market conditional order.  表示止损市价条件订单。
+
+    A Stop-Market order is an instruction to submit a BUY (or SELL) market order if and when the specified stop trigger price is attained or penetrated. A Stop-Market order is not guaranteed a specific execution price and may execute significantly away from its stop price. 止损市价单是指当达到或突破指定的止损触发价格时提交买入（或卖出）市价单的指令。止损市价单不保证特定的执行价格，并且可能以与其止损价相差很大的价格执行。
+
+    A SELL Stop-Market order is always placed below the current market price, and is typically used to limit a loss or protect a profit on a long position. 卖出止损市价单始终放置在当前市场价格之下，通常用于限制多头头寸的损失或保护利润。
+
+    A BUY Stop-Market order is always placed above the current market price, and is typically used to limit a loss or protect a profit on a short position. 买入止损市价单始终放置在当前市场价格之上，通常用于限制空头头寸的损失或保护利润。
+
+    Parameters:
+    参数：
+        trader_id (TraderId) – The trader ID associated with the order. 与订单关联的交易员 ID。
+        strategy_id (StrategyId) – The strategy ID associated with the order. 与订单关联的策略 ID。
+        instrument_id (InstrumentId) – The order instrument ID. 订单工具 ID。
+        client_order_id (ClientOrderId) – The client order ID. 客户订单 ID。
+        order_side (OrderSide {BUY, SELL}) – The order side. 订单方向。
+        quantity (Quantity) – The order quantity (> 0). 订单数量 (> 0)。
+        trigger_price (Price) – The order trigger price (STOP). 订单触发价格 (STOP)。
+        trigger_type (TriggerType) – The order trigger type. 订单触发类型。
+        init_id (UUID4) – The order initialization event ID. 订单初始化事件 ID。
+        ts_init (uint64_t) – UNIX timestamp (nanoseconds) when the object was initialized. 对象初始化时的 UNIX 时间戳（纳秒）。
+        time_in_force (TimeInForce {GTC, IOC, FOK, GTD, DAY}, default GTC) – The order time in force. 订单的有效时间。
+        expire_time_ns (uint64_t , default 0 *(*
