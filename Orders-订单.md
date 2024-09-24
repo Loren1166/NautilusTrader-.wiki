@@ -1662,4 +1662,505 @@ class StopMarketOrder(Order):
         init_id (UUID4) – The order initialization event ID. 订单初始化事件 ID。
         ts_init (uint64_t) – UNIX timestamp (nanoseconds) when the object was initialized. 对象初始化时的 UNIX 时间戳（纳秒）。
         time_in_force (TimeInForce {GTC, IOC, FOK, GTD, DAY}, default GTC) – The order time in force. 订单的有效时间。
-        expire_time_ns (uint64_t , default 0 *(*
+        expire_time_ns (uint64_t , default 0 *(*no expiry )) – UNIX timestamp (nanoseconds) when the order will expire. 订单到期时的 UNIX 时间戳（纳秒）。
+        reduce_only (bool , default False) – If the order carries the ‘reduce-only’ execution instruction. 如果订单带有“仅减少”执行指令。
+        quote_quantity (bool , default False) – If the order quantity is denominated in the quote currency.  如果订单数量以报价货币计价。
+        emulation_trigger (TriggerType, default NO_TRIGGER) – The order emulation trigger.  订单模拟触发器。
+        trigger_instrument_id (InstrumentId , optional) – The emulation trigger instrument ID for the order (if None then will be the instrument_id).  订单的模拟触发工具 ID（如果为 None，则为 instrument_id）。
+        contingency_type (ContingencyType, default NO_CONTINGENCY) – The order contingency type.  订单的应急类型。
+        order_list_id (OrderListId , optional) – The order list ID associated with the order.  与订单关联的订单列表 ID。
+        linked_order_ids (list [ClientOrderId ] , optional) – The order linked client order ID(s).  订单链接的客户订单 ID。
+        parent_order_id (ClientOrderId , optional) – The order parent client order ID.  订单的父客户订单 ID。
+        exec_algorithm_id (ExecAlgorithmId , optional) – The execution algorithm ID for the order.  订单的执行算法 ID。
+        exec_algorithm_params (dict *[*str , Any ] , optional) – The execution algorithm parameters for the order.  订单的执行算法参数。
+        exec_spawn_id (ClientOrderId , optional) – The execution algorithm spawning primary client order ID.  执行算法生成的 primary client order ID。
+        tags (list *[*str ] , optional) – The custom user tags for the order.  订单的自定义用户标签。
+
+    Raises:
+    引发：
+        ValueError – If order_side is NO_ORDER_SIDE. 如果 order_side 为 NO_ORDER_SIDE。
+        ValueError – If quantity is not positive (> 0). 如果数量不为正数 (> 0)。
+        ValueError – If trigger_type is NO_TRIGGER. 如果 trigger_type 为 NO_TRIGGER。
+        ValueError – If time_in_force is AT_THE_OPEN or AT_THE_CLOSE. 如果 time_in_force 为 AT_THE_OPEN 或 AT_THE_CLOSE。
+        ValueError – If time_in_force is GTD and expire_time_ns <= UNIX epoch. 如果 time_in_force 为 GTD 且 expire_time_ns <= UNIX epoch。
+    """
+
+    def __init__(
+        self,
+        trader_id: TraderId,
+        strategy_id: StrategyId,
+        instrument_id: InstrumentId,
+        client_order_id: ClientOrderId,
+        order_side: OrderSide,
+        quantity: Quantity,
+        trigger_price: Price,
+        trigger_type: TriggerType,
+        init_id: UUID4,
+        ts_init: int,
+        time_in_force: TimeInForce = TimeInForce.GTC,
+        expire_time_ns: int = 0,
+        reduce_only: bool = False,
+        quote_quantity: bool = False,
+        emulation_trigger: TriggerType = TriggerType.NO_TRIGGER,
+        trigger_instrument_id: InstrumentId | None = None,
+        contingency_type: ContingencyType = ContingencyType.NO_CONTINGENCY,
+        order_list_id: OrderListId | None = None,
+        linked_order_ids: list | None = None,
+        parent_order_id: ClientOrderId | None = None,
+        exec_algorithm_id: ExecAlgorithmId | None = None,
+        exec_algorithm_params: dict | None = None,
+        exec_spawn_id: ClientOrderId | None = None,
+        tags: list | None = None
+    ):
+        ...
+
+    @staticmethod
+    def create(init) -> Order:
+        ...
+
+    @property
+    def expire_time(self) -> datetime:
+        """
+        Return the expire time for the order (UTC). 返回订单的到期时间 (UTC)。
+
+        Return type: datetime or None
+        """
+        ...
+
+    @property
+    def expire_time_ns(self) -> int:
+        """
+        The order expiration (UNIX epoch nanoseconds), zero for no expiration. 订单到期时间（UNIX 纪元纳秒），零表示没有到期时间。
+
+        Returns: uint64_t
+        """
+        ...
+
+    def info(self) -> str:
+        """
+        Return a summary description of the order. 返回订单的摘要描述。
+
+        Return type: str
+        """
+        ...
+
+    def to_dict(self) -> dict:
+        """
+        Return a dictionary representation of this object. 返回此对象的字典表示形式。
+
+        Return type: dict[str, object]
+        """
+        ...
+
+    @property
+    def trigger_price(self) -> Price:
+        """
+        The order trigger price (STOP). 订单触发价格 (STOP)。
+
+        Returns: Price
+        """
+        ...
+
+    @property
+    def trigger_type(self) -> TriggerType:
+        """
+        The trigger type for the order. 订单的触发类型。
+
+        Returns: TriggerType
+        """
+        ...
+```
+
+## class TrailingStopLimitOrder | 跟踪止损限价单
+
+```python
+class TrailingStopLimitOrder(Order):
+    """
+    Represents a Trailing-Stop-Limit conditional order. 表示跟踪止损限价条件订单。
+
+    Parameters:
+    参数：
+        trader_id (TraderId) – The trader ID associated with the order. 与订单关联的交易员 ID。
+        strategy_id (StrategyId) – The strategy ID associated with the order. 与订单关联的策略 ID。
+        instrument_id (InstrumentId) – The order instrument ID. 订单工具 ID。
+        client_order_id (ClientOrderId) – The client order ID. 客户订单 ID。
+        order_side (OrderSide {BUY, SELL}) – The order side. 订单方向。
+        quantity (Quantity) – The order quantity (> 0). 订单数量 (> 0)。
+        price (Price, optional with no default so None must be passed explicitly) – The order price (LIMIT). If None then will typically default to the delta of market price and limit_offset. 订单价格 (LIMIT)。如果为 None，则通常默认为市场价格和 limit_offset 的差值。
+        trigger_price (Price, optional with no default so None must be passed explicitly) – The order trigger price (STOP). If None then will typically default to the delta of market price and trailing_offset. 订单触发价格 (STOP)。如果为 None，则通常默认为市场价格和 trailing_offset 的差值。
+        trigger_type (TriggerType) – The order trigger type. 订单触发类型。
+        limit_offset (Decimal) – The trailing offset for the order price (LIMIT). 订单价格 (LIMIT) 的跟踪偏移量。
+        trailing_offset (Decimal) – The trailing offset for the order trigger price (STOP). 订单触发价格 (STOP) 的跟踪偏移量。
+        trailing_offset_type (TrailingOffsetType) – The order trailing offset type. 订单跟踪偏移类型。
+        init_id (UUID4) – The order initialization event ID. 订单初始化事件 ID。
+        ts_init (uint64_t) – UNIX timestamp (nanoseconds) when the object was initialized. 对象初始化时的 UNIX 时间戳（纳秒）。
+        time_in_force (TimeInForce {GTC, IOC, FOK, GTD, DAY}, default GTC) – The order time in force. 订单的有效时间。
+        expire_time_ns (uint64_t , default 0 *(*no expiry )) – UNIX timestamp (nanoseconds) when the order will expire. 订单到期时的 UNIX 时间戳（纳秒）。
+        post_only (bool , default False) – If the LIMIT order will only provide liquidity (once triggered). 如果限价单仅提供流动性（一旦触发）。
+        reduce_only (bool , default False) – If the LIMIT order carries the ‘reduce-only’ execution instruction. 如果限价单带有“仅减少”执行指令。
+        quote_quantity (bool , default False) – If the order quantity is denominated in the quote currency. 如果订单数量以报价货币计价。
+        display_qty (Quantity , optional) – The quantity of the LIMIT order to display on the public book (iceberg). 要在公共订单簿上显示的限价单数量（冰山订单）。
+        emulation_trigger (TriggerType, default NO_TRIGGER) – The order emulation trigger. 订单模拟触发器。
+        trigger_instrument_id (InstrumentId , optional) – The emulation trigger instrument ID for the order (if None then will be the instrument_id). 订单的模拟触发工具 ID（如果为 None，则为 instrument_id）。
+        contingency_type (ContingencyType, default NO_CONTINGENCY) – The order contingency type. 订单的应急类型。
+        order_list_id (OrderListId , optional) – The order list ID associated with the order. 与订单关联的订单列表 ID。
+        linked_order_ids (list [ClientOrderId ] , optional) – The order linked client order ID(s). 订单链接的客户订单 ID。
+        parent_order_id (ClientOrderId , optional) – The order parent client order ID. 订单的父客户订单 ID。
+        exec_algorithm_id (ExecAlgorithmId , optional) – The execution algorithm ID for the order. 订单的执行算法 ID。
+        exec_algorithm_params (dict *[*str , Any ] , optional) – The execution algorithm parameters for the order. 订单的执行算法参数。
+        exec_spawn_id (ClientOrderId , optional) – The execution algorithm spawning primary client order ID. 执行算法生成的 primary client order ID。
+        tags (list *[*str ] , optional) – The custom user tags for the order. 订单的自定义用户标签。
+
+    Raises:
+    引发：
+        ValueError – If order_side is NO_ORDER_SIDE. 如果 order_side 为 NO_ORDER_SIDE。
+        ValueError – If quantity is not positive (> 0). 如果数量不为正数 (> 0)。
+        ValueError – If trigger_type is NO_TRIGGER. 如果 trigger_type 为 NO_TRIGGER。
+        ValueError – If trailing_offset_type is NO_TRAILING_OFFSET. 如果 trailing_offset_type 为 NO_TRAILING_OFFSET。
+        ValueError – If time_in_force is AT_THE_OPEN or AT_THE_CLOSE. 如果 time_in_force 为 AT_THE_OPEN 或 AT_THE_CLOSE。
+        ValueError – If time_in_force is GTD and expire_time_ns <= UNIX epoch. 如果 time_in_force 为 GTD 且 expire_time_ns <= UNIX epoch。
+        ValueError – If display_qty is negative (< 0) or greater than quantity. 如果 display_qty 为负数 (< 0) 或大于数量。
+    """
+    def __init__(
+        self,
+        trader_id: TraderId,
+        strategy_id: StrategyId,
+        instrument_id: InstrumentId,
+        client_order_id: ClientOrderId,
+        order_side: OrderSide,
+        quantity: Quantity,
+        price: Price | None,
+        trigger_price: Price | None,
+        trigger_type: TriggerType,
+        limit_offset: Decimal,
+        trailing_offset: Decimal,
+        trailing_offset_type: TrailingOffsetType,
+        init_id: UUID4,
+        ts_init: int,
+        time_in_force: TimeInForce = TimeInForce.GTC,
+        expire_time_ns: int = 0,
+        post_only: bool = False,
+        reduce_only: bool = False,
+        quote_quantity: bool = False,
+        display_qty: Quantity | None = None,
+        emulation_trigger: TriggerType = TriggerType.NO_TRIGGER,
+        trigger_instrument_id: InstrumentId | None = None,
+        contingency_type: ContingencyType = ContingencyType.NO_CONTINGENCY,
+        order_list_id: OrderListId | None = None,
+        linked_order_ids: list | None = None,
+        parent_order_id: ClientOrderId | None = None,
+        exec_algorithm_id: ExecAlgorithmId | None = None,
+        exec_algorithm_params: dict | None = None,
+        exec_spawn_id: ClientOrderId | None = None,
+        tags: list | None = None
+    ):
+        ...
+
+    @staticmethod
+    def create(init) -> Order:
+        ...
+
+    @property
+    def display_qty(self) -> Quantity:
+        """
+        The quantity of the LIMIT order to display on the public book (iceberg). 要在公共订单簿上显示的限价单数量（冰山订单）。
+
+        Returns: Quantity or None
+        """
+        ...
+
+    @property
+    def expire_time(self) -> datetime:
+        """
+        Return the expire time for the order (UTC). 返回订单的到期时间 (UTC)。
+
+        Return type: datetime or None
+        """
+        ...
+
+    @property
+    def expire_time_ns(self) -> int:
+        """
+        The order expiration (UNIX epoch nanoseconds), zero for no expiration. 订单到期时间（UNIX 纪元纳秒），零表示没有到期时间。
+
+        Returns: uint64_t
+        """
+        ...
+
+    def info(self) -> str:
+        """
+        Return a summary description of the order. 返回订单的摘要描述。
+
+        Return type: str
+        """
+        ...
+
+    @property
+    def is_triggered(self) -> bool:
+        """
+        If the order has been triggered. 如果订单已触发。
+
+        Returns: bool
+        """
+        ...
+
+    @property
+    def limit_offset(self) -> Decimal:
+        """
+        The trailing offset for the orders limit price.  订单限价的跟踪偏移量。
+
+        Returns: Decimal
+        """
+        ...
+
+    @property
+    def price(self) -> Price:
+        """
+        The order price (LIMIT). 订单价格 (LIMIT)。
+
+        Returns: Price or None
+        """
+        ...
+
+    def to_dict(self) -> dict:
+        """
+        Return a dictionary representation of this object. 返回此对象的字典表示形式。
+
+        Return type: dict[str, object]
+        """
+        ...
+
+    @property
+    def trailing_offset(self) -> Decimal:
+        """
+        The trailing offset for the orders trigger price (STOP). 订单触发价格 (STOP) 的跟踪偏移量。
+
+        Returns: Decimal
+        """
+        ...
+
+    @property
+    def trailing_offset_type(self) -> TrailingOffsetType:
+        """
+        The trailing offset type. 跟踪偏移类型。
+
+        Returns: TrailingOffsetType
+        """
+        ...
+
+    @property
+    def trigger_price(self) -> Price:
+        """
+        The order trigger price (STOP). 订单触发价格 (STOP)。
+
+        Returns: Price or None
+        """
+        ...
+
+    @property
+    def trigger_type(self) -> TriggerType:
+        """
+        The trigger type for the order. 订单的触发类型。
+
+        Returns: TriggerType
+        """
+        ...
+
+    @property
+    def ts_triggered(self) -> int:
+        """
+        UNIX timestamp (nanoseconds) when the order was triggered (0 if not triggered). 订单触发时的 UNIX 时间戳（纳秒）（如果未触发则为 0）。
+
+        Returns: uint64_t
+        """
+        ...
+```
+
+## class TrailingStopMarketOrder | 跟踪止损市价单
+
+```python
+class TrailingStopMarketOrder(Order):
+    """
+    Represents a Trailing-Stop-Market conditional order.  表示跟踪止损市价条件订单。
+
+    Parameters:
+    参数：
+        trader_id (TraderId) – The trader ID associated with the order. 与订单关联的交易员 ID。
+        strategy_id (StrategyId) – The strategy ID associated with the order. 与订单关联的策略 ID。
+        instrument_id (InstrumentId) – The order instrument ID. 订单工具 ID。
+        client_order_id (ClientOrderId) – The client order ID. 客户订单 ID。
+        order_side (OrderSide {BUY, SELL}) – The order side. 订单方向。
+        quantity (Quantity) – The order quantity (> 0). 订单数量 (> 0)。
+        trigger_price (Price, optional with no default so None must be passed explicitly) – The order trigger price (STOP). If None then will typically default to the delta of market price and trailing_offset. 订单触发价格 (STOP)。如果为 None，则通常默认为市场价格和 trailing_offset 的差值。
+        trigger_type (TriggerType) – The order trigger type. 订单触发类型。
+        trailing_offset (Decimal) – The trailing offset for the trigger price (STOP). 触发价格 (STOP) 的跟踪偏移量。
+        trailing_offset_type (TrailingOffsetType) – The order trailing offset type. 订单跟踪偏移类型。
+        init_id (UUID4) – The order initialization event ID. 订单初始化事件 ID。
+        ts_init (uint64_t) – UNIX timestamp (nanoseconds) when the object was initialized. 对象初始化时的 UNIX 时间戳（纳秒）。
+        time_in_force (TimeInForce {GTC, IOC, FOK, GTD, DAY}, default GTC) – The order time in force. 订单的有效时间。
+        expire_time_ns (uint64_t , default 0 *(*no expiry )) – UNIX timestamp (nanoseconds) when the order will expire. 订单到期时的 UNIX 时间戳（纳秒）。
+        reduce_only (bool , default False) – If the order carries the ‘reduce-only’ execution instruction. 如果订单带有“仅减少”执行指令。
+        quote_quantity (bool , default False) – If the order quantity is denominated in the quote currency. 如果订单数量以报价货币计价。
+        emulation_trigger (TriggerType, default NO_TRIGGER) – The order emulation trigger. 订单模拟触发器。
+        trigger_instrument_id (InstrumentId , optional) – The emulation trigger instrument ID for the order (if None then will be the instrument_id). 订单的模拟触发工具 ID（如果为 None，则为 instrument_id）。
+        contingency_type (ContingencyType, default NO_CONTINGENCY) – The order contingency type. 订单的应急类型。
+        order_list_id (OrderListId , optional) – The order list ID associated with the order. 与订单关联的订单列表 ID。
+        linked_order_ids (list [ClientOrderId ] , optional) – The order linked client order ID(s). 订单链接的客户订单 ID。
+        parent_order_id (ClientOrderId , optional) – The order parent client order ID. 订单的父客户订单 ID。
+        exec_algorithm_id (ExecAlgorithmId , optional) – The execution algorithm ID for the order. 订单的执行算法 ID。
+        exec_algorithm_params (dict *[*str , Any ] , optional) – The execution algorithm parameters for the order. 订单的执行算法参数。
+        exec_spawn_id (ClientOrderId , optional) – The execution algorithm spawning primary client order ID. 执行算法生成的 primary client order ID。
+        tags (list *[*str ] , optional) – The custom user tags for the order. 订单的自定义用户标签。
+
+    Raises:
+    引发：
+        ValueError – If order_side is NO_ORDER_SIDE. 如果 order_side 为 NO_ORDER_SIDE。
+        ValueError – If quantity is not positive (> 0). 如果数量不为正数 (> 0)。
+        ValueError – If trigger_type is NO_TRIGGER. 如果 trigger_type 为 NO_TRIGGER。
+        ValueError – If trailing_offset_type is NO_TRAILING_OFFSET. 如果 trailing_offset_type 为 NO_TRAILING_OFFSET。
+        ValueError – If time_in_force is AT_THE_OPEN or AT_THE_CLOSE. 如果 time_in_force 为 AT_THE_OPEN 或 AT_THE_CLOSE。
+        ValueError – If time_in_force is GTD and expire_time_ns <= UNIX epoch. 如果 time_in_force 为 GTD 且 expire_time_ns <= UNIX epoch。
+    """
+    def __init__(
+        self,
+        trader_id: TraderId,
+        strategy_id: StrategyId,
+        instrument_id: InstrumentId,
+        client_order_id: ClientOrderId,
+        order_side: OrderSide,
+        quantity: Quantity,
+        trigger_price: Price | None,
+        trigger_type: TriggerType,
+        trailing_offset: Decimal,
+        trailing_offset_type: TrailingOffsetType,
+        init_id: UUID4,
+        ts_init: int,
+        time_in_force: TimeInForce = TimeInForce.GTC,
+        expire_time_ns: int = 0,
+        reduce_only: bool = False,
+        quote_quantity: bool = False,
+        emulation_trigger: TriggerType = TriggerType.NO_TRIGGER,
+        trigger_instrument_id: InstrumentId | None = None,
+        contingency_type: ContingencyType = ContingencyType.NO_CONTINGENCY,
+        order_list_id: OrderListId | None = None,
+        linked_order_ids: list | None = None,
+        parent_order_id: ClientOrderId | None = None,
+        exec_algorithm_id: ExecAlgorithmId | None = None,
+        exec_algorithm_params: dict | None = None,
+        exec_spawn_id: ClientOrderId | None = None,
+        tags: list | None = None
+    ):
+        ...
+
+    @staticmethod
+    def create(init) -> Order:
+        ...
+
+    @property
+    def expire_time(self) -> datetime:
+        """
+        Return the expire time for the order (UTC). 返回订单的到期时间 (UTC)。
+
+        Return type: datetime or None
+        """
+        ...
+
+    @property
+    def expire_time_ns(self) -> int:
+        """
+        The order expiration (UNIX epoch nanoseconds), zero for no expiration. 订单到期时间（UNIX 纪元纳秒），零表示没有到期时间。
+
+        Returns: uint64_t
+        """
+        ...
+
+    def info(self) -> str:
+        """
+        Return a summary description of the order. 返回订单的摘要描述。
+
+        Return type: str
+        """
+        ...
+
+    def to_dict(self) -> dict:
+        """
+        Return a dictionary representation of this object. 返回此对象的字典表示形式。
+
+        Return type: dict[str, object]
+        """
+        ...
+
+    @property
+    def trailing_offset(self) -> Decimal:
+        """
+        The trailing offset for the orders trigger price (STOP). 订单触发价格 (STOP) 的跟踪偏移量。
+
+        Returns: Decimal
+        """
+        ...
+
+    @property
+    def trailing_offset_type(self) -> TrailingOffsetType:
+        """
+        The trailing offset type. 跟踪偏移类型。
+
+        Returns: TrailingOffsetType
+        """
+        ...
+
+    @property
+    def trigger_price(self) -> Price:
+        """
+        The order trigger price (STOP). 订单触发价格 (STOP)。
+
+        Returns: Price or None
+        """
+        ...
+
+    @property
+    def trigger_type(self) -> TriggerType:
+        """
+        The trigger type for the order. 订单的触发类型。
+
+        Returns: TriggerType
+        """
+        ...
+```
+
+## class OrderUnpacker | 订单解包器
+
+```python
+class OrderUnpacker:
+    """
+    Provides a means of unpacking orders from value dictionaries.  提供从值字典解包订单的方法。
+    """
+    @staticmethod
+    def from_init(init: OrderInitialized) -> Order:
+        """
+        Return an order initialized from the given event. 从给定事件返回初始化的订单。
+
+        Parameters:
+        参数：
+            init (OrderInitialized) – The event to initialize with. 要初始化的事件。
+
+        Return type: Order
+        """
+        ...
+
+    @staticmethod
+    def unpack(values: dict) -> Order:
+        """
+        Return an order unpacked from the given values. 从给定值返回解包的订单。
+
+        Parameters:
+        参数：
+            values (dict *[*str , object ])
+
+        Return type: Order
+        """
+        ...
+```
+
+
+
+
