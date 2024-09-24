@@ -89,10 +89,10 @@
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Data-%E6%95%B0%E6%8D%AE">数据 (Data)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Execution-%E6%89%A7%E8%A1%8C">执行 (Execution)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Indicators">指标 (Indicators)</a></li>
-    <li>实时 (Live)</li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Live">实时 (Live)</a></li>
     <li>
       <details>
-        <summary>模型 (Model)</summary>
+        <summary><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Model">模型 (Model)</a></summary>
         <ul>
           <li>订单簿 (Order Book)</li>
           <li>数据 (Data)</li>
