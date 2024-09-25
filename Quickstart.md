@@ -1,41 +1,37 @@
-# Quick Start
-# 快速入门
+## Quickstart  快速入门
 
-NautilusTrader is a high-performance algorithmic trading platform and event-driven backtester tutorial.
-NautilusTrader 是一个高性能算法交易平台和事件驱动的回测器的教程。
+Tutorial for NautilusTrader a high-performance algorithmic trading platform and event-driven backtester.  
+NautilusTrader 高性能算法交易平台和事件驱动回测器的教程。
 
-[View the code on GitHub](https://github.com/nautechsystems/nautilus_trader)
-[在 GitHub 查看源码](https://github.com/nautechsystems/nautilus_trader)
+View source on GitHub.  
+在 GitHub 上查看源代码。
 
-## Overview
-## 概述
+### Overview  概述
 
-This quick start tutorial will walk you through how to backtest forex data with NautilusTrader. For this, some preloaded test data is provided using the standard Nautilus persistence format (Parquet).
-本快速入门教程将逐步介绍如何使用 NautilusTrader 进行外汇数据回测。为此，提供了一些使用标准 Nautilus 持久化格式 (Parquet) 的预加载测试数据。
+This quickstart tutorial steps through how to get up and running with NautilusTrader backtesting using FX data. To support this, some pre-loaded test data is available using the standard Nautilus persistence format (Parquet).  
+本快速入门教程将逐步介绍如何使用外汇数据启动并运行 NautilusTrader 回测。为了支持这一点，使用标准的 Nautilus 持久化格式（Parquet）提供了一些预加载的测试数据。
 
-## Prerequisites
-## 前提条件
+### Prerequisites  先决条件
 
-- Python 3.10 or higher installed
-- 已安装 Python 3.10 及以上版本
-- The latest version of NautilusTrader installed (`pip install -U nautilus_trader`)
-- 已安装最新的 NautilusTrader 版本 (`pip install -U nautilus_trader`)
-- JupyterLab or a similar tool installed (`pip install -U jupyterlab`)
-- 已安装 JupyterLab 或类似工具 (`pip install -U jupyterlab`)
+* Python 3.10+ installed  
+* Python 3.10+ 已安装
+* NautilusTrader latest release installed (pip install -U nautilus_trader)  
+* NautilusTrader 最新版本已安装（pip install -U nautilus_trader）
+* JupyterLab or similar installed (pip install -U jupyterlab)  
+* JupyterLab 或类似软件已安装（pip install -U jupyterlab）
 
-### 1. Obtain Sample Data
-### 1. 获取示例数据
+### 1. Get sample data  获取示例数据
 
-To save time, we have prepared a script to load sample data into the Nautilus format for use in this example. First, run the next cell to download and load the data (this will take about 1-2 minutes):
-为了节省时间，我们准备了一个脚本来将示例数据加载到 Nautilus 格式中，以便在此示例中使用。首先，运行下一个单元格下载并加载数据（大约需要 1-2 分钟）：
+To save time, we have prepared a script to load sample data into the Nautilus format for use with this example. First, download and load the data by running the next cell (this should take ~ 1-2 mins):  
+为了节省时间，我们准备了一个脚本，将示例数据加载到 Nautilus 格式中，以便在本示例中使用。首先，通过运行下一个单元格来下载和加载数据（这应该需要大约 1-2 分钟）：
 
-```bash
+```python
 !apt-get update && apt-get install curl -y
 !curl https://raw.githubusercontent.com/nautechsystems/nautilus_data/main/nautilus_data/hist_data_to_catalog.py | python -
 ```
 
-For more details on how to load data into Nautilus, refer to [the loading external data guide](https://docs.nautilus_trader.io/en/latest/data_loading.html).
-有关如何将数据加载到 Nautilus 的更多详细信息，请参阅 [加载外部数据指南](https://docs.nautilus_trader.io/en/latest/data_loading.html)。
+For further details on how to load data into Nautilus, see Loading External Data guide.  
+有关如何将数据加载到 Nautilus 的更多详细信息，请参阅加载外部数据指南。
 
 ```python
 from nautilus_trader.backtest.node import BacktestDataConfig
@@ -50,30 +46,26 @@ from nautilus_trader.model.objects import Quantity
 from nautilus_trader.persistence.catalog import ParquetDataCatalog
 ```
 
-### 2. Set up Parquet Data Directory
-### 2. 设置 Parquet 数据目录
+### 2. Set up a Parquet data catalog  设置 Parquet 数据目录
 
-If everything is successful, you should see a EUR/USD currency pair in the directory.
-如果一切顺利，您应该能够在目录中看到一个 EUR/USD 的货币对。
+If everything worked correctly, you should be able to see a single EUR/USD instrument in the catalog.  
+如果一切正常，您应该能够在目录中看到一个 EUR/USD 金融工具。
 
 ```python
-# You can also use a relative path, e.g., `ParquetDataCatalog("./catalog")`,
-# for example, if you are running this notebook after setting up the data from the docs.
+# You can also use a relative path such as `ParquetDataCatalog("./catalog")`,
+# for example if you're running this notebook after the data setup from the docs.
 # catalog = ParquetDataCatalog("./catalog")
-# 您也可以使用相对路径，例如 `ParquetDataCatalog("./catalog")`，
-# 例如，如果您在从文档设置数据后运行此笔记本。
 catalog = ParquetDataCatalog.from_env()
 catalog.instruments()
 ```
 
-### 3. Write a Trading Strategy
-### 3. 编写交易策略
+### 3. Write a trading strategy  编写交易策略
 
-NautilusTrader includes many built-in indicators. In this example, we will use the MACD indicator to build a simple trading strategy.
-NautilusTrader 包含许多内置的指标，在本示例中我们将使用 MACD 指标来构建一个简单的交易策略。
+NautilusTrader includes many indicators built-in, in this example we will use the MACD indicator to build a simple trading strategy.  
+NautilusTrader 包含许多内置指标，在本例中，我们将使用 MACD 指标构建一个简单的交易策略。
 
-You can read more about [MACD](https://www.investopedia.com/terms/m/macd.asp) here, which is provided just as an example and doesn't guarantee any trading profits. In this example, we manually pass the received `QuoteTick` to the indicator in the `on_quote_tick` method.
-您可以在此处阅读更多关于 [MACD](https://www.investopedia.com/terms/m/macd.asp) 的内容，该指标仅作为示例，不保证任何交易收益。在本示例中，我们手动将收到的 `QuoteTick` 传递给 `on_quote_tick` 方法中的指标。
+You can read more about MACD here, this indicator merely serves as an example without any expected alpha. There is also a way of registering indicators to receive certain data types, however in this example we manually pass the received QuoteTick to the indicator in the on_quote_tick method.  
+您可以在这里阅读更多关于 MACD 的信息，此指标仅作为示例，没有任何预期阿尔法。还有一种方法可以注册指标以接收某些数据类型，但是，在本例中，我们在 on_quote_tick 方法中手动将接收到的 QuoteTick 传递给指标。
 
 ```python
 from nautilus_trader.core.message import Event
@@ -87,6 +79,7 @@ from nautilus_trader.model.position import Position
 from nautilus_trader.trading.strategy import Strategy
 from nautilus_trader.trading.strategy import StrategyConfig
 
+
 class MACDConfig(StrategyConfig):
     instrument_id: InstrumentId
     fast_period: int = 12
@@ -94,15 +87,21 @@ class MACDConfig(StrategyConfig):
     trade_size: int = 1_000_000
     entry_threshold: float = 0.00010
 
+
 class MACDStrategy(Strategy):
     def __init__(self, config: MACDConfig):
         super().__init__(config=config)
+        # Our "trading signal"
         self.macd = MovingAverageConvergenceDivergence(
             fast_period=config.fast_period, slow_period=config.slow_period, price_type=PriceType.MID
         )
+        # We copy some config values onto the class to make them easier to reference later on
         self.entry_threshold = config.entry_threshold
         self.instrument_id = config.instrument_id
         self.trade_size = Quantity.from_int(config.trade_size)
+        self.entry_threshold = config.entry_threshold
+
+        # Convenience
         self.position: Position | None = None
 
     def on_start(self):
@@ -113,11 +112,14 @@ class MACDStrategy(Strategy):
         self.unsubscribe_quote_ticks(instrument_id=self.instrument_id)
 
     def on_quote_tick(self, tick: QuoteTick):
+        # You can register indicators to receive quote tick updates automatically,
+        # here we manually update the indicator to demonstrate the flexibility available.
         self.macd.handle_quote_tick(tick)
 
         if not self.macd.initialized:
-            return
+            return  # Wait for indicator to warm up
 
+        # self._log.info(f"{self.macd.value=}:%5d")
         self.check_for_entry()
         self.check_for_exit()
 
@@ -126,9 +128,10 @@ class MACDStrategy(Strategy):
             self.position = self.cache.position(event.position_id)
 
     def check_for_entry(self):
+        # If MACD line is above our entry threshold, we should be LONG
         if self.macd.value > self.entry_threshold:
             if self.position and self.position.side == PositionSide.LONG:
-                return
+                return  # Already LONG
 
             order = self.order_factory.market(
                 instrument_id=self.instrument_id,
@@ -136,10 +139,10 @@ class MACDStrategy(Strategy):
                 quantity=self.trade_size,
             )
             self.submit_order(order)
-
+        # If MACD line is below our entry threshold, we should be SHORT
         elif self.macd.value < -self.entry_threshold:
             if self.position and self.position.side == PositionSide.SHORT:
-                return
+                return  # Already SHORT
 
             order = self.order_factory.market(
                 instrument_id=self.instrument_id,
@@ -149,78 +152,120 @@ class MACDStrategy(Strategy):
             self.submit_order(order)
 
     def check_for_exit(self):
+        # If MACD line is above zero then exit if we are SHORT
         if self.macd.value >= 0.0:
             if self.position and self.position.side == PositionSide.SHORT:
                 self.close_position(self.position)
+        # If MACD line is below zero then exit if we are LONG
         else:
             if self.position and self.position.side == PositionSide.LONG:
                 self.close_position(self.position)
 
     def on_dispose(self):
-        pass
+        pass  # Do nothing else
 ```
 
-### Configure the Backtest
-### 配置回测
+### Configuring backtests  配置回测
 
-Now that we have a trading strategy and data, we can start configuring the backtest run. Nautilus uses `BacktestNode` to coordinate backtest runs, which requires some setup. While this process may seem a bit complex, it is necessary for the powerful functionality that Nautilus pursues.
-现在我们有了交易策略和数据，我们可以开始配置回测运行。Nautilus 使用 `BacktestNode` 来协调回测运行，这需要一些设置。这一过程可能看起来有点复杂，但这是 Nautilus 追求的强大功能所必须的。
+Now that we have a trading strategy and data, we can begin to configure a backtest run. Nautilus uses a BacktestNode to orchestrate backtest runs, which requires some setup. This may seem a little complex at first, however, this is necessary for the capabilities that Nautilus strives for.  
+现在我们有了交易策略和数据，就可以开始配置回测运行了。Nautilus 使用 BacktestNode 来编排回测运行，这需要一些设置。这乍一看可能有点复杂，但这对于 Nautilus 努力实现的功能来说是必要的。
 
-To configure the `BacktestNode`, we first need to create an instance of `BacktestRunConfig`, setting up the following (minimal) backtest settings:
-要配置 `BacktestNode`，我们首先需要创建 `BacktestRunConfig` 的实例，配置以下（最小）回测设置：
+To configure a BacktestNode, we first need to create an instance of a BacktestRunConfig, configuring the following (minimal) aspects of the backtest:  
+要配置 BacktestNode，我们首先需要创建一个 BacktestRunConfig 的实例，配置回测的以下（最小）方面：
 
-- `engine`: The engine of the backtest, representing our core system, which will also contain our strategy
-- `engine`: 回测的引擎，表示我们的核心系统，它还将包含我们的策略
-- `venues`: The simulated venues (exchanges or brokers) available during the backtest
-- `venues`: 回测中可用的模拟平台（交易所或经纪商）
-- `data`: The input data we wish to use in the backtest
-- `data`: 我们希望在回测中使用的输入数据
+* engine: The engine for the backtest representing our core system, which will also contain our strategies  
+* engine: 回测的引擎，代表我们的核心系统，它也将包含我们的策略
+* venues: The simulated venues (exchanges or brokers) available in the backtest  
+* venues: 回测中可用的模拟场所（交易所或经纪商）
+* data: The input data we would like to perform the backtest on  
+* data: 我们想要进行回测的输入数据
 
-This setup will now allow us to
+There are many more configurable features which will be described later in the docs, for now, this will get us up and running.  
+还有更多可配置的功能将在文档的后面部分进行描述，现在这将使我们能够启动并运行。
 
- run a backtest using the `BacktestNode` with the provided configuration.
-这个设置现在允许我们使用提供的配置通过 `BacktestNode` 运行回测。
+### 4. Configure venue  配置场所
+
+First, we create a venue configuration. For this example, we will create a simulated FX ECN. A venue needs a name which acts as an ID (in this case SIM), as well as some basic configuration, e.g. the account type (CASH vs MARGIN), an optional base currency, and starting balance(s).  
+首先，我们创建一个场所配置。在本例中，我们将创建一个模拟的外汇 ECN。场所需要一个用作 ID 的名称（在本例中为 SIM），以及一些基本配置，例如账户类型（现金与保证金）、可选的基础货币和初始余额。
+
+note  
+FX trading is typically done on margin with Non-Deliverable Forward, Swap, or CFD type instruments.  
+外汇交易通常以保证金方式进行，使用非 deliverable forward、掉期或差价合约类型的金融工具。
 
 ```python
+venue = BacktestVenueConfig(
+    name="SIM",
+    oms_type="NETTING",
+    account_type="MARGIN",
+    base_currency="USD",
+    starting_balances=["1_000_000 USD"]
+)
+```
+
+### 5. Configure data  配置数据
+
+We need to know about the instruments that we would like to load data for, we can use the ParquetDataCatalog for this.  
+我们需要了解要加载数据的金融工具，我们可以使用 ParquetDataCatalog 来实现这一点。
+
+```python
+instruments = catalog.instruments()
+instruments
+```
+
+Next, we need to configure the data for the backtest. Nautilus is built to be very flexible when it comes to loading data for backtests, however this also means some configuration is required.  
+接下来，我们需要为回测配置数据。在加载回测数据方面，Nautilus 的构建非常灵活，但这同时也意味着需要进行一些配置。
+
+For each tick type (and instrument), we add a BacktestDataConfig. In this instance, we are simply adding the QuoteTick(s) for our EUR/USD instrument:  
+对于每个 tick 类型（和金融工具），我们添加一个 BacktestDataConfig。在本例中，我们只是为我们的 EUR/USD 金融工具添加 QuoteTick：
+
+```python
+from nautilus_trader.model.data import QuoteTick
+
+
+data = BacktestDataConfig(
+    catalog_path=str(catalog.path),
+    data_cls=QuoteTick,
+    instrument_id=instruments[0].id,
+    end_time="2020-01-10",
+)
+```
+
+### 6. Configure engine  配置引擎
+
+Then, we need a BacktestEngineConfig which represents the configuration of our core trading system. Here we need to pass our trading strategies, we can also adjust the log level and configure many other components (however, it's also fine to use the defaults):  
+然后，我们需要一个 BacktestEngineConfig，它代表我们核心交易系统的配置。在这里，我们需要传递我们的交易策略，我们也可以调整日志级别并配置许多其他组件（但是，使用默认值也可以）：
+
+Strategies are added via the ImportableStrategyConfig, which enables importing strategies from arbitrary files or user packages. In this instance, our MACDStrategy is defined in the current module, which python refers to as __main__.  
+策略是通过 ImportableStrategyConfig 添加的，它允许从任意文件或用户包导入策略。在本例中，我们的 MACDStrategy 在当前模块中定义，Python 将其称为 __main__。
+
+```python
+# NautilusTrader currently exceeds the rate limit for Jupyter notebook logging (stdout output),
+# this is why the `log_level` is set to "ERROR". If you lower this level to see
+# more logging then the notebook will hang during cell execution. A fix is currently
+# being investigated which involves either raising the configured rate limits for
+# Jupyter, or throttling the log flushing from Nautilus.
+# https://github.com/jupyterlab/jupyterlab/issues/12845
+# https://github.com/deshaw/jupyterlab-limit-output
 engine = BacktestEngineConfig(
     strategies=[
         ImportableStrategyConfig(
-            dotted_path="MACDStrategy",
-            config=MACDConfig(
-                instrument_id=InstrumentId("EUR_USD"),
-            ),
+            strategy_path="__main__:MACDStrategy",
+            config_path="__main__:MACDConfig",
+            config={
+              "instrument_id": instruments[0].id,
+              "fast_period": 12,
+              "slow_period": 26,
+            },
         )
     ],
     logging=LoggingConfig(log_level="ERROR"),
 )
-
-venue = BacktestVenueConfig(
-    venue_id=Venue("SIM"),
-    account_balance=Quantity.from_float(1_000_000),
-)
-data = BacktestDataConfig(
-    catalog=catalog,
-    instrument_id=InstrumentId("EUR_USD"),
-    events=[
-        QuoteTick,
-    ],
-    start_time=pd.Timestamp("2023-01-01"),
-    end_time=pd.Timestamp("2023-02-01"),
-)
-
-config = BacktestRunConfig(
-    engine=engine,
-    venues=[venue],
-    data=[data],
-    logging=LoggingConfig(log_level="ERROR"),
-)
 ```
 
-### 7. Run the Backtest
-### 7. 运行回测
+### 7. Run backtest  运行回测
 
-Now we can pass various configurations to `BacktestRunConfig`. This object now contains the full configuration for our backtest.
-现在我们可以将各种配置传递给 `BacktestRunConfig`。此对象现在包含了我们回测的完整配置。
+We can now pass our various config pieces to the BacktestRunConfig. This object now contains the full configuration for our backtest.  
+现在我们可以将我们的各种配置部分传递给 BacktestRunConfig。此对象现在包含我们回测的完整配置。
 
 ```python
 config = BacktestRunConfig(
@@ -230,29 +275,31 @@ config = BacktestRunConfig(
 )
 ```
 
-The `BacktestNode` class will coordinate the backtest runs. This separation of configuration and execution allows `BacktestNode` to run multiple configurations (with different parameters or data batches). Now we're ready to run some backtests.
-`BacktestNode` 类将协调回测的运行。配置与执行的这种分离使得 `BacktestNode` 可以运行多个配置（不同的参数或数据批次）。现在我们准备运行一些回测。
+The BacktestNode class will orchestrate the backtest run. The reason for this separation between configuration and execution is the BacktestNode, which enables running multiple configurations (different parameters or batches of data). We are now ready to run some backtests.  
+BacktestNode 类将编排回测运行。配置和执行之间之所以要进行这种分离，是因为 BacktestNode 能够运行多个配置（不同的参数或批次的数据）。我们现在准备运行一些回测。
 
 ```python
 from nautilus_trader.backtest.results import BacktestResult
 
+
 node = BacktestNode(configs=[config])
 
+ # Runs one or many configs synchronously
 results: list[BacktestResult] = node.run()
 ```
 
-### 8. Analyze Results
-### 8. 分析结果
+### 8. Analyze results  分析结果
 
-Once the run is complete, we can also query the `BacktestEngine` used internally by the backtest node directly by using the run configuration ID.
-运行完成后，我们还可以通过使用运行配置 ID 直接查询回测节点内部使用的 `BacktestEngine`。
+Now that the run is complete, we can also directly query for the BacktestEngine(s) used internally by the BacktestNode by using the run configs ID.  
+现在运行已完成，我们还可以使用运行配置 ID 直接查询 BacktestNode 内部使用的 BacktestEngine。
 
-The `BacktestEngine` can provide additional reporting and information.
-`BacktestEngine` 可以提供额外的报告和信息。
+The engine(s) can provide additional reports and information.  
+引擎可以提供额外的报告和信息。
 
 ```python
 from nautilus_trader.backtest.engine import BacktestEngine
 from nautilus_trader.model.identifiers import Venue
+
 
 engine: BacktestEngine = node.get_engine(config.id)
 
@@ -263,4 +310,3 @@ engine.trader.generate_positions_report()
 engine.trader.generate_account_report(Venue("SIM"))
 ```
 
----
