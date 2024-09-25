@@ -62,7 +62,8 @@ See [https://pyo3.rs/latest/getting_started#virtualenvs](https://pyo3.rs/latest/
 It's possible to install from source using pip if you first install the build dependencies as specified in the `pyproject.toml`. We highly recommend installing using poetry as below.  
 如果您先安装 `pyproject.toml` 中指定的构建依赖项，也可以使用 pip 从源码安装。我们强烈推荐使用如下方式的 poetry 进行安装。
 
-### Install rustup (the Rust toolchain installer) - 安装 rustup（Rust 工具链安装程序）：
+### Install rustup (the Rust toolchain installer):
+### 安装 rustup（Rust 工具链安装程序）：
 
 #### Linux and macOS:
 ```bash
@@ -83,7 +84,8 @@ Verify (any system): from a terminal session run:
 rustc --version
 ```
 
-### Enable cargo in the current shell (在当前 shell 中启用 cargo)：
+### Enable cargo in the current shell
+### 在当前 shell 中启用 cargo：
 
 #### Linux and macOS:
 ```bash
