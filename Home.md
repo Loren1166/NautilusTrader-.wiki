@@ -13,51 +13,44 @@ The platform provides an extensive array of features and capabilities, coupled w
 If you have any questions or need further assistance, please reach out to the NautilusTrader community for support.  
 如果您有任何问题或需要进一步的帮助，请联系 NautilusTrader 社区以获得支持。
 
-## Popular topics  
-## 热门主题
+## Popular topics 热门主题
 
-### Getting Started  
-### 入门指南  
+### Getting Started 入门指南  
 Provides an overview, installation guide, and tutorials for setting up and running your first backtests.  
 提供概述、安装指南以及设置和运行您的首次回测的教程。
 
 [See Getting Started](#)  
 查看入门指南
 
-### Concepts  
-### 概念  
+### Concepts 概念  
 Understand key concepts, essential terminologies, core architecture, and algorithmic trading principles within NautilusTrader.  
 了解 NautilusTrader 中的关键概念、基本术语、核心架构和算法交易原理。
 
 [See Concepts](#)  
 查看概念
 
-### Tutorials  
-### 教程  
+### Tutorials 教程  
 Guided learning experience with a series of comprehensive step-by-step walkthroughs. Each tutorial targets specific features or workflows, enabling hands-on learning.  
 通过一系列全面的分步演练进行引导学习。每个教程针对特定功能或工作流程，提供动手学习体验。
 
 [See Tutorials](#)  
 查看教程
 
-### Integrations  
-### 集成  
+### Integrations 集成  
 Details adapter integrations for connecting with trading venues and data providers, unifying their raw APIs into a single interface.  
 详细介绍了适配器集成，用于连接交易平台和数据提供商，将它们的原始 API 统一到一个接口中。
 
 [See Integrations](#)  
 查看集成
 
-### Developer Guide  
-### 开发者指南  
+### Developer Guide 开发者指南  
 These guides will help you add functionality to your trading operation and/or provide valuable contributions.  
 这些指南将帮助您为交易操作添加功能，或做出有价值的贡献。
 
 [See Developer Guide](#)  
 查看开发者指南
 
-## Note  
-## 注意  
+## Note 注意  
 The terms "NautilusTrader", "Nautilus" and "platform" are used interchangeably throughout the documentation.  
 在整个文档中，“NautilusTrader”、“Nautilus”和“平台”这三个术语可以互换使用。
 
