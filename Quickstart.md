@@ -264,8 +264,3 @@ engine.trader.generate_account_report(Venue("SIM"))
 ```
 
 ---
-
-Previous step: [Installation](installation.md)  
-Next step: [Advanced Backtesting API](high-level-backtest.md)
-上一步: [安装](installation.md)  
-下一步: [回测（高级API）](high-level-backtest.md)
