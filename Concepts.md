@@ -23,10 +23,10 @@ The heart of the NautilusTrader user experience is in writing and working with t
 NautilusTrader 用户体验的核心在于编写和使用交易策略。策略指南涵盖了如何为平台实现交易策略。
 
 ## Instruments
-## 交易标的配置工具
+## 金融工具
 
 The instrument definitions provide the specification for any tradable asset/contract.
-Instrument定义提供了可交易资产/合约的规范。
+Instrument定义了可交易资产/合约的规范。
 
 ## Orders
 ## 订单
