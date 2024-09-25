@@ -1,10 +1,13 @@
 # Execution 执行
 
-The execution subpackage groups components relating to the execution stack for the platform.  # 执行子包将与平台执行栈相关的组件分组。
+The execution subpackage groups components relating to the execution stack for the platform.  
+执行子包将与平台执行栈相关的组件分组。
 
-The layered architecture of the execution stack somewhat mirrors the data stack with a central engine, cache layer beneath, database layer beneath, with alternative implementations able to be written on top.  # 执行栈的分层架构有点类似于数据栈，它有一个中央引擎，下方是缓存层，下方是数据库层，可以在顶部编写替代实现。
+The layered architecture of the execution stack somewhat mirrors the data stack with a central engine, cache layer beneath, database layer beneath, with alternative implementations able to be written on top.  
+执行栈的分层架构有点类似于数据栈，它有一个中央引擎，下方是缓存层，下方是数据库层，可以在顶部编写替代实现。
 
-Due to the high-performance, the core components are reusable between both backtest and live implementations - helping to ensure consistent logic for trading operations.  # 由于高性能，核心组件在回测和实时实现之间可重用 - 有助于确保交易操作的逻辑一致性。
+Due to the high-performance, the core components are reusable between both backtest and live implementations - helping to ensure consistent logic for trading operations.  
+由于高性能，核心组件在回测和实时实现之间可重用 - 有助于确保交易操作的逻辑一致性。
 
 
 ## Components 组件
