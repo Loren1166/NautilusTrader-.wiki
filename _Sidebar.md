@@ -106,8 +106,8 @@
         </ul>
       </details>
     </li>
-    <li>持久性 (Persistence)</li>
-    <li>投资组合 (Portfolio)</li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Persistence">持久性 (Persistence)</a></li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Portfolio">投资组合 (Portfolio)</a></li>
     <li>风险 (Risk)</li>
     <li>序列化 (Serialization)</li>
     <li>系统 (System)</li>
