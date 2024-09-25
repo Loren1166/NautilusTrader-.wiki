@@ -1,5 +1,4 @@
-# Backtest (high-level API)
-# 回测（高级API）
+# Backtest (high-level API) 回测（高级API）
 
 Tutorial for NautilusTrader a high-performance algorithmic trading platform and event driven backtester.
 NautilusTrader 是一个高性能算法交易平台和事件驱动回测器的教程。
@@ -7,8 +6,7 @@ NautilusTrader 是一个高性能算法交易平台和事件驱动回测器的�
 [View source on GitHub](https://github.com/nautechsystems/nautilus_trader)
 [在 GitHub 查看源码](https://github.com/nautechsystems/nautilus_trader)
 
-## Overview
-## 概述
+## Overview 概述
 
 This tutorial walks through how to use a BacktestNode to backtest a simple EMA cross strategy on a simulated FX ECN venue using historical quote tick data.
 本教程将介绍如何使用 BacktestNode 在模拟的外汇 ECN 平台上对简单的 EMA 交叉策略进行回测，使用历史报价 tick 数据。
@@ -23,8 +21,7 @@ The following points will be covered:
 - How to run backtests with a BacktestNode
 - 如何使用 BacktestNode 运行回测
 
-## Prerequisites
-## 前提条件
+## Prerequisites 前提条件
 
 - Python 3.10+ installed
 - 已安装 Python 3.10 及以上版本
@@ -33,8 +30,7 @@ The following points will be covered:
 - NautilusTrader latest release installed (`pip install -U nautilus_trader`)
 - 已安装最新的 NautilusTrader 版本 (`pip install -U nautilus_trader`)
 
-## Imports
-## 导入
+## Imports 导入
 
 We'll start with all of our imports for the remainder of this tutorial.
 我们将开始导入本教程其余部分所需的所有库。
@@ -146,8 +142,7 @@ catalog.quote_ticks(instrument_ids=[EURUSD.id.value], start=start, end=end)[:10]
 instrument = catalog.instruments()[0]
 ```
 
-## Add venues
-## 添加平台
+## Add venues 添加平台
 
 ```python
 venue_configs = [
@@ -161,8 +156,7 @@ venue_configs = [
 ]
 ```
 
-## Add data
-## 添加数据
+## Add data 添加数据
 
 ```python
 data_configs = [
@@ -176,8 +170,7 @@ data_configs = [
 ]
 ```
 
-## Add strategies
-## 添加策略
+## Add strategies 添加策略
 
 ```python
 strategies = [
@@ -195,8 +188,7 @@ strategies = [
 ]
 ```
 
-## Configure backtest
-## 配置回测
+## Configure backtest 配置回测
 
 Nautilus uses a BacktestRunConfig object, which enables backtest configuration in one place. It is a Partialable object (which means it can be configured in stages); the benefits of which are reduced boilerplate code when creating multiple backtest runs (for example when doing some sort of grid search over parameters).
 Nautilus 使用 BacktestRunConfig 对象，它允许在一个地方配置回测。它是一个可部分配置的对象（这意味着可以分阶段配置）；其好处是在创建多个回测运行时减少样板代码（例如，当进行某种网格搜索参数时）。
@@ -209,8 +201,7 @@ config = BacktestRunConfig(
 )
 ```
 
-## Run backtest
-## 运行回测
+## Run backtest 运行回测
 
 Now we can run the backtest node, which will simulate trading across the entire data stream.
 现在我们可以运行回测节点，它将模拟在整个数据流中的交易。
@@ -223,16 +214,3 @@ results
 ```
 
 ---
-
-**Previous**  
-Quickstart  
-**上一步**  
-快速入门  
-
-**Next**  
-Backtest (low-level API)  
-**下一步**  
-回测（低级API）  
-
-© 2024 Nautech Systems Pty Ltd. All rights reserved.  
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
