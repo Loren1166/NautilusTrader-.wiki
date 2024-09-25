@@ -18,7 +18,7 @@
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Overview">概述 (Overview)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Architecture">架构 (Architecture)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Strategies">策略 (Strategies)</a></li>
-    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Instruments">交易标的配置工具 (Instruments)</a></li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Instruments">金融工具 (Instruments)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Orders">订单 (Orders)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Execution">执行 (Execution)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Data">数据 (Data)</a></li>
@@ -98,7 +98,7 @@
           <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Data3">数据 (Data)</a></li>
           <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Events">事件 (Events)</a></li>
           <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Identifiers">标识符 (Identifiers)</a></li>
-          <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Instruments--%E9%87%91%E8%9E%8D%E5%B7%A5%E5%85%B7">交易标的配置工具 (Instruments)</a></li>
+          <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Instruments--%E9%87%91%E8%9E%8D%E5%B7%A5%E5%85%B7">金融工具 (Instruments)</a></li>
           <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Objects">对象 (Objects)</a></li>
           <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Orders-%E8%AE%A2%E5%8D%95">订单 (Orders)</a></li>
           <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Position">持仓 (Position)</a></li>
