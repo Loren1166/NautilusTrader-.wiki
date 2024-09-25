@@ -116,12 +116,6 @@ Realistic market simulations
 真实的市场模拟  
 Seamless trading API integration  
 无缝的交易 API 集成  
-NautilusTrader  
-NautilusTrader  
-Nautilus Trader  
-Nautilus Trader  
-NautilusTrader Documentation  
-NautilusTrader 文档  
 Docs  
 文档  
 NautilusTrader Docs  
