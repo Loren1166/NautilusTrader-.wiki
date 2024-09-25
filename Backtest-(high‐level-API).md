@@ -1,6 +1,6 @@
 # Backtest (high-level API) 回测（高级API）
 
-Tutorial for NautilusTrader a high-performance algorithmic trading platform and event driven backtester.
+Tutorial for NautilusTrader a high-performance algorithmic trading platform and event driven backtester.  
 NautilusTrader 是一个高性能算法交易平台和事件驱动回测器的教程。
 
 [View source on GitHub](https://github.com/nautechsystems/nautilus_trader)
@@ -8,10 +8,10 @@ NautilusTrader 是一个高性能算法交易平台和事件驱动回测器的�
 
 ## Overview 概述
 
-This tutorial walks through how to use a BacktestNode to backtest a simple EMA cross strategy on a simulated FX ECN venue using historical quote tick data.
+This tutorial walks through how to use a BacktestNode to backtest a simple EMA cross strategy on a simulated FX ECN venue using historical quote tick data.  
 本教程将介绍如何使用 BacktestNode 在模拟的外汇 ECN 平台上对简单的 EMA 交叉策略进行回测，使用历史报价 tick 数据。
 
-The following points will be covered:
+The following points will be covered:  
 将涵盖以下几点：
 
 - How to load raw data (external to Nautilus) into the data catalog
@@ -32,7 +32,7 @@ The following points will be covered:
 
 ## Imports 导入
 
-We'll start with all of our imports for the remainder of this tutorial.
+We'll start with all of our imports for the remainder of this tutorial.  
 我们将开始导入本教程其余部分所需的所有库。
 
 ```python
@@ -56,13 +56,13 @@ from nautilus_trader.test_kit.providers import CSVTickDataLoader
 from nautilus_trader.test_kit.providers import TestInstrumentProvider
 ```
 
-As a once off before we start the notebook - we need to download some sample data for backtesting.
+As a once off before we start the notebook - we need to download some sample data for backtesting.  
 在开始笔记本之前，我们需要一次性下载一些回测的示例数据。
 
-For this example we will use FX data from histdata.com. Simply go to [histdata.com](https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/) and select an FX pair, then select one or more months of data to download.
+For this example we will use FX data from histdata.com. Simply go to [histdata.com](https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/) and select an FX pair, then select one or more months of data to download.  
 在本示例中，我们将使用来自 histdata.com 的外汇数据。只需访问 [histdata.com](https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/) 并选择一个外汇对，然后选择一个或多个月份的数据进行下载。
 
-Once you have downloaded the data, set the variable DATA_DIR below to the directory containing the data. By default, it will use the users Downloads/Data/ directory.
+Once you have downloaded the data, set the variable DATA_DIR below to the directory containing the data. By default, it will use the users Downloads/Data/ directory.  
 下载数据后，将下面的变量 DATA_DIR 设置为包含数据的目录。默认情况下，它将使用用户的 Downloads/Data/ 目录。
 
 ```python
@@ -77,10 +77,10 @@ raw_files
 ## Loading data into the Parquet data catalog
 ## 将数据加载到 Parquet 数据目录
 
-The FX data from histdata is stored in CSV/text format, with fields timestamp, bid_price, ask_price. Firstly, we need to load this raw data into a pandas.DataFrame which has a compatible schema for Nautilus quote ticks.
+The FX data from histdata is stored in CSV/text format, with fields timestamp, bid_price, ask_price. Firstly, we need to load this raw data into a pandas.DataFrame which has a compatible schema for Nautilus quote ticks.  
 从 histdata 获得的外汇数据以 CSV/text 格式存储，字段包括时间戳、买入价和卖出价。首先，我们需要将这些原始数据加载到一个具有兼容 Nautilus 报价 tick 的 pandas.DataFrame 中。
 
-Then we can create Nautilus QuoteTick objects by processing the DataFrame with a QuoteTickDataWrangler.
+Then we can create Nautilus QuoteTick objects by processing the DataFrame with a QuoteTickDataWrangler.  
 然后，我们可以通过使用 QuoteTickDataWrangler 处理 DataFrame 来创建 Nautilus QuoteTick 对象。
 
 ```python
@@ -97,10 +97,10 @@ wrangler = QuoteTickDataWrangler(EURUSD)
 ticks = wrangler.process(df)
 ```
 
-See the Loading data guide for further details.
+See the Loading data guide for further details.  
 有关更多详细信息，请参阅加载数据指南。
 
-Next, we simply instantiate a ParquetDataCatalog (passing in a directory where to store the data, by default we will just use the current directory). We can then write the instrument and tick data to the catalog, it should only take a couple of minutes to load the data (depending on how many months).
+Next, we simply instantiate a ParquetDataCatalog (passing in a directory where to store the data, by default we will just use the current directory). We can then write the instrument and tick data to the catalog, it should only take a couple of minutes to load the data (depending on how many months).  
 接下来，我们只需实例化一个 ParquetDataCatalog（传入一个目录以存储数据，默认情况下我们将使用当前目录）。然后，我们可以将Instrument和 tick 数据写入目录，这可能只需几分钟（具体取决于多少个月）。
 
 ```python
@@ -128,7 +128,7 @@ catalog.write_data(ticks)
 ## Using the Data Catalog
 ## 使用数据目录
 
-Once data has been loaded into the catalog, the catalog instance can be used for loading data for backtests, or simply for research purposes. It contains various methods to pull data from the catalog, such as `.instruments(...)` and `quote_ticks(...)` (shown below).
+Once data has been loaded into the catalog, the catalog instance can be used for loading data for backtests, or simply for research purposes. It contains various methods to pull data from the catalog, such as `.instruments(...)` and `quote_ticks(...)` (shown below).  
 数据加载到目录中后，目录实例可以用于加载回测的数据，或仅用于研究目的。它包含从目录中提取数据的各种方法，例如 `.instruments(...)` 和 `quote_ticks(...)`（如下所示）。
 
 ```python
@@ -190,7 +190,7 @@ strategies = [
 
 ## Configure backtest 配置回测
 
-Nautilus uses a BacktestRunConfig object, which enables backtest configuration in one place. It is a Partialable object (which means it can be configured in stages); the benefits of which are reduced boilerplate code when creating multiple backtest runs (for example when doing some sort of grid search over parameters).
+Nautilus uses a BacktestRunConfig object, which enables backtest configuration in one place. It is a Partialable object (which means it can be configured in stages); the benefits of which are reduced boilerplate code when creating multiple backtest runs (for example when doing some sort of grid search over parameters).  
 Nautilus 使用 BacktestRunConfig 对象，它允许在一个地方配置回测。它是一个可部分配置的对象（这意味着可以分阶段配置）；其好处是在创建多个回测运行时减少样板代码（例如，当进行某种网格搜索参数时）。
 
 ```python
@@ -203,7 +203,7 @@ config = BacktestRunConfig(
 
 ## Run backtest 运行回测
 
-Now we can run the backtest node, which will simulate trading across the entire data stream.
+Now we can run the backtest node, which will simulate trading across the entire data stream.  
 现在我们可以运行回测节点，它将模拟在整个数据流中的交易。
 
 ```python
