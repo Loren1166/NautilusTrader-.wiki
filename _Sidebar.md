@@ -127,7 +127,7 @@
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Cython">Cython</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Rust">Rust</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Testing">测试 (Testing)</a></li>
-    <li>适配器 (Adapters)</li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Adapters3">适配器 (Adapters)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Packaged-Data">打包数据 (Packaged Data)</a></li>
   </ul>
 </details>
