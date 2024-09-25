@@ -116,7 +116,7 @@
 </details>
 
 <details>
-  <summary>Rust API</summary>
+  <summary><a href="https://nautilustrader.io/docs/core-latest/">Rust API[未翻译]</a></summary>
 </details>
 
 <details>
