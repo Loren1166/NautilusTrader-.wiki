@@ -3185,6 +3185,860 @@ class FuturesSpread(Instrument):
 ```
 
 
+## class FuturesContract 期货合约
+```python
+class FuturesContract(Instrument):
+    """
+    FuturesContract(InstrumentId instrument_id, Symbol raw_symbol, AssetClass asset_class, Currency currency, int price_precision, Price price_increment, Quantity multiplier, Quantity lot_size, unicode underlying, uint64_t activation_ns, uint64_t expiration_ns, uint64_t ts_event, uint64_t ts_init, unicode exchange=None, dict info=None)
+
+    Represents a generic deliverable futures contract instrument. 
+    表示一个通用的可交割期货合约工具。
+
+    Parameters:
+        instrument_id (InstrumentId) – The instrument ID. 
+        instrument_id (InstrumentId) - 金融工具 ID。
+        raw_symbol (Symbol) – The raw/local/native symbol for the instrument, assigned by the venue. 
+        raw_symbol (Symbol) - 金融工具的原始/本地/原生代码，由交易场所分配。
+        asset_class (AssetClass) – The futures contract asset class. 
+        asset_class (AssetClass) - 期货合约的资产类别。
+        currency (Currency) – The futures contract currency. 
+        currency (Currency) - 期货合约货币。
+        price_precision (int) – The price decimal precision. 
+        price_precision (int) - 价格的小数精度。
+        price_increment (Decimal) – The minimum price increment (tick size). 
+        price_increment (Decimal) - 最小价格增量（tick 规模）。
+        multiplier (Quantity) – The contract multiplier. 
+        multiplier (Quantity) - 合约乘数。
+        lot_size (Quantity) – The rounded lot unit size (standard/board). 
+        lot_size (Quantity) - 舍入后的 lot 单位规模（标准/板）。
+        underlying (str) – The underlying asset. 
+        underlying (str) - 标的资产。
+        activation_ns (uint64_t) – UNIX timestamp (nanoseconds) for contract activation. 
+        activation_ns (uint64_t) - 合约激活的 UNIX 时间戳（纳秒）。
+        expiration_ns (uint64_t) – UNIX timestamp (nanoseconds) for contract expiration. 
+        expiration_ns (uint64_t) - 合约到期的 UNIX 时间戳（纳秒）。
+        ts_event (uint64_t) – UNIX timestamp (nanoseconds) when the data event occurred. 
+        ts_event (uint64_t) - 数据事件发生时的 UNIX 时间戳（纳秒）。
+        ts_init (uint64_t) – UNIX timestamp (nanoseconds) when the data object was initialized. 
+        ts_init (uint64_t) - 数据对象初始化时的 UNIX 时间戳（纳秒）。
+        exchange (str , optional) – The exchange ISO 10383 Market Identifier Code (MIC) where the instrument trades. 
+        exchange (str，可选) - 金融工具交易的交易所 ISO 10383 市场标识符代码（MIC）。
+        info (dict *[*str , object ] , optional) – The additional instrument information. 
+        info (dict *[*str , object ]，可选) - 附加的金融工具信息。
+    Raises:
+        ValueError – If multiplier is not positive (> 0). 
+        ValueError - 如果 multiplier 不为正数 (> 0)。
+        ValueError – If price_precision is negative (< 0). 
+        ValueError - 如果 price_precision 为负数 (< 0)。
+        ValueError – If tick_size is not positive (> 0). 
+        ValueError - 如果 tick_size 不为正数 (> 0)。
+        ValueError – If lot_size is not positive (> 0). 
+        ValueError - 如果 lot_size 不为正数 (> 0)。
+        ValueError – If exchange is not None and not a valid string. 
+        ValueError - 如果 exchange 不为 None 且不是有效的字符串。
+    """
+
+    def __init__(
+        self,
+        instrument_id: "InstrumentId",
+        raw_symbol: "Symbol",
+        asset_class: "AssetClass",
+        currency: "Currency",
+        price_precision: int,
+        price_increment: "Price",
+        multiplier: "Quantity",
+        lot_size: "Quantity",
+        underlying: str,
+        activation_ns: int,
+        expiration_ns: int,
+        ts_event: int,
+        ts_init: int,
+        exchange: str = None,
+        info: dict | None = None,
+    ) -> None:
+        ...
+
+    @property
+    def activation_ns(self) -> int:
+        """
+        UNIX timestamp (nanoseconds) for contract activation. 
+        合约激活的 UNIX 时间戳（纳秒）。
+
+        Returns:
+            unit64_t
+        """
+        ...
+
+    @property
+    def activation_utc(self) -> "pd.Timestamp":
+        """
+        pd.Timestamp
+
+        Return the contract activation timestamp (UTC). 
+        返回合约激活时间戳（UTC）。
+
+        Returns:
+            tz-aware UTC. 
+            时区感知的 UTC。
+        Return type:
+            pd.Timestamp
+        Type:
+            FuturesContract.activation_utc
+        """
+        ...
+
+    @property
+    def exchange(self) -> str or None:
+        """
+        The exchange ISO 10383 Market Identifier Code (MIC) where the instrument trades. 
+        金融工具交易的交易所 ISO 10383 市场标识符代码（MIC）。
+
+        Returns:
+            str or None
+        """
+        ...
+
+    @property
+    def expiration_ns(self) -> int:
+        """
+        UNIX timestamp (nanoseconds) for contract expiration. 
+        合约到期的 UNIX 时间戳（纳秒）。
+
+        Returns:
+            unit64_t
+        """
+        ...
+
+    @property
+    def expiration_utc(self) -> "pd.Timestamp":
+        """
+        pd.Timestamp
+
+        Return the contract expriation timestamp (UTC). 
+        返回合约到期时间戳（UTC）。
+
+        Returns:
+            tz-aware UTC. 
+            时区感知的 UTC。
+        Return type:
+            pd.Timestamp
+        Type:
+            FuturesContract.expiration_utc
+        """
+        ...
+
+    @staticmethod
+    def from_dict(values: dict) -> "FuturesContract":
+        """
+        Return an instrument from the given initialization values. 
+        从给定的初始化值返回一个金融工具。
+
+        Parameters:
+            values (dict *[*str , object ]) – The values to initialize the instrument with. 
+            values (dict *[*str , object ]) - 用于初始化金融工具的值。
+        Return type:
+            FuturesContract
+        """
+        ...
+
+    @staticmethod
+    def from_pyo3(pyo3_instrument) -> "FuturesContract":
+        """
+        Return legacy Cython futures contract instrument converted from the given pyo3 Rust object. 
+        返回从给定的 pyo3 Rust 对象转换而来的旧版 Cython 期货合约工具。
+
+        Parameters:
+            pyo3_instrument (nautilus_pyo3.FuturesContract) – The pyo3 Rust futures contract instrument to convert from. 
+            pyo3_instrument (nautilus_pyo3.FuturesContract) - 要转换的 pyo3 Rust 期货合约工具。
+        Return type:
+            FuturesContract
+        """
+        ...
+
+    @staticmethod
+    def to_dict(obj: "FuturesContract") -> dict[str, object]:
+        """
+        Return a dictionary representation of this object. 
+        返回此对象的字典表示形式。
+
+        Return type:
+            dict[str, object]
+        """
+        ...
+
+    @property
+    def underlying(self) -> str:
+        """
+        The underlying asset for the contract. 
+        合约的标的资产。
+
+        Returns:
+            str
+        """
+        ...
+```
+
+## class FuturesSpread 期货价差
+```python
+class FuturesSpread(Instrument):
+    """
+    FuturesSpread(InstrumentId instrument_id, Symbol raw_symbol, AssetClass asset_class, Currency currency, int price_precision, Price price_increment, Quantity multiplier, Quantity lot_size, unicode underlying, unicode strategy_type, uint64_t activation_ns, uint64_t expiration_ns, uint64_t ts_event, uint64_t ts_init, unicode exchange=None, dict info=None)
+
+    Represents a generic deliverable futures spread instrument. 
+    表示一个通用的可交割期货价差工具。
+
+    Parameters:
+        instrument_id (InstrumentId) – The instrument ID. 
+        instrument_id (InstrumentId) - 金融工具 ID。
+        raw_symbol (Symbol) – The raw/local/native symbol for the instrument, assigned by the venue. 
+        raw_symbol (Symbol) - 金融工具的原始/本地/原生代码，由交易场所分配。
+        asset_class (AssetClass) – The futures spread asset class. 
+        asset_class (AssetClass) - 期货价差的资产类别。
+        currency (Currency) – The futures spread currency. 
+        currency (Currency) - 期货价差货币。
+        price_precision (int) – The price decimal precision. 
+        price_precision (int) - 价格的小数精度。
+        price_increment (Decimal) – The minimum price increment (tick size). 
+        price_increment (Decimal) - 最小价格增量（tick 规模）。
+        multiplier (Quantity) – The contract multiplier. 
+        multiplier (Quantity) - 合约乘数。
+        lot_size (Quantity) – The rounded lot unit size (standard/board). 
+        lot_size (Quantity) - 舍入后的 lot 单位规模（标准/板）。
+        underlying (str) – The underlying asset. 
+        underlying (str) - 标的资产。
+        strategy_type (str) – The strategy type for the spread. 
+        strategy_type (str) - 价差的策略类型。
+        activation_ns (uint64_t) – UNIX timestamp (nanoseconds) for contract activation. 
+        activation_ns (uint64_t) - 合约激活的 UNIX 时间戳（纳秒）。
+        expiration_ns (uint64_t) – UNIX timestamp (nanoseconds) for contract expiration. 
+        expiration_ns (uint64_t) - 合约到期的 UNIX 时间戳（纳秒）。
+        ts_event (uint64_t) – UNIX timestamp (nanoseconds) when the data event occurred. 
+        ts_event (uint64_t) - 数据事件发生时的 UNIX 时间戳（纳秒）。
+        ts_init (uint64_t) – UNIX timestamp (nanoseconds) when the data object was initialized. 
+        ts_init (uint64_t) - 数据对象初始化时的 UNIX 时间戳（纳秒）。
+        exchange (str , optional) – The exchange ISO 10383 Market Identifier Code (MIC) where the instrument trades. 
+        exchange (str，可选) - 金融工具交易的交易所 ISO 10383 市场标识符代码（MIC）。
+        info (dict *[*str , object ] , optional) – The additional instrument information. 
+        info (dict *[*str , object ]，可选) - 附加的金融工具信息。
+    Raises:
+        ValueError – If underlying is not a valid string. 
+        ValueError - 如果 underlying 不是有效的字符串。
+        ValueError – If strategy_type is not a valid string. 
+        ValueError - 如果 strategy_type 不是有效的字符串。
+        ValueError – If multiplier is not positive (> 0). 
+        ValueError - 如果 multiplier 不为正数 (> 0)。
+        ValueError – If price_precision is negative (< 0). 
+        ValueError - 如果 price_precision 为负数 (< 0)。
+        ValueError – If tick_size is not positive (> 0). 
+        ValueError - 如果 tick_size 不为正数 (> 0)。
+        ValueError – If lot_size is not positive (> 0). 
+        ValueError - 如果 lot_size 不为正数 (> 0)。
+    """
+
+    def __init__(
+        self,
+        instrument_id: "InstrumentId",
+        raw_symbol: "Symbol",
+        asset_class: "AssetClass",
+        currency: "Currency",
+        price_precision: int,
+        price_increment: "Price",
+        multiplier: "Quantity",
+        lot_size: "Quantity",
+        underlying: str,
+        strategy_type: str,
+        activation_ns: int,
+        expiration_ns: int,
+        ts_event: int,
+        ts_init: int,
+        exchange: str = None,
+        info: dict | None = None,
+    ) -> None:
+        ...
+
+    @property
+    def activation_ns(self) -> int:
+        """
+        UNIX timestamp (nanoseconds) for contract activation. 
+        合约激活的 UNIX 时间戳（纳秒）。
+
+        Returns:
+            unit64_t
+        """
+        ...
+
+    @property
+    def activation_utc(self) -> "pd.Timestamp":
+        """
+        pd.Timestamp
+
+        Return the contract activation timestamp (UTC). 
+        返回合约激活时间戳（UTC）。
+
+        Returns:
+            tz-aware UTC. 
+            时区感知的 UTC。
+        Return type:
+            pd.Timestamp
+        Type:
+            FuturesSpread.activation_utc
+        """
+        ...
+
+    @property
+    def exchange(self) -> str or None:
+        """
+        The exchange ISO 10383 Market Identifier Code (MIC) where the instrument trades. 
+        金融工具交易的交易所 ISO 10383 市场标识符代码（MIC）。
+
+        Returns:
+            str or None
+        """
+        ...
+
+    @property
+    def expiration_ns(self) -> int:
+        """
+        UNIX timestamp (nanoseconds) for contract expiration. 
+        合约到期的 UNIX 时间戳（纳秒）。
+
+        Returns:
+            unit64_t
+        """
+        ...
+
+    @property
+    def expiration_utc(self) -> "pd.Timestamp":
+        """
+        pd.Timestamp
+
+        Return the contract expriation timestamp (UTC). 
+        返回合约到期时间戳（UTC）。
+
+        Returns:
+            tz-aware UTC. 
+            时区感知的 UTC。
+        Return type:
+            pd.Timestamp
+        Type:
+            FuturesSpread.expiration_utc
+        """
+        ...
+
+    @staticmethod
+    def from_dict(values: dict) -> "FuturesSpread":
+        """
+        Return an instrument from the given initialization values. 
+        从给定的初始化值返回一个金融工具。
+
+        Parameters:
+            values (dict *[*str , object ]) – The values to initialize the instrument with. 
+            values (dict *[*str , object ]) - 用于初始化金融工具的值。
+        Return type:
+            FuturesSpread
+        """
+        ...
+
+    @staticmethod
+    def from_pyo3(pyo3_instrument) -> "FuturesSpread":
+        """
+        Return legacy Cython futures spread instrument converted from the given pyo3 Rust object. 
+        返回从给定的 pyo3 Rust 对象转换而来的旧版 Cython 期货价差工具。
+
+        Parameters:
+            pyo3_instrument (nautilus_pyo3.FuturesSpread) – The pyo3 Rust futures spread instrument to convert from. 
+            pyo3_instrument (nautilus_pyo3.FuturesSpread) - 要转换的 pyo3 Rust 期货价差工具。
+        Return type:
+            FuturesSpread
+        """
+        ...
+
+    @property
+    def strategy_type(self) -> str:
+        """
+        The strategy type of the spread. 
+        价差的策略类型。
+
+        Returns:
+            str
+        """
+        ...
+
+    @staticmethod
+    def to_dict(obj: "FuturesSpread") -> dict[str, object]:
+        """
+        Return a dictionary representation of this object. 
+        返回此对象的字典表示形式。
+
+        Return type:
+            dict[str, object]
+        """
+        ...
+
+    @property
+    def underlying(self) -> str:
+        """
+        The underlying asset for the spread. 
+        价差的标的资产。
+
+        Returns:
+            str
+        """
+        ...
+```
+
+
+## class OptionsSpread 期权价差
+```python
+class OptionsSpread(Instrument):
+    """
+    OptionsSpread(InstrumentId instrument_id, Symbol raw_symbol, AssetClass asset_class, Currency currency, int price_precision, Price price_increment, Quantity multiplier, Quantity lot_size, unicode underlying, unicode strategy_type, uint64_t activation_ns, uint64_t expiration_ns, uint64_t ts_event, uint64_t ts_init, unicode exchange=None, dict info=None)
+
+    Represents a generic options spread instrument. 
+    表示一个通用的期权价差工具。
+
+    Parameters:
+        instrument_id (InstrumentId) – The instrument ID. 
+        instrument_id (InstrumentId) - 金融工具 ID。
+        raw_symbol (Symbol) – The raw/local/native symbol for the instrument, assigned by the venue. 
+        raw_symbol (Symbol) - 金融工具的原始/本地/原生代码，由交易场所分配。
+        asset_class (AssetClass) – The options contract asset class. 
+        asset_class (AssetClass) - 期权合约的资产类别。
+        currency (Currency) – The options contract currency. 
+        currency (Currency) - 期权合约货币。
+        price_precision (int) – The price decimal precision. 
+        price_precision (int) - 价格的小数精度。
+        price_increment (Price) – The minimum price increment (tick size). 
+        price_increment (Price) - 最小价格增量（tick 规模）。
+        multiplier (Quantity) – The option multiplier. 
+        multiplier (Quantity) - 期权乘数。
+        lot_size (Quantity) – The rounded lot unit size (standard/board). 
+        lot_size (Quantity) - 舍入后的 lot 单位规模（标准/板）。
+        underlying (str) – The underlying asset. 
+        underlying (str) - 标的资产。
+        strategy_type (str) – The strategy type of the spread. 
+        strategy_type (str) - 价差的策略类型。
+        activation_ns (uint64_t) – UNIX timestamp (nanoseconds) for contract activation. 
+        activation_ns (uint64_t) - 合约激活的 UNIX 时间戳（纳秒）。
+        expiration_ns (uint64_t) – UNIX timestamp (nanoseconds) for contract expiration. 
+        expiration_ns (uint64_t) - 合约到期的 UNIX 时间戳（纳秒）。
+        ts_event (uint64_t) – UNIX timestamp (nanoseconds) when the data event occurred. 
+        ts_event (uint64_t) - 数据事件发生时的 UNIX 时间戳（纳秒）。
+        ts_init (uint64_t) – UNIX timestamp (nanoseconds) when the data object was initialized. 
+        ts_init (uint64_t) - 数据对象初始化时的 UNIX 时间戳（纳秒）。
+        exchange (str , optional) – The exchange ISO 10383 Market Identifier Code (MIC) where the instrument trades. 
+        exchange (str，可选) - 金融工具交易的交易所 ISO 10383 市场标识符代码（MIC）。
+        info (dict *[*str , object ] , optional) – The additional instrument information. 
+        info (dict *[*str , object ]，可选) - 附加的金融工具信息。
+    Raises:
+        ValueError – If underlying is not a valid string. 
+        ValueError - 如果 underlying 不是有效的字符串。
+        ValueError – If strategy_type is not a valid string. 
+        ValueError - 如果 strategy_type 不是有效的字符串。
+        ValueError – If multiplier is not positive (> 0). 
+        ValueError - 如果 multiplier 不为正数 (> 0)。
+        ValueError – If price_precision is negative (< 0). 
+        ValueError - 如果 price_precision 为负数 (< 0)。
+        ValueError – If tick_size is not positive (> 0). 
+        ValueError - 如果 tick_size 不为正数 (> 0)。
+        ValueError – If lot_size is not positive (> 0). 
+        ValueError - 如果 lot_size 不为正数 (> 0)。
+    """
+
+    def __init__(
+        self,
+        instrument_id: "InstrumentId",
+        raw_symbol: "Symbol",
+        asset_class: "AssetClass",
+        currency: "Currency",
+        price_precision: int,
+        price_increment: "Price",
+        multiplier: "Quantity",
+        lot_size: "Quantity",
+        underlying: str,
+        strategy_type: str,
+        activation_ns: int,
+        expiration_ns: int,
+        ts_event: int,
+        ts_init: int,
+        exchange: str = None,
+        info: dict | None = None,
+    ) -> None:
+        ...
+
+    @property
+    def activation_ns(self) -> int:
+        """
+        UNIX timestamp (nanoseconds) for contract activation. 
+        合约激活的 UNIX 时间戳（纳秒）。
+
+        Returns:
+            unit64_t
+        """
+        ...
+
+    @property
+    def activation_utc(self) -> "pd.Timestamp":
+        """
+        pd.Timestamp
+
+        Return the contract activation timestamp (UTC). 
+        返回合约激活时间戳（UTC）。
+
+        Returns:
+            tz-aware UTC. 
+            时区感知的 UTC。
+        Return type:
+            pd.Timestamp
+        Type:
+            OptionsSpread.activation_utc
+        """
+        ...
+
+    @property
+    def exchange(self) -> str or None:
+        """
+        The exchang ISO 10383 Market Identifier Code (MIC) where the instrument trades. 
+        金融工具交易的交易所 ISO 10383 市场标识符代码 (MIC)。
+
+        Returns:
+            str or None
+        """
+        ...
+
+    @property
+    def expiration_ns(self) -> int:
+        """
+        UNIX timestamp (nanoseconds) for contract expiration. 
+        合约到期的 UNIX 时间戳（纳秒）。
+
+        Returns:
+            unit64_t
+        """
+        ...
+
+    @property
+    def expiration_utc(self) -> "pd.Timestamp":
+        """
+        pd.Timestamp
+
+        Return the contract expriation timestamp (UTC). 
+        返回合约到期时间戳（UTC）。
+
+        Returns:
+            tz-aware UTC. 
+            时区感知的 UTC。
+        Return type:
+            pd.Timestamp
+        Type:
+            OptionsSpread.expiration_utc
+        """
+        ...
+
+    @staticmethod
+    def from_dict(values: dict) -> "OptionsSpread":
+        """
+        Return an instrument from the given initialization values. 
+        从给定的初始化值返回一个金融工具。
+
+        Parameters:
+            values (dict *[*str , object ]) – The values to initialize the instrument with. 
+            values (dict *[*str , object ]) - 用于初始化金融工具的值。
+        Return type:
+            OptionsSpread
+        """
+        ...
+
+    @staticmethod
+    def from_pyo3(pyo3_instrument) -> "OptionsSpread":
+        """
+        Return legacy Cython options contract instrument converted from the given pyo3 Rust object. 
+        返回从给定的 pyo3 Rust 对象转换而来的旧版 Cython 期权合约工具。
+
+        Parameters:
+            pyo3_instrument (nautilus_pyo3.OptionsSpread) – The pyo3 Rust options contract instrument to convert from. 
+            pyo3_instrument (nautilus_pyo3.OptionsSpread) - 要转换的 pyo3 Rust 期权合约工具。
+        Return type:
+            OptionsSpread
+        """
+        ...
+
+    @property
+    def strategy_type(self) -> str:
+        """
+        The strategy type of the spread. 
+        价差的策略类型。
+
+        Returns:
+            str
+        """
+        ...
+
+    @staticmethod
+    def to_dict(obj: "OptionsSpread") -> dict[str, object]:
+        """
+        Return a dictionary representation of this object. 
+        返回此对象的字典表示形式。
+
+        Return type:
+            dict[str, object]
+        """
+        ...
+
+    @property
+    def underlying(self) -> str:
+        """
+        The underlying asset for the contract. 
+        合约的标的资产。
+
+        Returns:
+            str
+        """
+        ...
+```
+
+## class SyntheticInstrument 合成金融工具
+```python
+class SyntheticInstrument(Data):
+    """
+    SyntheticInstrument(Symbol symbol, uint8_t price_precision, list components, unicode formula, uint64_t ts_event, uint64_t ts_init)
+
+    Represents a synthetic instrument with prices derived from component instruments using a formula. 
+    表示一个合成金融工具，其价格使用公式从成分金融工具中得出。
+
+    The id for the synthetic will become {symbol}.{SYNTH}. 
+    合成工具的 ID 将变为 {symbol}.{SYNTH}。
+
+    Parameters:
+        symbol (Symbol) – The symbol for the synethic instrument. 
+        symbol (Symbol) - 合成工具的代码。
+        price_precision (uint8_t) – The price precision for the synthetic instrument. 
+        price_precision (uint8_t) - 合成工具的价格精度。
+        components (list [InstrumentId ]) – The component instruments for the synthetic instrument. 
+        components (list [InstrumentId ]) - 合成工具的成分金融工具。
+        formula (str) – The derivation formula for the synthetic instrument. 
+        formula (str) - 合成工具的推导公式。
+        ts_event (uint64_t) – UNIX timestamp (nanoseconds) when the data event occurred. 
+        ts_event (uint64_t) - 数据事件发生时的 UNIX 时间戳（纳秒）。
+        ts_init (uint64_t) – UNIX timestamp (nanoseconds) when the data object was initialized. 
+        ts_init (uint64_t) - 数据对象初始化时的 UNIX 时间戳（纳秒）。
+    Raises:
+        ValueError – If price_precision is greater than 9. 
+        ValueError - 如果 price_precision 大于 9。
+        OverflowError – If price_precision is negative (< 0). 
+        OverflowError - 如果 price_precision 为负数 (< 0)。
+        ValueError – If the components list does not contain at least 2 instrument IDs. 
+        ValueError - 如果成分列表中不包含至少 2 个金融工具 ID。
+        ValueError – If the formula is not a valid string. 
+        ValueError - 如果公式不是有效的字符串。
+        ValueError – If the formula is not a valid expression. 
+        ValueError - 如果公式不是有效的表达式。
+    WARNING
+        All component instruments should already be defined and exist in the cache prior to defining a new synthetic instrument. 
+        在定义新的合成工具之前，所有成分工具都应该已经定义并存在于缓存中。
+    """
+
+    def __init__(
+        self,
+        symbol: "Symbol",
+        price_precision: int,
+        components: list["InstrumentId"],
+        formula: str,
+        ts_event: int,
+        ts_init: int,
+    ) -> None:
+        ...
+
+    def calculate(self, inputs: list) -> "Price":
+        """
+        Calculate the price of the synthetic instrument from the given inputs. 
+        根据给定的输入计算合成工具的价格。
+
+        Parameters:
+            inputs (list *[*double ]) 
+            inputs (list *[*double ])
+        Return type:
+            Price
+        Raises:
+            ValueError – If inputs is empty, contains a NaN value, or length is different from components count. 
+            ValueError - 如果 inputs 为空、包含 NaN 值或长度与成分数量不同。
+            RuntimeError – If an internal error occurs when calculating the price. 
+            RuntimeError - 如果在计算价格时发生内部错误。
+        """
+        ...
+
+    def change_formula(self, formula: str) -> None:
+        """
+        Change the internal derivation formula for the synthetic instrument. 
+        更改合成工具的内部推导公式。
+
+        Parameters:
+            formula (str) – The derivation formula to change to. 
+            formula (str) - 要更改的推导公式。
+        Raises:
+            ValueError – If the formula is not a valid string. 
+            ValueError - 如果公式不是有效的字符串。
+            ValueError – If the formula is not a valid expression. 
+            ValueError - 如果公式不是有效的表达式。
+        """
+        ...
+
+    @property
+    def components(self) -> list["InstrumentId"]:
+        """
+        list[InstrumentId]
+
+        Return the components of the synthetic instrument. 
+        返回合成工具的成分。
+
+        Return type:
+            list[InstrumentId]
+        Type:
+            SyntheticInstrument.components
+        """
+        ...
+
+    @property
+    def formula(self) -> str:
+        """
+        str
+
+        Return the synthetic instrument internal derivation formula. 
+        返回合成工具的内部推导公式。
+
+        Return type:
+            str
+        Type:
+            SyntheticInstrument.formula
+        """
+        ...
+
+    @staticmethod
+    def from_dict(values: dict) -> "SyntheticInstrument":
+        """
+        Return an instrument from the given initialization values. 
+        从给定的初始化值返回一个金融工具。
+
+        Parameters:
+            values (dict *[*str , object ]) – The values to initialize the instrument with. 
+            values (dict *[*str , object ]) - 用于初始化金融工具的值。
+        Return type:
+            SyntheticInstrument
+        """
+        ...
+
+    @classmethod
+    def fully_qualified_name(cls) -> str:
+        """
+        Return the fully qualified name for the Data class. 
+        返回数据类的完全限定名称。
+
+        Return type:
+            str
+        """
+        ...
+
+    @property
+    def id(self) -> "InstrumentId":
+        """
+        The instrument ID. 
+        金融工具 ID。
+
+        Returns:
+            InstrumentId
+        """
+        ...
+
+    @classmethod
+    def is_signal(cls, name: str = "") -> bool:
+        """
+        Determine if the current class is a signal type, optionally checking for a specific signal name. 
+        确定当前类是否为信号类型，可以选择检查特定的信号名称。
+
+        Parameters:
+            name (str , optional) – The specific signal name to check. If name not provided or if an empty string is passed, the method checks whether the class name indicates a general signal type. If name is provided, the method checks if the class name corresponds to that specific signal. 
+            name (str，可选) - 要检查的特定信号名称。如果没有提供名称或传递空字符串，则该方法会检查类名是否指示通用信号类型。如果提供了名称，则该方法会检查类名是否对应于该特定信号。
+        Returns:
+            True if the class name matches the signal type or the specific signal name, otherwise False. 
+            如果类名与信号类型或特定信号名称匹配，则返回 True，否则返回 False。
+        Return type:
+            bool
+        """
+        ...
+
+    @property
+    def price_increment(self) -> "Price":
+        """
+        Price
+
+        Return the minimum price increment (tick size) for the synthetic instrument. 
+        返回合成工具的最小价格增量（tick 规模）。
+
+        Return type:
+            Price
+        Type:
+            SyntheticInstrument.price_increment
+        """
+        ...
+
+    @property
+    def price_precision(self) -> int:
+        """
+        int
+
+        Return the precision for the synthetic instrument. 
+        返回合成工具的精度。
+
+        Return type:
+            int
+        Type:
+            SyntheticInstrument.price_precision
+        """
+        ...
+
+    @staticmethod
+    def to_dict(obj: "SyntheticInstrument") -> dict[str, object]:
+        """
+        Return a dictionary representation of this object. 
+        返回此对象的字典表示形式。
+
+        Return type:
+            dict[str, object]
+        """
+        ...
+
+    @property
+    def ts_event(self) -> int:
+        """
+        int
+
+        UNIX timestamp (nanoseconds) when the data event occurred. 
+        数据事件发生时的 UNIX 时间戳（纳秒）。
+
+        Return type:
+            int
+        Type:
+            SyntheticInstrument.ts_event
+        """
+        ...
+
+    @property
+    def ts_init(self) -> int:
+        """
+        int
+
+        UNIX timestamp (nanoseconds) when the object was initialized. 
+        对象初始化时的 UNIX 时间戳（纳秒）。
+
+        Return type:
+            int
+        Type:
+            SyntheticInstrument.ts_init
+        """
+        ...
+```
+
+
 
 
 
