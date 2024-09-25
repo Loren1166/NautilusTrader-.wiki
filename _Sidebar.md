@@ -111,7 +111,7 @@
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Risk">风险 (Risk)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Serialization">序列化 (Serialization)</a></li>
     <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/System">系统 (System)</a></li>
-    <li>交易 (Trading)</li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Trading">交易 (Trading)</a></li>
   </ul>
 </details>
 
