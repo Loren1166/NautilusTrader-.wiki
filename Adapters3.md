@@ -11,13 +11,13 @@ An adapter typically consists of several components:
 适配器通常由以下几个组件组成：
 
 * Instrument Provider: Supplies instrument definitions  
-* 金融工具提供者：提供金融工具定义
+  金融工具提供者：提供金融工具定义
 * Data Client: Handles live market data feeds and historical data requests  
-* 数据客户端：处理实时市场数据源和历史数据请求
+  数据客户端：处理实时市场数据源和历史数据请求
 * Execution Client: Handles order execution and management  
-* 执行客户端：处理订单执行和管理
+  执行客户端：处理订单执行和管理
 * Configuration: Configures the client settings  
-* 配置：配置客户端设置
+  配置：配置客户端设置
 
 ### Adapter implementation steps  适配器实现步骤
 
@@ -28,11 +28,11 @@ An adapter typically consists of several components:
 3. Implement the Data Client by inheriting from either the LiveDataClient and LiveMarketDataClient class as applicable, providing implementations for the required methods  
    通过继承 LiveDataClient 和 LiveMarketDataClient 类（如果适用）并为所需方法提供实现来实现数据客户端
 4. Implement the Execution Client by inheriting from LiveExecutionClient and providing implementations for the required methods  
-8. 通过继承 LiveExecutionClient 并为所需方法提供实现来实现执行客户端
-9. Create configuration classes to hold your adapter’s settings  
-10. 创建配置类来保存适配器的设置
-11. Test your adapter thoroughly to ensure all methods are correctly implemented and the adapter works as expected  
-12. 彻底测试您的适配器，以确保所有方法都已正确实施并且适配器按预期工作
+   通过继承 LiveExecutionClient 并为所需方法提供实现来实现执行客户端
+5. Create configuration classes to hold your adapter’s settings  
+   创建配置类来保存适配器的设置
+6. Test your adapter thoroughly to ensure all methods are correctly implemented and the adapter works as expected  
+   彻底测试您的适配器，以确保所有方法都已正确实施并且适配器按预期工作
 
 ### Template for building an adapter  构建适配器的模板
 
