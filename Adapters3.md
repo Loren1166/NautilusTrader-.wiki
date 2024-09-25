@@ -22,12 +22,12 @@ An adapter typically consists of several components:
 ### Adapter implementation steps  适配器实现步骤
 
 1. Create a new Python subpackage for your adapter  
-2. 创建一个新的 Python 子包用于您的适配器
-3. Implement the Instrument Provider by inheriting from InstrumentProvider and implementing the necessary methods to load instruments  
-4. 通过继承 InstrumentProvider 并实现加载金融工具所需的方法来实现金融工具提供者
-5. Implement the Data Client by inheriting from either the LiveDataClient and LiveMarketDataClient class as applicable, providing implementations for the required methods  
-6. 通过继承 LiveDataClient 和 LiveMarketDataClient 类（如果适用）并为所需方法提供实现来实现数据客户端
-7. Implement the Execution Client by inheriting from LiveExecutionClient and providing implementations for the required methods  
+   创建一个新的 Python 子包用于您的适配器
+2. Implement the Instrument Provider by inheriting from InstrumentProvider and implementing the necessary methods to load instruments  
+   通过继承 InstrumentProvider 并实现加载金融工具所需的方法来实现金融工具提供者
+3. Implement the Data Client by inheriting from either the LiveDataClient and LiveMarketDataClient class as applicable, providing implementations for the required methods  
+   通过继承 LiveDataClient 和 LiveMarketDataClient 类（如果适用）并为所需方法提供实现来实现数据客户端
+4. Implement the Execution Client by inheriting from LiveExecutionClient and providing implementations for the required methods  
 8. 通过继承 LiveExecutionClient 并为所需方法提供实现来实现执行客户端
 9. Create configuration classes to hold your adapter’s settings  
 10. 创建配置类来保存适配器的设置
