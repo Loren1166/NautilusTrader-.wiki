@@ -1,5 +1,4 @@
-# Installation  
-# 安装指南  
+# Installation 安装指南  
 
 NautilusTrader is tested and supported for Python 3.10-3.12 on the following 64-bit platforms:  
 NautilusTrader 已经在以下 64 位平台上针对 Python 3.10-3.12 进行了测试和支持：
@@ -16,8 +15,7 @@ NautilusTrader 已经在以下 64 位平台上针对 Python 3.10-3.12 进行了�
 > We recommend running the platform with the latest stable version of Python, and in a virtual environment to isolate the dependencies.  
 > 我们建议使用最新稳定版本的 Python，并在虚拟环境中运行平台，以隔离依赖项。
 
-## From PyPI  
-## 从 PyPI 安装  
+## From PyPI 从 PyPI 安装  
 
 To install the latest binary wheel (or sdist package) from PyPI using Python's pip package manager:  
 要使用 Python 的 pip 包管理器从 PyPI 安装最新的二进制轮子包（或 sdist 源代码包）：
@@ -26,8 +24,7 @@ To install the latest binary wheel (or sdist package) from PyPI using Python's p
 pip install -U nautilus_trader
 ```
 
-### Extras  
-### 可选依赖项  
+### Extras 可选依赖项  
 
 Install optional dependencies as 'extras' for specific integrations:  
 安装特定集成的可选依赖项作为 "extras"：
@@ -48,8 +45,7 @@ To install with specific extras using pip:
 pip install -U "nautilus_trader[docker,ib]"
 ```
 
-## From Source  
-## 从源码安装  
+## From Source 从源码安装  
 
 Installation from source requires the `Python.h` header file, which is included in development releases such as `python-dev`. You'll also need the latest stable `rustc` and `cargo` to compile the Rust libraries.  
 从源码安装需要 `Python.h` 头文件，它包含在 `python-dev` 等开发版中。您还需要最新的稳定版本 `rustc` 和 `cargo` 来编译 Rust 库。
@@ -67,17 +63,14 @@ See [https://pyo3.rs/latest/getting_started#virtualenvs](https://pyo3.rs/latest/
 It's possible to install from source using pip if you first install the build dependencies as specified in the `pyproject.toml`. We highly recommend installing using poetry as below.  
 如果您先安装 `pyproject.toml` 中指定的构建依赖项，也可以使用 pip 从源码安装。我们强烈推荐使用如下方式的 poetry 进行安装。
 
-### Install rustup (the Rust toolchain installer):  
-### 安装 rustup（Rust 工具链安装程序）：
+### Install rustup (the Rust toolchain installer) - 安装 rustup（Rust 工具链安装程序）：
 
-#### Linux and macOS:  
-#### Linux 和 macOS：  
+#### Linux and macOS:
 ```bash
 curl https://sh.rustup.rs -sSf | sh
 ```
 
 #### Windows:  
-#### Windows：  
 Download and install `rustup-init.exe`  
 下载并安装 `rustup-init.exe`
 
@@ -91,31 +84,26 @@ Verify (any system): from a terminal session run:
 rustc --version
 ```
 
-### Enable cargo in the current shell:  
-### 在当前 shell 中启用 cargo：
+### Enable cargo in the current shell (在当前 shell 中启用 cargo)：
 
-#### Linux and macOS:  
-#### Linux 和 macOS：  
+#### Linux and macOS:
 ```bash
 source $HOME/.cargo/env
 ```
 
-#### Windows:  
-#### Windows：  
+#### Windows:
 Start a new PowerShell  
 启动新的 PowerShell
 
 ### Install clang (a C language frontend for LLVM):  
 ### 安装 clang（LLVM 的 C 语言前端）：
 
-#### Linux:  
-#### Linux：  
+#### Linux: 
 ```bash
 sudo apt-get install clang
 ```
 
-#### Windows:  
-#### Windows：  
+#### Windows:
 Add Clang to your Build Tools for Visual Studio 2019:  
 将 Clang 添加到您的 Visual Studio 2019 构建工具中：
 
@@ -152,8 +140,7 @@ cd nautilus_trader
 poetry install --only main --all-extras
 ```
 
-## From GitHub Release  
-## 从 GitHub 发布版安装  
+## From GitHub Release 从 GitHub 发布版安装  
 
 To install a binary wheel from GitHub, first navigate to the latest release. Download the appropriate `.whl` for your operating system and Python version, then run:  
 要从 GitHub 安装二进制轮子包，首先导航到最新的发布版本。下载适用于您的操作系统和 Python 版本的 `.whl` 文件，然后运行：
