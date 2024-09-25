@@ -101,8 +101,8 @@
           <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Instruments--%E9%87%91%E8%9E%8D%E5%B7%A5%E5%85%B7">交易标的配置工具 (Instruments)</a></li>
           <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Objects">对象 (Objects)</a></li>
           <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Orders-%E8%AE%A2%E5%8D%95">订单 (Orders)</a></li>
-          <li>持仓 (Position)</li>
-          <li>Tick方案 (Tick Scheme)</li>
+          <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Position">持仓 (Position)</a></li>
+          <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Tick-Scheme">Tick方案 (Tick Scheme)</a></li>
         </ul>
       </details>
     </li>
