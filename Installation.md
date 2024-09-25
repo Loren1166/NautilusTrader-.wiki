@@ -10,8 +10,7 @@ NautilusTrader 已经在以下 64 位平台上针对 Python 3.10-3.12 进行了�
 | macOS            | 14 或更高版本      | ARM64             |  
 | Windows Server   | 2022 或更高版本    | x86_64            |  
 
-> **tip**  
-> **提示**  
+> **tip 提示**  
 > We recommend running the platform with the latest stable version of Python, and in a virtual environment to isolate the dependencies.  
 > 我们建议使用最新稳定版本的 Python，并在虚拟环境中运行平台，以隔离依赖项。
 
