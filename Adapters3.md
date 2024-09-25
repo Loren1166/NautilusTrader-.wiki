@@ -68,11 +68,11 @@ Key Methods:
 关键方法：
 
 * load_all_async: Loads all instruments asynchronously, optionally applying filters  
-* load_all_async: 异步加载所有金融工具，可以选择应用过滤器
+  load_all_async: 异步加载所有金融工具，可以选择应用过滤器
 * load_ids_async: Loads specific instruments by their IDs  
-* load_ids_async: 按 ID 加载特定金融工具
+  load_ids_async: 按 ID 加载特定金融工具
 * load_async: Loads a single instrument by its ID  
-* load_async: 按 ID 加载单个金融工具
+  load_async: 按 ID 加载单个金融工具
 
 ### DataClient  数据客户端
 
@@ -116,19 +116,19 @@ Key Methods:
 关键方法：
 
 * _connect: Establishes a connection to the data provider  
-* _connect: 建立与数据提供者的连接
+  _connect: 建立与数据提供者的连接
 * _disconnect: Closes the connection to the data provider  
-* _disconnect: 关闭与数据提供者的连接
+  _disconnect: 关闭与数据提供者的连接
 * reset: Resets the state of the client  
-* reset: 重置客户端的状态
+  reset: 重置客户端的状态
 * dispose: Disposes of any resources held by the client  
-* dispose: 处理客户端持有的任何资源
+  dispose: 处理客户端持有的任何资源
 * _subscribe: Subscribes to a specific data type  
-* _subscribe: 订阅特定数据类型
+  _subscribe: 订阅特定数据类型
 * _unsubscribe: Unsubscribes from a specific data type  
-* _unsubscribe: 取消订阅特定数据类型
+  _unsubscribe: 取消订阅特定数据类型
 * _request: Requests data from the provider  
-* _request: 从提供者请求数据
+  _request: 从提供者请求数据
 
 ### MarketDataClient  市场数据客户端
 
@@ -176,21 +176,21 @@ Key Methods:
 关键方法：
 
 * _connect: Establishes a connection to the venues APIs  
-* _connect: 建立与交易场所 API 的连接
+  _connect: 建立与交易场所 API 的连接
 * _disconnect: Closes the connection to the venues APIs  
-* _disconnect: 关闭与交易场所 API 的连接
+  _disconnect: 关闭与交易场所 API 的连接
 * reset: Resets the state of the client  
-* reset: 重置客户端的状态
+  reset: 重置客户端的状态
 * dispose: Disposes of any resources held by the client  
-* dispose: 处理客户端持有的任何资源
+  dispose: 处理客户端持有的任何资源
 * _subscribe_instruments: Subscribes to market data for multiple instruments  
-* _subscribe_instruments: 订阅多个金融工具的市场数据
+  _subscribe_instruments: 订阅多个金融工具的市场数据
 * _unsubscribe_instruments: Unsubscribes from market data for multiple instruments  
-* _unsubscribe_instruments: 取消订阅多个金融工具的市场数据
+  _unsubscribe_instruments: 取消订阅多个金融工具的市场数据
 * _subscribe_order_book_deltas: Subscribes to order book delta updates  
-* _subscribe_order_book_deltas: 订阅订单簿增量更新
+  _subscribe_order_book_deltas: 订阅订单簿增量更新
 * _unsubscribe_order_book_deltas: Unsubscribes from order book delta updates  
-* _unsubscribe_order_book_deltas: 取消订阅订单簿增量更新
+  _unsubscribe_order_book_deltas: 取消订阅订单簿增量更新
 
 ### ExecutionClient  执行客户端
 
@@ -255,27 +255,27 @@ Key Methods:
 关键方法：
 
 * _connect: Establishes a connection to the venues APIs  
-* _connect: 建立与交易场所 API 的连接
+  _connect: 建立与交易场所 API 的连接
 * _disconnect: Closes the connection to the venues APIs  
-* _disconnect: 关闭与交易场所 API 的连接
+  _disconnect: 关闭与交易场所 API 的连接
 * _submit_order: Submits a new order to the venue  
-* _submit_order: 向交易场所提交新订单
+  _submit_order: 向交易场所提交新订单
 * _modify_order: Modifies an existing order on the venue  
-* _modify_order: 修改交易场所上的现有订单
+  _modify_order: 修改交易场所上的现有订单
 * _cancel_order: Cancels a specific order on the venue  
-* _cancel_order: 取消交易场所上的特定订单
+  _cancel_order: 取消交易场所上的特定订单
 * _cancel_all_orders: Cancels all orders for an instrument on the venue  
-* _cancel_all_orders: 取消交易场所上金融工具的所有订单
+  _cancel_all_orders: 取消交易场所上金融工具的所有订单
 * _batch_cancel_orders: Cancels a batch of orders for an instrument on the venue  
-* _batch_cancel_orders: 取消交易场所上金融工具的一批订单
+  _batch_cancel_orders: 取消交易场所上金融工具的一批订单
 * generate_order_status_report: Generates a report for a specific order on the venue  
-* generate_order_status_report: 生成交易场所上特定订单的报告
+  generate_order_status_report: 生成交易场所上特定订单的报告
 * generate_order_status_reports: Generates reports for all orders on the venue  
-* generate_order_status_reports: 生成交易场所上所有订单的报告
+  generate_order_status_reports: 生成交易场所上所有订单的报告
 * generate_fill_reports: Generates reports for filled orders on the venue  
-* generate_fill_reports: 生成交易场所上已成交订单的报告
+  generate_fill_reports: 生成交易场所上已成交订单的报告
 * generate_position_status_reports: Generates reports for position status on the venue  
-* generate_position_status_reports: 生成交易场所上头寸状态的报告
+  generate_position_status_reports: 生成交易场所上头寸状态的报告
 
 ### Configuration  配置
 
@@ -310,11 +310,11 @@ Key Attributes:
 关键属性：
 
 * api_key: The API key for authenticating with the data provider  
-* api_key: 用于向数据提供者进行身份验证的 API 密钥
+  api_key: 用于向数据提供者进行身份验证的 API 密钥
 * api_secret: The API secret for authenticating with the data provider  
-* api_secret: 用于向数据提供者进行身份验证的 API 密钥
+  api_secret: 用于向数据提供者进行身份验证的 API 密钥
 * base_url: The base URL for connecting to the data provider’s API  
-* base_url: 用于连接到数据提供者 API 的基本 URL
+  base_url: 用于连接到数据提供者 API 的基本 URL
 
 
 
