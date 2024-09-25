@@ -120,14 +120,14 @@
 </details>
 
 <details>
-  <summary>开发者指南 (Developer Guide)</summary>
+  <summary><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Developer-Guide">开发者指南 (Developer Guide)</a></summary>
   <ul>
-    <li>环境设置 (Environment Setup)</li>
-    <li>编码标准 (Coding Standards)</li>
-    <li>Cython</li>
-    <li>Rust</li>
-    <li>测试 (Testing)</li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Environment-Setup">环境设置 (Environment Setup)</a></li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Coding-Standards">编码标准 (Coding Standards)</a></li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Cython">Cython</a></li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Rust">Rust</a></li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Testing">测试 (Testing)</a></li>
     <li>适配器 (Adapters)</li>
-    <li>打包数据 (Packaged Data)</li>
+    <li><a href="https://github.com/Loren1166/NautilusTrader-/wiki/Packaged-Data">打包数据 (Packaged Data)</a></li>
   </ul>
 </details>
