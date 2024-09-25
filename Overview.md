@@ -70,12 +70,12 @@ NautilusTrader 的一个关键优势在于，现在可以避免这一重新实�
 There are three main use cases for this software package:  
 该软件包的主要使用案例有三个：
 
-1. **Backtesting trading systems with historical data (backtest)**
-   1. 使用历史数据进行交易系统回测（回测）
-2. **Testing trading systems with real-time data and simulated execution (sandbox)**
-   2. 使用实时数据和模拟执行测试交易系统（沙盒）
-3. **Deploying trading systems with real-time data and executing on venues with real (or paper) accounts (live)**
-   3. 使用实时数据和在平台上用真实（或模拟）账户执行的交易系统部署（实盘）
+1. **Backtesting trading systems with historical data (backtest)**  
+   使用历史数据进行交易系统回测（回测）
+2. **Testing trading systems with real-time data and simulated execution (sandbox)**  
+   使用实时数据和模拟执行测试交易系统（沙盒）
+3. **Deploying trading systems with real-time data and executing on venues with real (or paper) accounts (live)**  
+   使用实时数据和在平台上用真实（或模拟）账户执行的交易系统部署（实盘）
 
 The project’s codebase provides a framework for implementing the software layer of systems that achieve the above. You will find the default backtest and live system implementations in their respectively named subpackages. A sandbox environment can be built using the sandbox adapter.  
 该项目的代码库提供了一个框架，用于实现达到上述目标的系统软件层。您将在其各自命名的子包中找到默认的回测和实时系统实现。可以使用沙盒适配器构建沙盒环境。
