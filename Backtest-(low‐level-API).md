@@ -1,5 +1,4 @@
-# Backtest (low-level API)
-# 回测（低级 API）
+# Backtest (low-level API) 回测（低级 API）
 
 Tutorial for NautilusTrader a high-performance algorithmic trading platform and event driven backtester.
 NautilusTrader 是一个高性能算法交易平台和事件驱动回测器的教程。
@@ -7,8 +6,7 @@ NautilusTrader 是一个高性能算法交易平台和事件驱动回测器的�
 [View source on GitHub](https://github.com/nautechsystems/nautilus_trader)
 [在 GitHub 查看源码](https://github.com/nautechsystems/nautilus_trader)
 
-## Overview
-## 概述
+## Overview 概述
 
 This tutorial walks through how to use a BacktestEngine to backtest a simple EMA cross strategy with a TWAP execution algorithm on a simulated Binance Spot exchange using historical trade tick data.
 本教程将介绍如何使用 BacktestEngine 在模拟的 Binance 现货交易所上对简单的 EMA 交叉策略进行回测，使用 TWAP 执行算法和历史交易 tick 数据。
@@ -27,8 +25,7 @@ The following points will be covered:
 - Post-run analysis and options for repeated runs
 - 回测后的分析和重复运行的选项
 
-## Prerequisites
-## 前提条件
+## Prerequisites 前提条件
 
 - Python 3.10+ installed
 - 已安装 Python 3.10 及以上版本
@@ -37,8 +34,7 @@ The following points will be covered:
 - NautilusTrader latest release installed (`pip install -U nautilus_trader`)
 - 已安装最新的 NautilusTrader 版本 (`pip install -U nautilus_trader`)
 
-## Imports
-## 导入
+## Imports 导入
 
 We'll start with all of our imports for the remainder of this tutorial.
 我们将开始导入本教程其余部分所需的所有库。
@@ -64,8 +60,7 @@ from nautilus_trader.test_kit.providers import TestDataProvider
 from nautilus_trader.test_kit.providers import TestInstrumentProvider
 ```
 
-## Loading data
-## 加载数据
+## Loading data 加载数据
 
 For this tutorial we'll use some stub test data which exists in the NautilusTrader repository (this data is also used by the automated test suite to test the correctness of the platform).
 在本教程中，我们将使用存在于 NautilusTrader 仓库中的一些示例测试数据（这些数据也用于自动化测试套件以测试平台的正确性）。
@@ -92,8 +87,7 @@ ticks = wrangler.process(trades_df)
 See the Loading External Data guide for a more detailed explanation of the typical data processing components and pipeline.
 有关典型数据处理组件和管道的更详细解释，请参见加载外部数据指南。
 
-## Initialize a backtest engine
-## 初始化回测引擎
+## Initialize a backtest engine 初始化回测引擎
 
 Now we'll need a backtest engine, minimally you could just call `BacktestEngine()` which will instantiate an engine with a default configuration.
 现在我们需要一个回测引擎，最简单的方法是调用 `BacktestEngine()`，这将实例化一个具有默认配置的引擎。
@@ -114,8 +108,7 @@ config = BacktestEngineConfig(trader_id=TraderId("BACKTESTER-001"))
 engine = BacktestEngine(config=config)
 ```
 
-## Add venues
-## 添加平台
+## Add venues 添加平台
 
 We'll need a venue to trade on, which should match the market data being added to the engine.
 我们需要一个交易平台，它应与添加到引擎中的市场数据匹配。
@@ -138,8 +131,7 @@ engine.add_venue(
 )
 ```
 
-## Add data
-## 添加数据
+## Add data 添加数据
 
 Now we can add data to the backtest engine. First add the Instrument object we previously initialized, which matches our data.
 现在我们可以将数据添加到回测引擎。首先添加之前初始化的 Instrument 对象，它与我们的数据匹配。
@@ -163,8 +155,7 @@ engine.add_data(ticks)
 > **注意**  
 > 数据类型的数量和多样性仅受机器资源和您的想象力的限制（自定义类型是可能的）。此外，可以使用多个平台进行回测，同样仅受机器资源的限制。
 
-## Add strategies
-## 添加策略
+## Add strategies 添加策略
 
 Now we can add the trading strategies we’d like to run as part of our system.
 现在我们可以添加我们希望作为系统一部分运行的交易策略。
@@ -191,9 +182,7 @@ strategy_config = EMACrossTWAPConfig(
     twap_interval_secs=2.5,
 )
 
-# Instantiate and
-
- add your strategy
+# Instantiate and add your strategy
 # 实例化并添加您的策略
 strategy = EMACrossTWAP(config=strategy_config)
 engine.add_strategy(strategy=strategy)
@@ -202,8 +191,7 @@ engine.add_strategy(strategy=strategy)
 You may notice that this strategy config includes parameters related to a TWAP execution algorithm. This is because we can flexibly use different parameters per order submit, we still need to initialize and add the actual ExecAlgorithm component which will execute the algorithm - which we'll do now.
 您可能会注意到，该策略配置包含与 TWAP 执行算法相关的参数。这是因为我们可以灵活地为每个订单提交使用不同的参数，但我们仍然需要初始化并添加实际的 ExecAlgorithm 组件以执行该算法 - 我们现在就来做。
 
-## Add execution algorithms
-## 添加执行算法
+## Add execution algorithms 添加执行算法
 
 NautilusTrader enables us to build up very complex systems of custom components. Here we show just one of the custom components available, in this case a built-in TWAP execution algorithm. It is configured and added to the engine in generally the same pattern as for strategies:
 NautilusTrader 使我们能够构建非常复杂的自定义组件系统。在这里，我们展示了可用的一个自定义组件，即内置的 TWAP 执行算法。它的配置和添加到引擎的模式与策略基本相同：
@@ -221,8 +209,7 @@ exec_algorithm = TWAPExecAlgorithm()  # Using defaults
 engine.add_exec_algorithm(exec_algorithm)
 ```
 
-## Run backtest
-## 运行回测
+## Run backtest 运行回测
 
 Now that we have our data, venues and trading system configured - we can run a backtest. Simply call the `.run(...)` method which will run a backtest over all available data by default.
 现在我们已经配置了数据、平台和交易系统 - 我们可以运行回测。只需调用 `.run(...)` 方法，默认情况下将对所有可用数据运行回测。
@@ -236,8 +223,7 @@ See the BacktestEngineConfig API reference for a complete description of all ava
 engine.run()
 ```
 
-## Post-run and analysis
-## 回测后的分析
+## Post-run and analysis 回测后的分析
 
 Once the backtest is completed, a post-run tearsheet will be automatically logged using some default statistics (or custom statistics which can be loaded, see the advanced Portfolio statistics guide).
 一旦回测完成，将使用一些默认统计数据（或可以加载的自定义统计数据，见高级投资组合统计指南）自动记录一份回测后统计表。
@@ -253,8 +239,7 @@ engine.trader.generate_order_fills_report()
 engine.trader.generate_positions_report()
 ```
 
-## Repeated runs
-## 重复运行
+## Repeated runs 重复运行
 
 We can also choose to reset the engine for repeated runs with different strategy and component configurations. Calling the `.reset(...)` method will retain all loaded data and components, but reset all other stateful values as if we had a fresh BacktestEngine (this avoids having to load the same data again).
 我们还可以选择重置引擎，以便使用不同的策略和组件配置进行重复运行。调用 `.reset(...)` 方法将保留所有加载的数据和组件，但会重置所有其他状态值，仿佛我们有一个新的 BacktestEngine（这避免了再次加载相同的数据）。
@@ -278,16 +263,3 @@ engine.dispose()
 ```
 
 ---
-
-**Previous**  
-Backtest (high-level API)  
-**上一步**  
-回测（高级 API）  
-
-**Next**  
-Concepts  
-**下一步**  
-概念  
-
-© 2024 Nautech Systems Pty Ltd. All rights reserved.  
-© 2024 Nautech Systems Pty Ltd. 保留所有权利。
