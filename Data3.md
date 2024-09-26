@@ -1,34 +1,34 @@
 ## Data  数据
 
-## class Bar  柱状图
+## class Bar  K线
 
 ```python
 class Bar(Data):
     """
     Represents an aggregated bar.
 
-    表示聚合的柱状图。
+    表示聚合的K线。
 
     Parameters:
     参数：
         bar_type (BarType) – The bar type for this bar.
-        bar_type (BarType) - 此柱状图的柱状图类型。
+        bar_type (BarType) - 此K线的K线类型。
         open (Price) – The bars open price.
-        open (Price) - 柱状图的开盘价。
+        open (Price) - K线的开盘价。
         high (Price) – The bars high price.
-        high (Price) - 柱状图的最高价。
+        high (Price) - K线的最高价。
         low (Price) – The bars low price.
-        low (Price) - 柱状图的最低价。
+        low (Price) - K线的最低价。
         close (Price) – The bars close price.
-        close (Price) - 柱状图的收盘价。
+        close (Price) - K线的收盘价。
         volume (Quantity) – The bars volume.
-        volume (Quantity) - 柱状图的成交量。
+        volume (Quantity) - K线的成交量。
         ts_event (uint64_t) – UNIX timestamp (nanoseconds) when the data event occurred.
         ts_event (uint64_t) - 数据事件发生时的 UNIX 时间戳（纳秒）。
         ts_init (uint64_t) – UNIX timestamp (nanoseconds) when the data object was initialized.
         ts_init (uint64_t) - 数据对象初始化时的 UNIX 时间戳（纳秒）。
         is_revision (bool , default False) – If this bar is a revision of a previous bar with the same ts_event.
-        is_revision (bool，默认 False) - 如果此柱状图是对具有相同 ts_event 的先前柱状图的修订。
+        is_revision (bool，默认 False) - 如果此K线是对具有相同 ts_event 的先前K线的修订。
 
     Raises:
     引发：
@@ -43,7 +43,7 @@ class Bar(Data):
         ...
 ```
 
-### Properties 属性
+
 
 ```python
     @property
@@ -53,7 +53,7 @@ class Bar(Data):
 
         Return the bar type of bar.
 
-        返回柱状图的柱状图类型。
+        返回K线的K线类型。
 
         Return type: BarType
         Type: Bar.bar_type
@@ -67,7 +67,7 @@ class Bar(Data):
 
         Return the close price of the bar.
 
-        返回柱状图的收盘价。
+        返回K线的收盘价。
 
         Return type: Price
         Type: Bar.close
@@ -81,7 +81,7 @@ class Bar(Data):
 
         Return the high price of the bar.
 
-        返回柱状图的最高价。
+        返回K线的最高价。
 
         Return type: Price
         Type: Bar.high
@@ -93,7 +93,7 @@ class Bar(Data):
         """
         If this bar is a revision for a previous bar with the same ts_event.
 
-        如果此柱状图是对具有相同 ts_event 的先前柱状图的修订。
+        如果此K线是对具有相同 ts_event 的先前K线的修订。
 
         Returns:
             bool
@@ -107,7 +107,7 @@ class Bar(Data):
 
         Return the low price of the bar.
 
-        返回柱状图的最低价。
+        返回K线的最低价。
 
         Return type: Price
         Type: Bar.low
@@ -121,7 +121,7 @@ class Bar(Data):
 
         Return the open price of the bar.
 
-        返回柱状图的开盘价。
+        返回K线的开盘价。
 
         Return type: Price
         Type: Bar.open
@@ -163,7 +163,7 @@ class Bar(Data):
 
         Return the volume of the bar.
 
-        返回柱状图的成交量。
+        返回K线的成交量。
 
         Return type: Quantity
         Type: Bar.volume
@@ -171,7 +171,7 @@ class Bar(Data):
         ...
 ```
 
-### Methods 方法
+
 
 ```python
     @staticmethod
@@ -179,7 +179,7 @@ class Bar(Data):
         """
         Return a bar parsed from the given values.
 
-        从给定值解析柱状图。
+        从给定值解析K线。
 
         Parameters: values (dict *[*str , object ]) – The values for initialization.
         参数：values (dict *[*str , object ]) - 用于初始化的值。
@@ -193,10 +193,10 @@ class Bar(Data):
         """
         Return a legacy Cython bar converted from the given pyo3 Rust object.
 
-        从给定的 pyo3 Rust 对象转换旧版 Cython 柱状图。
+        从给定的 pyo3 Rust 对象转换旧版 Cython K线。
 
         Parameters: pyo3_bar (nautilus_pyo3.Bar) – The pyo3 Rust bar to convert from.
-        参数：pyo3_bar (nautilus_pyo3.Bar) - 要转换的 pyo3 Rust 柱状图。
+        参数：pyo3_bar (nautilus_pyo3.Bar) - 要转换的 pyo3 Rust K线。
 
         Return type: Bar
         """
@@ -207,10 +207,10 @@ class Bar(Data):
         """
         Return legacy Cython bars converted from the given pyo3 Rust objects.
 
-        从给定的 pyo3 Rust 对象转换旧版 Cython 柱状图。
+        从给定的 pyo3 Rust 对象转换旧版 Cython K线。
 
         Parameters: pyo3_bars (list *[*nautilus_pyo3.Bar ]) – The pyo3 Rust bars to convert from.
-        参数：pyo3_bars (list *[*nautilus_pyo3.Bar ]) - 要转换的 pyo3 Rust 柱状图。
+        参数：pyo3_bars (list *[*nautilus_pyo3.Bar ]) - 要转换的 pyo3 Rust K线。
 
         Return type: list[Bar]
         """
@@ -294,10 +294,10 @@ class Bar(Data):
         """
         Return pyo3 Rust bars converted from the given legacy Cython objects.
 
-        返回从给定的旧版 Cython 对象转换的 pyo3 Rust 柱状图。
+        返回从给定的旧版 Cython 对象转换的 pyo3 Rust K线。
 
         Parameters: bars (list [Bar ]) – The legacy Cython bars to convert from.
-        参数：bars (list [Bar ]) - 要转换的旧版 Cython 柱状图。
+        参数：bars (list [Bar ]) - 要转换的旧版 Cython K线。
 
         Return type: list[nautilus_pyo3.Bar]
         """
@@ -307,7 +307,7 @@ class Bar(Data):
 
 
 
-## class BarAggregation 柱状图聚合
+## class BarAggregation K线聚合
 
 ```python
 class BarAggregation(IntFlag):
@@ -417,21 +417,21 @@ class BarAggregation(IntFlag):
     MONTH = 16
 ```
 
-## class BarSpecification  柱状图规格
+## class BarSpecification  K线规格
 
 ```python
 class BarSpecification(object):
     """
     Represents a bar aggregation specification including a step, aggregation method/rule and price type.
 
-    表示柱状图聚合规范，包括步长、聚合方法/规则和价格类型。
+    表示K线聚合规范，包括步长、聚合方法/规则和价格类型。
 
     Parameters:
     参数：
         step (int) – The step for binning samples for bar aggregation (> 0).
-        step (int) - 用于对样本进行分箱以进行柱状图聚合的步长 (> 0)。
+        step (int) - 用于对样本进行分箱以进行K线聚合的步长 (> 0)。
         aggregation (BarAggregation) – The type of bar aggregation.
-        aggregation (BarAggregation) - 柱状图聚合的类型。
+        aggregation (BarAggregation) - K线聚合的类型。
         price_type (PriceType) – The price type to use for aggregation.
         price_type (PriceType) - 用于聚合的价格类型。
     Raises: ValueError – If step is not positive (> 0).
@@ -442,7 +442,7 @@ class BarSpecification(object):
 
 ```
 
-### Properties 属性
+
 
 ```python
     @property
@@ -504,7 +504,7 @@ class BarSpecification(object):
         ...
 ```
 
-### Methods 方法
+
 
 ```python
     @staticmethod
@@ -563,10 +563,10 @@ class BarSpecification(object):
         """
         Return a bar specification parsed from the given string.
 
-        从给定字符串解析柱状图规范。
+        从给定字符串解析K线规范。
 
         Parameters: value (str) – The bar specification string to parse.
-        参数：value (str) - 要解析的柱状图规范字符串。
+        参数：value (str) - 要解析的K线规范字符串。
 
         Return type: BarSpecification
 
@@ -580,15 +580,15 @@ class BarSpecification(object):
         """
         Return a bar specification parsed from the given timedelta and price_type.
 
-        从给定的 timedelta 和 price_type 解析柱状图规范。
+        从给定的 timedelta 和 price_type 解析K线规范。
 
         Parameters:
 
         参数：
             duration (timedelta) – The bar specification timedelta to parse.
-            duration (timedelta) - 要解析的柱状图规范 timedelta。
+            duration (timedelta) - 要解析的K线规范 timedelta。
             price_type (PriceType) – The bar specification price_type.
-            price_type (PriceType) - 柱状图规范 price_type。
+            price_type (PriceType) - K线规范 price_type。
         Return type: BarSpecification
 
         Raises: ValueError – If duration is not rounded step of aggregation.
@@ -614,7 +614,7 @@ class BarSpecification(object):
         """
         Return a value indicating whether the bar aggregation method is threshold-driven.
 
-        返回值指示柱状图聚合方法是否由阈值驱动。
+        返回值指示K线聚合方法是否由阈值驱动。
 
         TICK
         TICK_IMBALANCE
@@ -645,29 +645,29 @@ class BarSpecification(object):
         ...
 ```
 
-## class BarType 柱状图类型
+## class BarType K线类型
 
 ```python
 class BarType(object):
     """
     Represents a bar type including the instrument ID, bar specification and aggregation source.
 
-    表示柱状图类型，包括金融工具 ID、柱状图规范和聚合来源。
+    表示K线类型，包括金融工具 ID、K线规范和聚合来源。
 
     Parameters:
     参数：
         instrument_id (InstrumentId) – The bar type’s instrument ID.
-        instrument_id (InstrumentId) - 柱状图类型的金融工具 ID。
+        instrument_id (InstrumentId) - K线类型的金融工具 ID。
         bar_spec (BarSpecification) – The bar type’s specification.
-        bar_spec (BarSpecification) - 柱状图类型的规范。
+        bar_spec (BarSpecification) - K线类型的规范。
         aggregation_source (AggregationSource , default EXTERNAL) – The bar type aggregation source. If INTERNAL the DataEngine will subscribe to the necessary ticks and aggregate bars accordingly. Else if EXTERNAL then bars will be subscribed to directly from the venue / data provider.
-        aggregation_source (AggregationSource，默认 EXTERNAL) - 柱状图类型聚合来源。如果为 INTERNAL，则 DataEngine 将订阅必要的 tick 并相应地聚合柱状图。否则，如果为 EXTERNAL，则将直接从交易场所/数据提供者订阅柱状图。
+        aggregation_source (AggregationSource，默认 EXTERNAL) - K线类型聚合来源。如果为 INTERNAL，则 DataEngine 将订阅必要的 tick 并相应地聚合K线。否则，如果为 EXTERNAL，则将直接从交易场所/数据提供者订阅K线。
     """
     def __init__(self, instrument_id: InstrumentId, bar_spec: BarSpecification, aggregation_source: AggregationSource=AggregationSource.EXTERNAL) -> None:
         ...
 ```
 
-### Properties 属性
+
 
 ```python
     @property
@@ -677,7 +677,7 @@ class BarType(object):
 
         Return the aggregation source for the bar type.
 
-        返回柱状图类型的聚合来源。
+        返回K线类型的聚合来源。
 
         Return type: AggregationSource
         Type: BarType.aggregation_source
@@ -691,7 +691,7 @@ class BarType(object):
 
         Return the instrument ID for the bar type.
 
-        返回柱状图类型的金融工具 ID。
+        返回K线类型的金融工具 ID。
 
         Return type: InstrumentId
         Type: BarType.instrument_id
@@ -705,7 +705,7 @@ class BarType(object):
 
         Return the specification for the bar type.
 
-        返回柱状图类型的规范。
+        返回K线类型的规范。
 
         Return type: BarSpecification
         Type: BarType.spec
@@ -713,7 +713,7 @@ class BarType(object):
         ...
 ```
 
-### Methods 方法
+
 
 ```python
     def composite(self) -> BarType:
@@ -727,10 +727,10 @@ class BarType(object):
         """
         Return a bar type parsed from the given string.
 
-        从给定字符串解析柱状图类型。
+        从给定字符串解析K线类型。
 
         Parameters: value (str) – The bar type string to parse.
-        参数：value (str) - 要解析的柱状图类型字符串。
+        参数：value (str) - 要解析的K线类型字符串。
 
         Return type: BarType
 
@@ -743,7 +743,7 @@ class BarType(object):
         """
         Return a value indicating whether the bar type corresponds to BarType::Composite in rust.
 
-        返回值指示柱状图类型是否与 rust 中的 BarType::Composite 对应。
+        返回值指示K线类型是否与 rust 中的 BarType::Composite 对应。
 
         Return type: bool
         """
@@ -753,7 +753,7 @@ class BarType(object):
         """
         Return a value indicating whether the bar aggregation source is EXTERNAL.
 
-        返回值指示柱状图聚合源是否为 EXTERNAL。
+        返回值指示K线聚合源是否为 EXTERNAL。
 
         Return type: bool
         """
@@ -763,7 +763,7 @@ class BarType(object):
         """
         Return a value indicating whether the bar aggregation source is INTERNAL.
 
-        返回值指示柱状图聚合源是否为 INTERNAL。
+        返回值指示K线聚合源是否为 INTERNAL。
 
         Return type: bool
         """
@@ -773,7 +773,7 @@ class BarType(object):
         """
         Return a value indicating whether the bar type corresponds to BarType::Standard in rust.
 
-        返回值指示柱状图类型是否与 rust 中的 BarType::Standard 对应。
+        返回值指示K线类型是否与 rust 中的 BarType::Standard 对应。
 
         Return type: bool
         """
@@ -821,7 +821,7 @@ class BookOrder(object):
 
 ```
 
-### Properties 属性
+
 
 ```python
     @property
@@ -881,7 +881,7 @@ class BookOrder(object):
         ...
 ```
 
-### Methods 方法
+
 
 ```python
     def exposure(self) -> float:
@@ -980,7 +980,7 @@ class CustomData(Data):
 
 ```
 
-### Properties 属性
+
 
 ```python
     @property
@@ -1037,7 +1037,7 @@ class CustomData(Data):
 
 ```
 
-### Methods 方法
+
 
 ```python
     @classmethod
@@ -1102,7 +1102,7 @@ class DataType(object):
         ...
 ```
 
-### Properties 属性
+
 
 ```python
     @property
@@ -2724,7 +2724,7 @@ class TradeTick(Data):
 ```
 
 
-## Functions | 函数
+
 
 ```python
 def capsule_to_data(capsule) -> Data:
@@ -2733,3 +2733,5 @@ def capsule_to_data(capsule) -> Data:
 def capsule_to_list(capsule) -> list:
     ...
 ```
+
+
