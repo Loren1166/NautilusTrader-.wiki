@@ -14,7 +14,7 @@
       `QuoteTick`：最佳买卖报价和尺寸。
  *   `TradeTick`: A single trade/match event between counterparties.  
       `TradeTick`：交易对手之间的单个交易/匹配事件。
- *   `Bar`: OHLCV bar data, aggregated using a specific aggregation method.
+ *   `Bar`: OHLCV bar data, aggregated using a specific aggregation method.  
       `Bar`：OHLCV K线数据，使用特定的聚合方法聚合。
  *   `Instrument`: General base class for a tradable instrument.  
       `Instrument`：可交易Instrument的通用基类。
