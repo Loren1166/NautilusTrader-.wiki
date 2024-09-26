@@ -35,7 +35,7 @@ class BarAggregator(object):
         ...
 ```
 
-### Properties  属性
+
 
 ```python
     @property
@@ -52,7 +52,7 @@ class BarAggregator(object):
 ```
 
 
-### Methods 方法
+
 
 ```python
     def handle_bar(self, bar: Bar) -> void:
@@ -134,7 +134,7 @@ class BarBuilder(object):
         ...
 ```
 
-### Properties 属性
+
 
 ```python
     @property
@@ -198,7 +198,7 @@ class BarBuilder(object):
         ...
 ```
 
-### Methods 方法
+
 
 ```python
     def build(self, ts_event: int, ts_init: int) -> Bar:
@@ -314,7 +314,7 @@ class TickBarAggregator(BarAggregator):
         ...
 ```
 
-### Properties 属性
+
 
 ```python
     @property
@@ -331,7 +331,7 @@ class TickBarAggregator(BarAggregator):
 ```
 
 
-### Methods 方法
+
 
 ```python
     def handle_bar(self, bar: Bar) -> void:
@@ -431,7 +431,7 @@ class TimeBarAggregator(BarAggregator):
 ```
 
 
-### Properties 属性
+
 
 ```python
     @property
@@ -484,7 +484,7 @@ class TimeBarAggregator(BarAggregator):
 ```
 
 
-### Methods 方法
+
 
 ```python
     def get_start_time(self) -> datetime:
@@ -591,7 +591,7 @@ class ValueBarAggregator(BarAggregator):
         ...
 ```
 
-### Properties 属性
+
 
 ```python
     @property
@@ -608,7 +608,7 @@ class ValueBarAggregator(BarAggregator):
 ```
 
 
-### Methods 方法
+
 
 ```python
     def get_cumulative_value(self):
@@ -706,7 +706,7 @@ class VolumeBarAggregator(BarAggregator):
 ```
 
 
-### Properties 属性
+
 
 
 ```python
@@ -724,7 +724,7 @@ class VolumeBarAggregator(BarAggregator):
 ```
 
 
-### Methods 方法
+
 
 ```python
     def handle_bar(self, bar: Bar) -> void:
@@ -816,7 +816,7 @@ class DataClient(Component):
 ```
 
 
-### Properties 属性
+
 
 ```python
     @property
@@ -979,7 +979,7 @@ class DataClient(Component):
 ```
 
 
-### Methods 方法
+
 
 ```python
     def degrade(self) -> void:
@@ -1190,7 +1190,7 @@ class MarketDataClient(DataClient):
 ```
 
 
-### Properties 属性
+
 
 ```python
     @property
@@ -1353,7 +1353,7 @@ class MarketDataClient(DataClient):
 ```
 
 
-### Methods 方法
+
 
 ```python
     def degrade(self) -> void:
@@ -1976,7 +1976,7 @@ class DataEngine(Component):
 ```
 
 
-### Properties  属性
+
 
 ```python
     @property
@@ -2324,7 +2324,7 @@ class DataEngine(Component):
 ```
 
 
-### Methods 方法
+
 
 ```python
     def check_connected(self) -> bool:
@@ -2648,7 +2648,7 @@ class DataCommand(Command):
         ...
 ```
 
-### Properties 属性
+
 
 ```python
     @property
@@ -2744,7 +2744,7 @@ class DataRequest(Request):
         ...
 ```
 
-### Properties  属性
+
 
 ```python
     @property
@@ -2853,7 +2853,7 @@ class DataResponse(Response):
         ...
 ```
 
-### Properties 属性
+
 
 
 ```python
@@ -2972,7 +2972,7 @@ class Subscribe(DataCommand):
         ...
 ```
 
-### Properties  属性
+
 
 
 ```python
@@ -3067,7 +3067,7 @@ class Unsubscribe(DataCommand):
         ...
 ```
 
-### Properties 属性
+
 
 ```python
     @property
@@ -3130,6 +3130,8 @@ class Unsubscribe(DataCommand):
         """
         ...
 ```
+
+
 
 
 
