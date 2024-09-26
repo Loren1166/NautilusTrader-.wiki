@@ -1,14 +1,17 @@
 # Data  数据
-The data subpackage groups components relating to the data stack and data tooling for the platform.  # 数据子包对与平台的数据栈和数据工具相关的组件进行分组。
+The data subpackage groups components relating to the data stack and data tooling for the platform.  
+数据子包对与平台的数据栈和数据工具相关的组件进行分组。
 
-The layered architecture of the data stack somewhat mirrors the execution stack with a central engine, cache layer beneath, database layer beneath, with alternative implementations able to be written on top.  # 数据栈的分层架构有点类似于执行栈，它有一个中央引擎，下方是缓存层，下方是数据库层，可以在顶部编写替代实现。
+The layered architecture of the data stack somewhat mirrors the execution stack with a central engine, cache layer beneath, database layer beneath, with alternative implementations able to be written on top.  
+数据栈的分层架构有点类似于执行栈，它有一个中央引擎，下方是缓存层，下方是数据库层，可以在顶部编写替代实现。
 
-Due to the high-performance, the core components are reusable between both backtest and live implementations - helping to ensure consistent logic for trading operations.  # 由于高性能，核心组件在回测和实时实现之间可重用 - 有助于确保交易操作的逻辑一致性。
+Due to the high-performance, the core components are reusable between both backtest and live implementations - helping to ensure consistent logic for trading operations.  
+由于高性能，核心组件在回测和实时实现之间可重用 - 有助于确保交易操作的逻辑一致性。
 
 ## Aggregation 聚合
 
 ## class BarAggregator  条形聚合器
-Bases: object
+
 
 ```python
 class BarAggregator(object):
@@ -111,7 +114,7 @@ class BarAggregator(object):
 
 
 ## class BarBuilder 条形图构建器
-Bases: object
+
 
 ```python
 class BarBuilder(object):
@@ -286,7 +289,7 @@ class BarBuilder(object):
 ```
 
 ## class TickBarAggregator  报价条形图聚合器
-Bases: BarAggregator
+
 
 ```python
 class TickBarAggregator(BarAggregator):
@@ -390,7 +393,7 @@ class TickBarAggregator(BarAggregator):
 
 
 ## class TimeBarAggregator 时间条形图聚合器
-Bases: BarAggregator
+
 
 ```python
 class TimeBarAggregator(BarAggregator):
@@ -563,7 +566,7 @@ class TimeBarAggregator(BarAggregator):
 
 
 ## class ValueBarAggregator  价值条形图聚合器
-Bases: BarAggregator
+
 
 ```python
 class ValueBarAggregator(BarAggregator):
@@ -677,7 +680,7 @@ class ValueBarAggregator(BarAggregator):
 
 
 ## class VolumeBarAggregator  成交量条形图聚合器
-Bases: BarAggregator
+
 
 ```python
 class VolumeBarAggregator(BarAggregator):
@@ -785,7 +788,7 @@ class VolumeBarAggregator(BarAggregator):
 ## Client 客户端
 
 ## class DataClient  数据客户端
-Bases: Component
+
 
 ```python
 class DataClient(Component):
@@ -1156,7 +1159,7 @@ class DataClient(Component):
 
 
 ## class MarketDataClient  市场数据客户端
-Bases: DataClient
+
 
 ```python
 class MarketDataClient(DataClient):
@@ -1951,7 +1954,7 @@ class MarketDataClient(DataClient):
 > 可以在通用引擎之上编写替代实现 - 只需要覆盖 execute、process、send 和 receive 方法。
 
 ## class DataEngine  数据引擎
-Bases: Component
+
 
 ```python
 class DataEngine(Component):
@@ -2615,7 +2618,7 @@ class DataEngine(Component):
 ## Messages 消息
 
 ## class DataCommand  数据命令
-Bases: Command
+
 
 ```python
 class DataCommand(Command):
@@ -2714,7 +2717,7 @@ class DataCommand(Command):
 
 
 ## class DataRequest  数据请求
-Bases: Request
+
 
 ```python
 class DataRequest(Request):
@@ -2821,7 +2824,7 @@ class DataRequest(Request):
 ```
 
 ## class DataResponse  数据响应
-Bases: Response
+
 
 ```python
 class DataResponse(Response):
@@ -2944,7 +2947,7 @@ class DataResponse(Response):
 
 
 ## class Subscribe  订阅
-Bases: DataCommand
+
 
 ```python
 class Subscribe(DataCommand):
@@ -3039,7 +3042,7 @@ class Subscribe(DataCommand):
 
 
 ## class Unsubscribe  取消订阅
-Bases: DataCommand
+
 
 ```python
 class Unsubscribe(DataCommand):
@@ -3130,6 +3133,8 @@ class Unsubscribe(DataCommand):
         """
         ...
 ```
+
+
 
 
 
