@@ -4,22 +4,33 @@
 >
 > NautilusTrader 平台定义了一系列专门用于表示交易领域的内置数据类型：
 
-> *   `OrderBookDelta` (L1/L2/L3): Most granular order book updates.  `OrderBookDelta` (L1/L2/L3)：最细粒度的订单簿更新。
-> *   `OrderBookDeltas` (L1/L2/L3): Bundles multiple order book deltas.  `OrderBookDeltas` (L1/L2/L3)：捆绑多个订单簿增量。
-> *   `OrderBookDepth10`: Aggregated order book snapshot (10 levels per side).  `OrderBookDepth10`：聚合订单簿快照（每侧 10 个级别）。
-> *   `QuoteTick`: Top-of-book best bid and ask prices and sizes.  `QuoteTick`：最佳买卖报价和尺寸。
-> *   `TradeTick`: A single trade/match event between counterparties.  `TradeTick`：交易对手之间的单个交易/匹配事件。
-> *   `Bar`: OHLCV bar data, aggregated using a specific aggregation method.  `Bar`：OHLCV K线数据，使用特定的聚合方法聚合。
-> *   `Instrument`: General base class for a tradable instrument.  `Instrument`：可交易Instrument的通用基类。
-> *   `InstrumentStatus`: An instrument level status event.  `InstrumentStatus`：Instrument级别状态事件。
-> *   `InstrumentClose`: An instrument closing price.  `InstrumentClose`：Instrument收盘价。
+ *   `OrderBookDelta` (L1/L2/L3): Most granular order book updates.  
+      `OrderBookDelta` (L1/L2/L3)：最细粒度的订单簿更新。
+ *   `OrderBookDeltas` (L1/L2/L3): Bundles multiple order book deltas.  
+      `OrderBookDeltas` (L1/L2/L3)：捆绑多个订单簿增量。
+ *   `OrderBookDepth10`: Aggregated order book snapshot (10 levels per side).  
+      `OrderBookDepth10`：聚合订单簿快照（每侧 10 个级别）。
+ *   `QuoteTick`: Top-of-book best bid and ask prices and sizes.  
+      `QuoteTick`：最佳买卖报价和尺寸。
+ *   `TradeTick`: A single trade/match event between counterparties.  
+      `TradeTick`：交易对手之间的单个交易/匹配事件。
+ *   `Bar`: OHLCV bar data, aggregated using a specific aggregation method.
+      `Bar`：OHLCV K线数据，使用特定的聚合方法聚合。
+ *   `Instrument`: General base class for a tradable instrument.  
+      `Instrument`：可交易Instrument的通用基类。
+ *   `InstrumentStatus`: An instrument level status event.  
+      `InstrumentStatus`：Instrument级别状态事件。
+ *   `InstrumentClose`: An instrument closing price.  
+      `InstrumentClose`：Instrument收盘价。
 
 > Each of these data types inherits from `Data`, which defines two fields:
 >
 > 这些数据类型都继承自 `Data`，它定义了两个字段：
 
-> *   `ts_event`: UNIX timestamp (nanoseconds) when the data event occurred.  `ts_event`：数据事件发生时的 UNIX 时间戳（纳秒）。
-> *   `ts_init`: UNIX timestamp (nanoseconds) when the object was initialized.  `ts_init`：对象初始化时的 UNIX 时间戳（纳秒）。
+ *   `ts_event`: UNIX timestamp (nanoseconds) when the data event occurred.  
+      `ts_event`：数据事件发生时的 UNIX 时间戳（纳秒）。
+ *   `ts_init`: UNIX timestamp (nanoseconds) when the object was initialized.  
+     `ts_init`：对象初始化时的 UNIX 时间戳（纳秒）。
 
 > This inheritance ensures chronological data ordering (vital for backtesting), while also enhancing analytics.
 >
@@ -39,9 +50,12 @@
 >
 > NautilusTrader 促进了三种主要用例的数据加载和转换：
 
-> *   Populating the `BacktestEngine` directly to run backtests.  直接填充 `BacktestEngine` 以运行回测。
-> *   Persisting the Nautilus-specific Parquet format for the data catalog via `ParquetDataCatalog.write_data(...)` to be later used with a `BacktestNode`.  通过 `ParquetDataCatalog.write_data(...)` 持久化 Nautilus 特定的 Parquet 格式以供数据目录使用，以便稍后与 `BacktestNode` 一起使用。
-> *   For research purposes (to ensure data is consistent between research and backtesting).  用于研究目的（以确保数据在研究和回测之间保持一致）。
+ *   Populating the `BacktestEngine` directly to run backtests.  
+     直接填充 `BacktestEngine` 以运行回测。
+ *   Persisting the Nautilus-specific Parquet format for the data catalog via `ParquetDataCatalog.write_data(...)` to be later used with a `BacktestNode`.  
+     通过 `ParquetDataCatalog.write_data(...)` 持久化 Nautilus 特定的 Parquet 格式以供数据目录使用，以便稍后与 `BacktestNode` 一起使用。
+ *   For research purposes (to ensure data is consistent between research and backtesting).  
+     用于研究目的（以确保数据在研究和回测之间保持一致）。
 
 > Regardless of the destination, the process remains the same: converting diverse external data formats into Nautilus data structures.
 >
@@ -51,8 +65,10 @@
 >
 > 为此，需要两个主要组件：
 
-> *   A type of `DataLoader` (normally specific per raw source/format) which can read the data and return a `pd.DataFrame` with the correct schema for the desired Nautilus object.  一种 `DataLoader`（通常针对每个原始源/格式特定），它可以读取数据并返回具有所需 Nautilus 对象的正确架构的 `pd.DataFrame`。
-> *   A type of `DataWrangler` (specific per data type) which takes this `pd.DataFrame` and returns a `list[Data]` of Nautilus objects.  一种 `DataWrangler`（针对每个数据类型特定），它接收此 `pd.DataFrame` 并返回 Nautilus 对象的 `list[Data]`。
+ *   A type of `DataLoader` (normally specific per raw source/format) which can read the data and return a `pd.DataFrame` with the correct schema for the desired Nautilus object.  
+     一种 `DataLoader`（通常针对每个原始源/格式特定），它可以读取数据并返回具有所需 Nautilus 对象的正确架构的 `pd.DataFrame`。
+ *   A type of `DataWrangler` (specific per data type) which takes this `pd.DataFrame` and returns a `list[Data]` of Nautilus objects.  
+     一种 `DataWrangler`（针对每个数据类型特定），它接收此 `pd.DataFrame` 并返回 Nautilus 对象的 `list[Data]`。
 
 ### Data loaders 数据加载器
 
@@ -71,7 +87,7 @@
 > *   `TradeTickDataWrangler`
 > *   `BarDataWrangler`
 
-## warning 警告
+> ### Warning 警告
 
 > At the risk of causing confusion, there are also a growing number of `DataWrangler` v2 components, which will take a `pd.DataFrame` typically with a different fixed width Nautilus arrow v2 schema, and output `pyo3` Nautilus objects which are only compatible with the new version of the Nautilus core, currently in development.
 >
@@ -87,10 +103,14 @@
 >
 > 流程：
 
-> 1.  Raw data (e.g., CSV) is input into the pipeline.  原始数据（例如 CSV）输入到管道中。
-> 2.  `DataLoader` processes the raw data and converts it into a `pd.DataFrame`.  `DataLoader` 处理原始数据并将其转换为 `pd.DataFrame`。
-> 3.  `DataWrangler` further processes the `pd.DataFrame` to generate a list of Nautilus objects.  `DataWrangler` 进一步处理 `pd.DataFrame` 以生成 Nautilus 对象列表。
-> 4.  The Nautilus `list[Data]` is the output of the data loading process.  Nautilus `list[Data]` 是数据加载过程的输出。
+ 1.  Raw data (e.g., CSV) is input into the pipeline.  
+     原始数据（例如 CSV）输入到管道中。
+ 2.  `DataLoader` processes the raw data and converts it into a `pd.DataFrame`.  
+     `DataLoader` 处理原始数据并将其转换为 `pd.DataFrame`。
+ 3.  `DataWrangler` further processes the `pd.DataFrame` to generate a list of Nautilus objects.  
+     `DataWrangler` 进一步处理 `pd.DataFrame` 以生成 Nautilus 对象列表。
+ 4.  The Nautilus `list[Data]` is the output of the data loading process.  
+     Nautilus `list[Data]` 是数据加载过程的输出。
 
 > This diagram illustrates how raw data is transformed into Nautilus data structures.
 >
@@ -112,8 +132,10 @@
 >
 > 具体来说，这将涉及：
 
-> *   `BinanceOrderBookDeltaDataLoader.load(...)` which reads CSV files provided by Binance from disk, and returns a `pd.DataFrame`.  `BinanceOrderBookDeltaDataLoader.load(...)` 从磁盘读取 Binance 提供的 CSV 文件，并返回一个 `pd.DataFrame`。
-> *   `OrderBookDeltaDataWrangler.process(...)` which takes the `pd.DataFrame` and returns `list[OrderBookDelta]`.  `OrderBookDeltaDataWrangler.process(...)` 接收 `pd.DataFrame` 并返回 `list[OrderBookDelta]`。
+ *   `BinanceOrderBookDeltaDataLoader.load(...)` which reads CSV files provided by Binance from disk, and returns a `pd.DataFrame`.  
+     `BinanceOrderBookDeltaDataLoader.load(...)` 从磁盘读取 Binance 提供的 CSV 文件，并返回一个 `pd.DataFrame`。
+ *   `OrderBookDeltaDataWrangler.process(...)` which takes the `pd.DataFrame` and returns `list[OrderBookDelta]`.  
+     `OrderBookDeltaDataWrangler.process(...)` 接收 `pd.DataFrame` 并返回 `list[OrderBookDelta]`。
 
 > The following example shows how to accomplish the above in Python:
 >
@@ -151,15 +173,18 @@ deltas = wrangler.process(df)
 >
 > 我们选择 Parquet 作为存储格式的原因如下：
 
-> *   It performs much better than CSV/JSON/HDF5/etc in terms of compression ratio (storage size) and read performance.  在压缩率（存储大小）和读取性能方面，它的性能比 CSV/JSON/HDF5/etc 好得多。
-> *   It does not require any separate running components (for example a database).  它不需要任何单独运行的组件（例如数据库）。
-> *   It is quick and simple to get up and running with.  它可以快速简单地启动和运行。
+ *   It performs much better than CSV/JSON/HDF5/etc in terms of compression ratio (storage size) and read performance.  
+     在压缩率（存储大小）和读取性能方面，它的性能比 CSV/JSON/HDF5/etc 好得多。
+ *   It does not require any separate running components (for example a database).  
+     它不需要任何单独运行的组件（例如数据库）。
+ *   It is quick and simple to get up and running with.  
+     它可以快速简单地启动和运行。
 
 > The Arrow schemas used for the Parquet format are either single sourced in the core persistence Rust crate, or available from the `/serialization/arrow/schema.py` module.
 >
 > Parquet 格式使用的 Arrow 架构要么是核心持久化 Rust crate 中的单一来源，要么可以从 `/serialization/arrow/schema.py` 模块获得。
 
-## note 注意
+> ### note 注意
 
 > 2023-10-14: The current plan is to eventually phase out the Python schemas module, so that all schemas are single sourced in the Rust core.
 >
@@ -215,7 +240,7 @@ catalog.write_data(deltas)
 >
 > 例如，对 `AUD/USD.SIM` 报价数据使用 `{date}` 这样的基本名称模板，并假设“date”是一个提供或可派生的字段，可能会在“quote_tick/audusd.sim/”目录下生成一个名为“2023-01-01.parquet”的文件。如果未提供，将应用默认命名方案。此参数应作为关键字参数指定，例如 `write_data(data, basename_template="{date}")`。
 
-## warning 警告
+> ### Warning 警告
 
 > Any data which already exists under a filename will be overwritten. If a `basename_template` is not provided, then its very likely existing data for the data type and instrument ID will be overwritten. To prevent data loss, ensure that the `basename_template` (or the default naming scheme) generates unique filenames for different data sets.
 >
@@ -225,10 +250,10 @@ catalog.write_data(deltas)
 >
 > 以下数据类型提供 Rust Arrow 架构实现（增强性能）：
 
-> *   `OrderBookDelta`
-> *   `QuoteTick`
-> *   `TradeTick`
-> *   `Bar`
+ *   `OrderBookDelta`
+ *   `QuoteTick`
+ *   `TradeTick`
+ *   `Bar`
 
 ### Reading data 读取数据
 
