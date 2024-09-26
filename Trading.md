@@ -1682,14 +1682,14 @@ class Controller(Actor):
     def handle_bar(self, bar: "Bar") -> None:
         """
         Handle the given bar data.
-        处理给定的柱状图数据。
+        处理给定的K线数据。
 
         If state is RUNNING then passes to on_bar.
         如果状态为 RUNNING，则传递给 on_bar。
 
         Parameters:
             bar (Bar) – The bar received.
-            bar (Bar) - 收到的柱状图。
+            bar (Bar) - 收到的K线。
         WARNING
             System method (not intended to be called by user code).
             系统方法（不打算由用户代码调用）。
@@ -1699,11 +1699,11 @@ class Controller(Actor):
     def handle_bars(self, bars: list) -> None:
         """
         Handle the given historical bar data by handling each bar individually.
-        通过分别处理每个柱状图来处理给定的历史柱状图数据。
+        通过分别处理每个K线来处理给定的历史K线数据。
 
         Parameters:
             bars (list [Bar ]) – The bars to handle.
-            bars (list [Bar ]) - 要处理的柱状图。
+            bars (list [Bar ]) - 要处理的K线。
         WARNING
             System method (not intended to be called by user code).
             系统方法（不打算由用户代码调用）。
@@ -2137,11 +2137,11 @@ class Controller(Actor):
     def on_bar(self, bar: "Bar") -> None:
         """
         Actions to be performed when running and receives a bar.
-        运行并接收柱状图时要执行的操作。
+        运行并接收K线时要执行的操作。
 
         Parameters:
             bar (Bar) – The bar received.
-            bar (Bar) - 收到的柱状图。
+            bar (Bar) - 收到的K线。
         WARNING
             System method (not intended to be called by user code).
             系统方法（不打算由用户代码调用）。
@@ -2556,11 +2556,11 @@ class Controller(Actor):
     ) -> None:
         """
         Register the given indicator with the actor/strategy to receive bar data for the given bar type.
-        将给定的指标注册到 actor/策略，以接收给定柱状图类型的数据。
+        将给定的指标注册到 actor/策略，以接收给定K线类型的数据。
 
         Parameters:
             bar_type (BarType) – The bar type for bar updates.
-            bar_type (BarType) - 柱状图更新的柱状图类型。
+            bar_type (BarType) - K线更新的K线类型。
             indicator (Indicator) – The indicator to register.
             indicator (Indicator) - 要注册的指标。
         """
@@ -2628,14 +2628,14 @@ class Controller(Actor):
     ) -> "UUID4":
         """
         Request historical Bar data.
-        请求历史柱状图数据。
+        请求历史K线数据。
 
         If end is None then will request up to the most recent data.
         如果 end 为 None，则将请求最新的数据。
 
         Parameters:
             bar_type (BarType) – The bar type for the request.
-            bar_type (BarType) - 请求的柱状图类型。
+            bar_type (BarType) - 请求的K线类型。
             start (datetime , optional) – The start datetime (UTC) of request time range (inclusive).
             start (datetime, 可选) - 请求时间范围的开始日期时间（UTC）（包含）。
             end (datetime , optional) – The end datetime (UTC) of request time range. The inclusiveness depends on individual data client implementation.
@@ -3010,15 +3010,15 @@ class Controller(Actor):
     ) -> None:
         """
         Subscribe to streaming Bar data for the given bar type.
-        订阅给定柱状图类型的流式柱状图数据。
+        订阅给定K线类型的流式K线数据。
 
         Parameters:
             bar_type (BarType) – The bar type to subscribe to.
-            bar_type (BarType) - 要订阅的柱状图类型。
+            bar_type (BarType) - 要订阅的K线类型。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
             client_id (ClientId, 可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的交易场所推断出来。
             await_partial (bool , default False) – If the bar aggregator should await the arrival of a historical partial bar prior to actively aggregating new bars.
-            await_partial (bool, 默认 False) - 如果柱状图聚合器应在主动聚合新柱状图之前等待历史部分柱状图的到来。
+            await_partial (bool, 默认 False) - 如果K线聚合器应在主动聚合新K线之前等待历史部分K线的到来。
         """
         ...
 
@@ -3244,11 +3244,11 @@ class Controller(Actor):
     def unsubscribe_bars(self, bar_type: "BarType", client_id: "ClientId" = None) -> None:
         """
         Unsubscribe from streaming Bar data for the given bar type.
-        取消订阅给定柱状图类型的流式柱状图数据。
+        取消订阅给定K线类型的流式K线数据。
 
         Parameters:
             bar_type (BarType) – The bar type to unsubscribe from.
-            bar_type (BarType) - 要取消订阅的柱状图类型。
+            bar_type (BarType) - 要取消订阅的K线类型。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
             client_id (ClientId, 可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的交易场所推断出来。
         """
@@ -4133,14 +4133,14 @@ class Strategy(Actor):
     def handle_bar(self, bar: "Bar") -> None:
         """
         Handle the given bar data.
-        处理给定的柱状图数据。
+        处理给定的K线数据。
 
         If state is RUNNING then passes to on_bar.
         如果状态为 RUNNING，则传递给 on_bar。
 
         Parameters:
             bar (Bar) – The bar received.
-            bar (Bar) - 收到的柱状图。
+            bar (Bar) - 收到的K线。
         WARNING
             System method (not intended to be called by user code).
             系统方法（不打算由用户代码调用）。
@@ -4150,11 +4150,11 @@ class Strategy(Actor):
     def handle_bars(self, bars: list) -> None:
         """
         Handle the given historical bar data by handling each bar individually.
-        通过分别处理每个柱状图来处理给定的历史柱状图数据。
+        通过分别处理每个K线来处理给定的历史K线数据。
 
         Parameters:
             bars (list [Bar ]) – The bars to handle.
-            bars (list [Bar ]) - 要处理的柱状图。
+            bars (list [Bar ]) - 要处理的K线。
         WARNING
             System method (not intended to be called by user code).
             系统方法（不打算由用户代码调用）。
@@ -4664,11 +4664,11 @@ class Strategy(Actor):
     def on_bar(self, bar: "Bar") -> None:
         """
         Actions to be performed when running and receives a bar.
-        运行并接收柱状图时要执行的操作。
+        运行并接收K线时要执行的操作。
 
         Parameters:
             bar (Bar) – The bar received.
-            bar (Bar) - 收到的柱状图。
+            bar (Bar) - 收到的K线。
         WARNING
             System method (not intended to be called by user code).
             系统方法（不打算由用户代码调用）。
@@ -5395,11 +5395,11 @@ class Strategy(Actor):
     ) -> None:
         """
         Register the given indicator with the actor/strategy to receive bar data for the given bar type.
-        将给定的指标注册到 actor/策略，以接收给定柱状图类型的数据。
+        将给定的指标注册到 actor/策略，以接收给定K线类型的数据。
 
         Parameters:
             bar_type (BarType) – The bar type for bar updates.
-            bar_type (BarType) - 柱状图更新的柱状图类型。
+            bar_type (BarType) - K线更新的K线类型。
             indicator (Indicator) – The indicator to register.
             indicator (Indicator) - 要注册的指标。
         """
@@ -5467,14 +5467,14 @@ class Strategy(Actor):
     ) -> "UUID4":
         """
         Request historical Bar data.
-        请求历史柱状图数据。
+        请求历史K线数据。
 
         If end is None then will request up to the most recent data.
         如果 end 为 None，则将请求最新的数据。
 
         Parameters:
             bar_type (BarType) – The bar type for the request.
-            bar_type (BarType) - 请求的柱状图类型。
+            bar_type (BarType) - 请求的K线类型。
             start (datetime , optional) – The start datetime (UTC) of request time range (inclusive).
             start (datetime, 可选) - 请求时间范围的开始日期时间（UTC）（包含）。
             end (datetime , optional) – The end datetime (UTC) of request time range. The inclusiveness depends on individual data client implementation.
@@ -5913,15 +5913,15 @@ class Strategy(Actor):
     ) -> None:
         """
         Subscribe to streaming Bar data for the given bar type.
-        订阅给定柱状图类型的流式柱状图数据。
+        订阅给定K线类型的流式K线数据。
 
         Parameters:
             bar_type (BarType) – The bar type to subscribe to.
-            bar_type (BarType) - 要订阅的柱状图类型。
+            bar_type (BarType) - 要订阅的K线类型。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
             client_id (ClientId, 可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的交易场所推断出来。
             await_partial (bool , default False) – If the bar aggregator should await the arrival of a historical partial bar prior to actively aggregating new bars.
-            await_partial (bool, 默认 False) - 如果柱状图聚合器应在主动聚合新柱状图之前等待历史部分柱状图的到来。
+            await_partial (bool, 默认 False) - 如果K线聚合器应在主动聚合新K线之前等待历史部分K线的到来。
         """
         ...
 
@@ -6147,11 +6147,11 @@ class Strategy(Actor):
     def unsubscribe_bars(self, bar_type: "BarType", client_id: "ClientId" = None) -> None:
         """
         Unsubscribe from streaming Bar data for the given bar type.
-        取消订阅给定柱状图类型的流式柱状图数据。
+        取消订阅给定K线类型的流式K线数据。
 
         Parameters:
             bar_type (BarType) – The bar type to unsubscribe from.
-            bar_type (BarType) - 要取消订阅的柱状图类型。
+            bar_type (BarType) - 要取消订阅的K线类型。
             client_id (ClientId , optional) – The specific client ID for the command. If None then will be inferred from the venue in the instrument ID.
             client_id (ClientId, 可选) - 命令的特定客户端 ID。如果为 None，则将从金融工具 ID 中的交易场所推断出来。
         """
@@ -7067,6 +7067,8 @@ class Trader(Component):
         """
         ...
 ```
+
+
 
 
 
